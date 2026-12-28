@@ -11,6 +11,8 @@ import { registerAiRoutes } from "./aiRoutes";
 import { registerFeedMixAiRoutes } from "./feedMixAi";
 import { registerMarketPriceRoutes } from "./marketPriceRoutes";
 import { registerPlatformRoutes, platformGuard } from "./platformRoutes";
+import { registerNewsAgentRoutes } from "./newsAgents";
+import { registerCleanupRoutes } from "./cleanupRoutes";
 import { registerAdminAppRoutes } from "./adminAppRoutes";
 import { registerModerationRoutes } from "./moderationRoutes";
 import { registerPreviewRoutes } from "./previewRoutes";
@@ -142,6 +144,8 @@ function setupErrorHandler(app: express.Application) {
   });
 
   registerPlatformRoutes(app);
+  registerNewsAgentRoutes(app);
+  registerCleanupRoutes(app);
   registerAdminAppRoutes(app);
   registerModerationRoutes(app);
   registerPreviewRoutes(app);

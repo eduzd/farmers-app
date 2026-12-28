@@ -351,49 +351,7 @@ export function registerModerationRoutes(app: Express) {
       return res.status(400).json({ error: "Type the person's username or email to confirm", code: "CONFIRM" });
     }
     const id = t.id;
-    const steps = [
-      sql`DELETE FROM posts WHERE author_id = ${id}`,
-      sql`DELETE FROM post_comments WHERE user_id = ${id}`,
-      sql`DELETE FROM post_likes WHERE user_id = ${id}`,
-      sql`DELETE FROM post_saves WHERE user_id = ${id}`,
-      sql`DELETE FROM post_reports WHERE reporter_id = ${id}`,
-      sql`DELETE FROM catalog_items WHERE owner_id = ${id}`,
-      sql`DELETE FROM community_items WHERE owner_id = ${id}`,
-      sql`DELETE FROM stores WHERE owner_id = ${id}`,
-      sql`DELETE FROM follows WHERE follower_id = ${id} OR followee_id = ${id}`,
-      sql`DELETE FROM dm_reactions WHERE user_id = ${id}`,
-      sql`DELETE FROM dm_media WHERE sender_id = ${id} OR recipient_id = ${id}`,
-      sql`DELETE FROM direct_messages WHERE sender_id = ${id} OR recipient_id = ${id}`,
-      sql`DELETE FROM support_media WHERE thread_id IN (SELECT id FROM support_threads WHERE user_id = ${id})`,
-      sql`DELETE FROM support_messages WHERE thread_id IN (SELECT id FROM support_threads WHERE user_id = ${id})`,
-      sql`DELETE FROM support_threads WHERE user_id = ${id}`,
-      sql`DELETE FROM app_notifications WHERE user_id = ${id}`,
-      sql`DELETE FROM push_tokens WHERE user_id = ${id}`,
-      sql`DELETE FROM favorites WHERE user_id = ${id}`,
-      sql`DELETE FROM item_reviews WHERE user_id = ${id}`,
-      sql`DELETE FROM user_relations WHERE user_id = ${id} OR target_id = ${id}`,
-      sql`DELETE FROM user_addresses WHERE user_id = ${id}`,
-      sql`DELETE FROM user_avatars WHERE user_id = ${id}`,
-      sql`DELETE FROM user_about WHERE user_id = ${id}`,
-      sql`DELETE FROM user_price_alerts WHERE user_id = ${id}`,
-      sql`DELETE FROM user_oauth_providers WHERE user_id = ${id}`,
-      sql`DELETE FROM official_messages WHERE target_user_id = ${id}`,
-      sql`DELETE FROM official_reads WHERE user_id = ${id}`,
-      sql`DELETE FROM official_account_reads WHERE user_id = ${id}`,
-    ];
-    for (const s of steps) await tryRun(s);
-    // Remove the account row; if old records (orders) still point at it, keep an empty shell instead.
-    let hard = false;
-    try {
-      await db.execute(sql`DELETE FROM users WHERE id = ${id}`);
-      hard = true;
-    } catch {}
-    if (!hard) {
-      const tag = crypto.randomBytes(5).toString("hex");
-      await db.execute(sql`UPDATE users SET username = ${"deleted_" + tag}, email = NULL, name = 'Deleted user', avatar = NULL, phone = NULL,
-        password = ${await bcrypt.hash(crypto.randomBytes(24).toString("hex"), 10)}, verified = false, is_super_admin = false,
-        banned = true, banned_reason = 'Account deleted', banned_until = NULL, restrictions = NULL, deleted_at = now() WHERE id = ${id}`);
-    }
+    const hard = await hardDeleteUser(id);
     await audit(req, "DELETE_USER", "user", id, { username: t.username, email: t.email ? "(wiped)" : "", hard });
     res.json({ success: true, deleted: true });
   }));
@@ -488,4 +446,52 @@ export function registerModerationRoutes(app: Express) {
     } catch {}
     res.json({ users, products, shops, orders, support });
   }));
+}
+
+/** Deletes one account and its content (see the admin route below). Returns true when the row itself was removed. */
+export async function hardDeleteUser(id: string): Promise<boolean> {
+    const steps = [
+      sql`DELETE FROM posts WHERE author_id = ${id}`,
+      sql`DELETE FROM post_comments WHERE user_id = ${id}`,
+      sql`DELETE FROM post_likes WHERE user_id = ${id}`,
+      sql`DELETE FROM post_saves WHERE user_id = ${id}`,
+      sql`DELETE FROM post_reports WHERE reporter_id = ${id}`,
+      sql`DELETE FROM catalog_items WHERE owner_id = ${id}`,
+      sql`DELETE FROM community_items WHERE owner_id = ${id}`,
+      sql`DELETE FROM stores WHERE owner_id = ${id}`,
+      sql`DELETE FROM follows WHERE follower_id = ${id} OR followee_id = ${id}`,
+      sql`DELETE FROM dm_reactions WHERE user_id = ${id}`,
+      sql`DELETE FROM dm_media WHERE sender_id = ${id} OR recipient_id = ${id}`,
+      sql`DELETE FROM direct_messages WHERE sender_id = ${id} OR recipient_id = ${id}`,
+      sql`DELETE FROM support_media WHERE thread_id IN (SELECT id FROM support_threads WHERE user_id = ${id})`,
+      sql`DELETE FROM support_messages WHERE thread_id IN (SELECT id FROM support_threads WHERE user_id = ${id})`,
+      sql`DELETE FROM support_threads WHERE user_id = ${id}`,
+      sql`DELETE FROM app_notifications WHERE user_id = ${id}`,
+      sql`DELETE FROM push_tokens WHERE user_id = ${id}`,
+      sql`DELETE FROM favorites WHERE user_id = ${id}`,
+      sql`DELETE FROM item_reviews WHERE user_id = ${id}`,
+      sql`DELETE FROM user_relations WHERE user_id = ${id} OR target_id = ${id}`,
+      sql`DELETE FROM user_addresses WHERE user_id = ${id}`,
+      sql`DELETE FROM user_avatars WHERE user_id = ${id}`,
+      sql`DELETE FROM user_about WHERE user_id = ${id}`,
+      sql`DELETE FROM user_price_alerts WHERE user_id = ${id}`,
+      sql`DELETE FROM user_oauth_providers WHERE user_id = ${id}`,
+      sql`DELETE FROM official_messages WHERE target_user_id = ${id}`,
+      sql`DELETE FROM official_reads WHERE user_id = ${id}`,
+      sql`DELETE FROM official_account_reads WHERE user_id = ${id}`,
+    ];
+    for (const s of steps) await tryRun(s);
+    // Remove the account row; if old records (orders) still point at it, keep an empty shell instead.
+    let hard = false;
+    try {
+      await db.execute(sql`DELETE FROM users WHERE id = ${id}`);
+      hard = true;
+    } catch {}
+    if (!hard) {
+      const tag = crypto.randomBytes(5).toString("hex");
+      await db.execute(sql`UPDATE users SET username = ${"deleted_" + tag}, email = NULL, name = 'Deleted user', avatar = NULL, phone = NULL,
+        password = ${await bcrypt.hash(crypto.randomBytes(24).toString("hex"), 10)}, verified = false, is_super_admin = false,
+        banned = true, banned_reason = 'Account deleted', banned_until = NULL, restrictions = NULL, deleted_at = now() WHERE id = ${id}`);
+    }
+    return hard;
 }
