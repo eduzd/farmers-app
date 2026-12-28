@@ -15,6 +15,7 @@ import { saveDraft, getDraft, deleteDraft } from '@/offline/db/drafts';
 import { getSetting, setSetting } from '@/offline/db/database';
 import { useRowAutoAdvance } from '@/hooks/useRowAutoAdvance';
 import { useI18n } from '@/lib/i18n';
+import { CalcDropdown, CalcDropdownOption } from '@/components/CalcDropdown';
 import { FEED_INGREDIENTS, FEED_TYPES, referenceProtein } from './feedIngredients';
 import {
   calculateFeedMix,
@@ -70,106 +71,45 @@ function fmtKg(n: number, d = 2): string {
   return `${n < 0 ? '-' : ''}${i.replace(/\B(?=(\d{3})+(?!\d))/g, ',')}${f ? `.${f}` : ''}`;
 }
 
-/** Ingredient picker: a slide-up list with search; any typed name can be used too. */
-function IngredientPicker({ value, lang, colors, customNames, onSelect, testID }: {
+/**
+ * Ingredient dropdown: the same dropdown as the Arat calculator's fish list (CalcDropdown), with fish
+ * feed ingredients; names the user typed before come after the list, and the box at the end takes a new name.
+ */
+function IngredientDropdown({ value, lang, colors, customNames, onSelect }: {
   value: string;
   lang: Language;
   colors: ReturnType<typeof useColors>;
   customNames: string[];
   onSelect: (name: string, protein: number | undefined, custom: boolean) => void;
-  testID?: string;
 }) {
   const L = (bn: string, en: string) => (lang === 'bn' ? bn : en);
-  const insets = useSafeAreaInsets();
-  const [visible, setVisible] = useState(false);
-  const [q, setQ] = useState('');
-  const options = useMemo(() => {
-    const list = FEED_INGREDIENTS.map((o) => ({ label: lang === 'bn' ? o.bn : o.en, other: lang === 'bn' ? o.en : o.bn, protein: o.protein, custom: false }));
+  const options = useMemo<CalcDropdownOption[]>(() => {
+    const list = FEED_INGREDIENTS.map((o) => ({ value: lang === 'bn' ? o.bn : o.en, hint: o.protein !== undefined && o.protein > 0 ? `~${o.protein}%` : undefined }));
     const known = new Set(FEED_INGREDIENTS.flatMap((o) => [o.en.toLowerCase(), o.bn.toLowerCase()]));
-    const mine = customNames.filter((n) => !known.has(n.toLowerCase())).map((n) => ({ label: n, other: '', protein: undefined as number | undefined, custom: true }));
-    return [...mine, ...list];
-  }, [lang, customNames]);
-  const query = q.trim().toLowerCase();
-  const shown = query ? options.filter((o) => o.label.toLowerCase().includes(query) || o.other.toLowerCase().includes(query)) : options;
-  const exact = options.some((o) => o.label.toLowerCase() === query || o.other.toLowerCase() === query);
-
-  const close = () => { setVisible(false); setQ(''); };
-  const pick = (label: string, protein: number | undefined, custom: boolean) => { onSelect(label, protein, custom); close(); };
-
+    const mine = customNames.filter((n) => !known.has(n.toLowerCase())).map((n) => ({ value: n, hint: L('আপনার', 'Yours') }));
+    // A name in the row that is from the other language's list or typed earlier still shows as chosen.
+    const extra = value && !known.has(value.toLowerCase()) && !mine.some((m) => m.value === value) ? [{ value }] : [];
+    return [...list, ...mine, ...extra];
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [lang, customNames, value]);
   return (
-    <>
-      <Pressable
-        testID={testID}
-        accessibilityRole="button"
-        accessibilityLabel={L('উপকরণ বাছুন', 'Choose ingredient')}
-        style={[styles.dropdownTrigger, fx.pickerTrigger, { borderColor: colors.border, backgroundColor: colors.card }]}
-        onPress={() => setVisible(true)}
-      >
-        <Text style={[styles.dropdownText, { color: value ? colors.text : colors.textTertiary, flex: 1 }]} numberOfLines={1}>
-          {value || L('উপকরণ বাছুন বা লিখুন', 'Choose or type ingredient')}
-        </Text>
-        <Feather name="chevron-down" size={16} color={colors.textSecondary} />
-      </Pressable>
-
-      <Modal visible={visible} animationType="slide" transparent statusBarTranslucent navigationBarTranslucent onRequestClose={close}>
-        <Pressable style={styles.drawerOverlay} onPress={close} accessibilityLabel={L('বন্ধ', 'Close')} />
-        <View testID="feedmix-ingredient-sheet" style={[styles.drawerContent, { backgroundColor: colors.card, paddingBottom: insets.bottom + Spacing.md }]}>
-          <View style={[styles.drawerHandle, { backgroundColor: colors.border }]} />
-          <View style={styles.drawerHeader}>
-            <Text style={[styles.drawerTitle, { color: colors.text }]}>{L('উপকরণ', 'Ingredient')}</Text>
-            <Pressable onPress={close} hitSlop={12} accessibilityLabel={L('বন্ধ', 'Close')}>
-              <Feather name="x" size={24} color={colors.textSecondary} />
-            </Pressable>
-          </View>
-          <View style={[styles.nameInputContainer, { backgroundColor: colors.background, borderColor: colors.border, marginBottom: Spacing.sm }]}>
-            <Feather name="search" size={16} color={colors.textTertiary} />
-            <TextInput
-              testID="feedmix-ingredient-search"
-              style={[styles.nameInput, { color: colors.text }]}
-              value={q}
-              onChangeText={setQ}
-              placeholder={L('খুঁজুন বা নতুন নাম লিখুন', 'Search or type a new name')}
-              placeholderTextColor={colors.textTertiary}
-              returnKeyType="done"
-              onSubmitEditing={() => { if (q.trim()) pick(q.trim().slice(0, 60), referenceProtein(q), !exact); }}
-            />
-          </View>
-          <ScrollView style={styles.drawerList} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
-            {query && !exact ? (
-              <Pressable
-                testID="feedmix-ingredient-custom"
-                style={[styles.dropdownItem, fx.optionRow, { backgroundColor: colors.primary + '14' }]}
-                onPress={() => pick(q.trim().slice(0, 60), undefined, true)}
-              >
-                <Feather name="plus-circle" size={16} color={colors.primary} />
-                <Text style={[styles.dropdownItemText, { color: colors.primary, flex: 1 }]} numberOfLines={2}>
-                  {L(`"${q.trim()}" ব্যবহার করুন`, `Use "${q.trim()}"`)}
-                </Text>
-              </Pressable>
-            ) : null}
-            {shown.map((o) => (
-              <Pressable
-                key={(o.custom ? 'c:' : 'l:') + o.label}
-                testID="feedmix-ingredient-option"
-                style={[styles.dropdownItem, fx.optionRow, value === o.label && { backgroundColor: colors.primary + '20' }]}
-                onPress={() => pick(o.label, o.protein, o.custom)}
-              >
-                <View style={{ flex: 1 }}>
-                  <Text style={[styles.dropdownItemText, { color: colors.text }]} numberOfLines={1}>{o.label}</Text>
-                  {o.other ? <Text style={[fx.optionSub, { color: colors.textSecondary }]} numberOfLines={1}>{o.other}</Text> : null}
-                </View>
-                {o.protein !== undefined ? (
-                  <Text style={[fx.optionSub, { color: colors.textSecondary }]}>{L('প্রোটিন', 'Protein')} ~{o.protein}%</Text>
-                ) : o.custom ? (
-                  <Text style={[fx.optionSub, { color: colors.textTertiary }]}>{L('আপনার', 'Yours')}</Text>
-                ) : null}
-                {value === o.label ? <Feather name="check" size={16} color={colors.primary} /> : null}
-              </Pressable>
-            ))}
-          </ScrollView>
-        </View>
-      </Modal>
-    </>
+    <CalcDropdown
+      value={value}
+      options={options}
+      onSelect={(name, custom) => onSelect(name, referenceProtein(name), custom)}
+      colors={colors}
+      placeholder={L('উপকরণ', 'Ingredient')}
+      accessibilityLabel={L('উপকরণ বাছুন', 'Choose ingredient')}
+      testID="feedmix-ingredient-trigger"
+      menuTestID="feedmix-ingredient-menu"
+      optionTestID="feedmix-ingredient-option"
+      menuWidth={270}
+      textLines={2}
+      containerStyle={fx.nameCol}
+      customPlaceholder={L('অন্য উপকরণ লিখুন', 'Type another ingredient')}
+      customAddLabel={L('যোগ করুন', 'Add')}
+      customTestID="feedmix-ingredient-custom"
+    />
   );
 }
 
@@ -704,8 +644,16 @@ export function FeedMixCalculatorScreen() {
               : L('ফোনে এনক্রিপ্ট করে রাখা হয়, ইন্টারনেট ছাড়াও কাজ করে।', 'Kept encrypted on your phone, works without internet.')}
         </Text>
 
-        {/* Ingredient rows */}
+        {/* Ingredient rows: the Arat calculator's row (number, dropdown, kg, price, remove), with the
+            protein % and the row total on a thin line under a filled row. */}
         <Text style={[fx.sectionTitle, { color: colors.text }]}>{L('উপকরণ', 'Ingredients')}</Text>
+        <View style={styles.columnHeaders}>
+          <View style={styles.headerSpacer} />
+          <Text style={[styles.columnHeader, fx.nameCol, { color: colors.textSecondary }]}>{L('উপকরণ', 'Ingredient')}</Text>
+          <Text style={[styles.columnHeader, { color: colors.textSecondary }]}>{L('কেজি', 'kg')}</Text>
+          <Text style={[styles.columnHeader, { color: colors.textSecondary }]}>{L('দর ৳/কেজি', 'Price ৳/kg')}</Text>
+          <View style={styles.headerEndSpacer} />
+        </View>
         <View style={styles.inputSection}>
           {rows.map((row, index) => {
             const hasData = !!(row.name || row.kg || row.price);
@@ -714,17 +662,48 @@ export function FeedMixCalculatorScreen() {
             const lineTotal = (Number.isFinite(kg) && kg > 0 ? kg : 0) * (Number.isFinite(price) && price > 0 ? price : 0);
             return (
               <View key={index} testID="feedmix-row" style={[fx.rowCard, { backgroundColor: colors.card, borderColor: hasData ? colors.primary : colors.border }]}>
-                <View style={fx.rowTop}>
-                  <View style={[styles.rowNum, { backgroundColor: hasData ? colors.primary : colors.background }]}>
+                <View style={fx.rowMain}>
+                  <View style={[styles.rowNum, fx.rowNumTall, { backgroundColor: hasData ? colors.primary : colors.background }, hasData && fx.rowNumOpen]}>
                     <Text style={[styles.rowNumText, { color: hasData ? '#fff' : colors.textTertiary }]}>{index + 1}</Text>
                   </View>
-                  <IngredientPicker
-                    testID="feedmix-ingredient-trigger"
+                  <IngredientDropdown
                     value={row.name}
                     lang={lang}
                     colors={colors}
                     customNames={customNames}
                     onSelect={(name, protein, custom) => selectIngredient(index, name, protein, custom)}
+                  />
+                  <View style={[styles.inputDivider, { backgroundColor: colors.border }]} />
+                  <TextInput
+                    testID="feedmix-kg"
+                    accessibilityLabel={L('কেজি', 'kg')}
+                    style={[styles.inputField, { color: colors.text }]}
+                    value={row.kg}
+                    onChangeText={(v) => updateRow(index, { kg: v }, 'kg')}
+                    keyboardType="decimal-pad"
+                    ref={autoAdvance.register(index, 0)}
+                    onFocus={autoAdvance.onFocus(index, 0)}
+                    returnKeyType="next"
+                    blurOnSubmit={false}
+                    onSubmitEditing={autoAdvance.next(index, 0)}
+                    placeholder={L('০', '0')}
+                    placeholderTextColor={colors.textTertiary}
+                  />
+                  <View style={[styles.inputDivider, { backgroundColor: colors.border }]} />
+                  <TextInput
+                    testID="feedmix-price"
+                    accessibilityLabel={L('দর ৳/কেজি', 'Price ৳/kg')}
+                    style={[styles.inputField, { color: colors.text }]}
+                    value={row.price}
+                    onChangeText={(v) => updateRow(index, { price: v }, 'price')}
+                    keyboardType="decimal-pad"
+                    ref={autoAdvance.register(index, 1)}
+                    onFocus={autoAdvance.onFocus(index, 1)}
+                    returnKeyType="next"
+                    blurOnSubmit={false}
+                    onSubmitEditing={autoAdvance.next(index, 1)}
+                    placeholder={L('০', '0')}
+                    placeholderTextColor={colors.textTertiary}
                   />
                   {rows.length > 1 && hasData ? (
                     <Pressable testID="feedmix-row-remove" accessibilityLabel={L('সারি মুছুন', 'Remove row')} onPress={() => setPendingRowDelete(index)} hitSlop={8} style={styles.removeBtn}>
@@ -732,60 +711,27 @@ export function FeedMixCalculatorScreen() {
                     </Pressable>
                   ) : <View style={styles.removePlaceholder} />}
                 </View>
-                <View style={fx.rowFields}>
-                  <View style={fx.field}>
-                    <Text style={[fx.fieldLabel, { color: colors.textSecondary }]}>{L('কেজি', 'kg')}</Text>
-                    <TextInput
-                      testID="feedmix-kg"
-                      style={[fx.fieldInput, { color: colors.text, borderColor: colors.border, backgroundColor: colors.background }]}
-                      value={row.kg}
-                      onChangeText={(v) => updateRow(index, { kg: v }, 'kg')}
-                      keyboardType="decimal-pad"
-                      ref={autoAdvance.register(index, 0)}
-                      onFocus={autoAdvance.onFocus(index, 0)}
-                      returnKeyType="next"
-                      blurOnSubmit={false}
-                      onSubmitEditing={autoAdvance.next(index, 0)}
-                      placeholder={L('০', '0')}
-                      placeholderTextColor={colors.textTertiary}
-                    />
-                  </View>
-                  <View style={fx.field}>
-                    <Text style={[fx.fieldLabel, { color: colors.textSecondary }]}>{L('দর ৳/কেজি', 'Price ৳/kg')}</Text>
-                    <TextInput
-                      testID="feedmix-price"
-                      style={[fx.fieldInput, { color: colors.text, borderColor: colors.border, backgroundColor: colors.background }]}
-                      value={row.price}
-                      onChangeText={(v) => updateRow(index, { price: v }, 'price')}
-                      keyboardType="decimal-pad"
-                      ref={autoAdvance.register(index, 1)}
-                      onFocus={autoAdvance.onFocus(index, 1)}
-                      returnKeyType="next"
-                      blurOnSubmit={false}
-                      onSubmitEditing={autoAdvance.next(index, 1)}
-                      placeholder={L('০', '0')}
-                      placeholderTextColor={colors.textTertiary}
-                    />
-                  </View>
-                  <View style={[fx.field, fx.fieldSmall]}>
-                    <Text style={[fx.fieldLabel, { color: colors.textSecondary }]}>{L('প্রোটিন %', 'Protein %')}</Text>
+                {hasData ? (
+                  <View style={[fx.rowSub, { borderTopColor: colors.border }]}>
+                    <Text style={[fx.subLabel, { color: colors.textSecondary }]}>{L('প্রোটিন', 'Protein')}</Text>
                     <TextInput
                       testID="feedmix-protein-input"
-                      style={[fx.fieldInput, { color: colors.text, borderColor: colors.border, backgroundColor: colors.background }]}
+                      accessibilityLabel={L('প্রোটিন %', 'Protein %')}
+                      style={[fx.subInput, { color: colors.text, borderColor: colors.border, backgroundColor: colors.background }]}
                       value={row.protein}
                       onChangeText={(v) => updateRow(index, { protein: v })}
                       keyboardType="decimal-pad"
                       placeholder="-"
                       placeholderTextColor={colors.textTertiary}
                     />
-                  </View>
-                  <View style={[fx.field, fx.totalField]}>
-                    <Text style={[fx.fieldLabel, { color: colors.textSecondary }]}>{L('মোট', 'Total')}</Text>
-                    <Text testID="feedmix-row-total" style={[fx.rowTotal, { color: lineTotal > 0 ? colors.text : colors.textTertiary }]} adjustsFontSizeToFit numberOfLines={1}>
+                    <Text style={[fx.subLabel, { color: colors.textSecondary }]}>%</Text>
+                    <View style={{ flex: 1 }} />
+                    <Text style={[fx.subLabel, { color: colors.textSecondary }]}>{L('মোট', 'Total')}</Text>
+                    <Text testID="feedmix-row-total" style={[fx.rowTotal, { color: lineTotal > 0 ? colors.text : colors.textTertiary }]} numberOfLines={1}>
                       {fmtTaka(lineTotal, 0)}
                     </Text>
                   </View>
-                </View>
+                ) : null}
               </View>
             );
           })}
@@ -1027,18 +973,15 @@ const FISH_ITEM_H = 46;
 
 const fx = StyleSheet.create({
   sectionTitle: { fontSize: Typography.sizes.md, fontWeight: '700', marginBottom: Spacing.xs, marginTop: Spacing.xs },
-  pickerTrigger: { flex: 1, marginHorizontal: Spacing.xs },
-  optionRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  optionSub: { fontSize: 12 },
-  rowCard: { borderRadius: BorderRadius.md, borderWidth: 1, padding: Spacing.sm, gap: Spacing.xs },
-  rowTop: { flexDirection: 'row', alignItems: 'center' },
-  rowFields: { flexDirection: 'row', gap: 6, alignItems: 'flex-end' },
-  field: { flex: 1, minWidth: 0 },
-  fieldSmall: { flex: 0.8 },
-  totalField: { flex: 1.1 },
-  fieldLabel: { fontSize: 11, marginBottom: 2 },
-  fieldInput: { borderWidth: 1, borderRadius: BorderRadius.sm, height: 40, paddingHorizontal: 6, fontSize: 15, textAlign: 'center' },
-  rowTotal: { height: 40, lineHeight: 40, fontSize: 14, fontWeight: '700', textAlign: 'right' },
+  nameCol: { flex: 1.6 },
+  rowCard: { borderRadius: BorderRadius.md, borderWidth: 1, overflow: 'hidden' },
+  rowMain: { flexDirection: 'row', alignItems: 'center', minHeight: 48 },
+  rowNumTall: { alignSelf: 'stretch', height: undefined, minHeight: 48 },
+  rowNumOpen: { borderBottomLeftRadius: 0 },
+  rowSub: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingLeft: 28 + Spacing.xs, paddingRight: Spacing.sm, paddingVertical: 6, borderTopWidth: StyleSheet.hairlineWidth },
+  subLabel: { fontSize: 12 },
+  subInput: { borderWidth: 1, borderRadius: BorderRadius.sm, height: 32, width: 56, paddingHorizontal: 4, fontSize: 14, textAlign: 'center' },
+  rowTotal: { fontSize: 14, fontWeight: '700', textAlign: 'right', flexShrink: 1 },
   card: { borderRadius: BorderRadius.lg, borderWidth: 1, padding: Spacing.md, marginBottom: Spacing.md },
   cardTitle: { fontSize: Typography.sizes.sm, fontWeight: '700', marginBottom: Spacing.sm },
   settingGrid: { flexDirection: 'row', gap: Spacing.sm, marginBottom: Spacing.sm },

@@ -85,15 +85,42 @@ async def open_feed(pg, lang):
 
 
 async def pick(pg, row, query, option_text=None, custom=False):
-    await pg.locator(T("feedmix-ingredient-trigger") + ":visible").nth(row).click()
+    """The Arat-style dropdown: tap the field, the list opens right under it; pick, or type in the box at its end."""
+    trig = pg.locator(T("feedmix-ingredient-trigger") + ":visible").nth(row)
+    await trig.click()
     await pg.wait_for_timeout(600)
-    await pg.locator(T("feedmix-ingredient-search") + ":visible").fill(query)
-    await pg.wait_for_timeout(400)
+    menu = pg.locator(T("feedmix-ingredient-menu") + ":visible")
+    tb, mb = await trig.bounding_box(), await menu.bounding_box()
+    vp = pg.viewport_size
+    ok(f"[{row}] list opens next to the field (Arat dropdown, not a sheet)",
+       tb and mb and abs(mb["x"] - max(8, min(tb["x"], vp["width"] - mb["width"] - 8))) < 3
+       and (mb["y"] >= tb["y"] + tb["height"] - 1 or mb["y"] + mb["height"] <= tb["y"] + 1) and mb["width"] < vp["width"],
+       f"{tb} {mb}")
+    ok(f"[{row}] no search box (same as Arat)", await pg.locator(T("feedmix-ingredient-search")).count() == 0)
     if custom:
+        await pg.locator(T("feedmix-ingredient-custom-input") + ":visible").fill(query)
         await pg.locator(T("feedmix-ingredient-custom") + ":visible").click()
     else:
         await pg.locator(T("feedmix-ingredient-option") + ":visible").filter(has_text=option_text or query).first.click()
     await pg.wait_for_timeout(500)
+    ok(f"[{row}] list closes after choosing", await pg.locator(T("feedmix-ingredient-menu") + ":visible").count() == 0)
+
+
+async def arat_still_works(pg, lang):
+    """The Arat calculator's fish dropdown (now the shared component) still opens and picks."""
+    await pg.goto(BASE, wait_until="networkidle"); await pg.wait_for_timeout(3000)
+    if lang == "bn":
+        await pg.get_by_text("হিসাব", exact=True).first.click()
+    else:
+        await pg.get_by_text(re.compile(r"^(Calculate|Calculator|Calc|Calculation|Accounts)$")).first.click()
+    await pg.wait_for_timeout(1800)
+    arat = "আড়ত ক্যালকুলেটর" if lang == "bn" else "Arat Calculator"
+    await pg.get_by_text(re.compile("^" + arat + "$", re.I)).first.click(); await pg.wait_for_timeout(2000)
+    await pg.locator(T("arat-fish-trigger") + ":visible").first.click(); await pg.wait_for_timeout(500)
+    ok(f"[{lang}] Arat fish list opens", await pg.locator(T("arat-fish-menu") + ":visible").count() == 1)
+    await pg.locator(T("arat-fish-menu") + ":visible").get_by_text("রুই", exact=True).click(); await pg.wait_for_timeout(400)
+    t = norm(await pg.locator(T("arat-fish-trigger") + ":visible").first.inner_text())
+    ok(f"[{lang}] Arat fish picked", "রুই" in t, t)
 
 
 async def fill_row(pg, row, kg, price, protein=None):
@@ -242,6 +269,11 @@ async def run(b, lang, w, h, dark):
         ok(f"{tag} delete leaves 0 records", await saved_count(pg) == 0, await saved_count(pg))
         ok(f"{tag} deleting the open record clears the screen", await pg.locator(T("feedmix-row") + ":visible").count() == 1)
 
+    if w < 600 and not dark:
+        try:
+            await arat_still_works(pg, lang)
+        except Exception as e:
+            ok(f"{tag} Arat check ran", False, repr(e)[:200])
     ok(f"{tag} no page errors", not errs, errs[:3])
     await ctx.close()
 
