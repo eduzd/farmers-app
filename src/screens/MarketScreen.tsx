@@ -380,7 +380,7 @@ export default function MarketScreen() {
           </View>
         ) : null}
         {item.quantity !== undefined && item.quantity !== null && Number(item.quantity) <= 0 ? (
-          <View style={[styles.stockBadge, { backgroundColor: "#DA2F2F" }]}>
+          <View style={[styles.stockBadge, { backgroundColor: "#E5485D" }]}>
             <ThemedText style={styles.stockBadgeText}>{tr("Out of stock")}</ThemedText>
           </View>
         ) : item.quantity !== undefined && item.quantity !== null && Number(item.quantity) > 0 && Number(item.quantity) < 10 ? (

@@ -100,7 +100,7 @@ export default function ReferralScreen() {
             {new Date(item.referredAt).toLocaleDateString(isBn ? "bn-BD" : "en-US")}
           </ThemedText>
         </View>
-        <View style={[styles.pointsBadge, { backgroundColor: item.status === "completed" ? "#2E96EF" : theme.primary }]}>
+        <View style={[styles.pointsBadge, { backgroundColor: item.status === "completed" ? "#5145CD" : theme.primary }]}>
           <ThemedText style={styles.pointsBadgeText}>
             +{item.pointsEarned}
           </ThemedText>
@@ -152,7 +152,7 @@ export default function ReferralScreen() {
       >
         <Animated.View entering={FadeIn}>
           <LinearGradient
-            colors={[theme.primary, "#3D38D0"]}
+            colors={[theme.primary, "#5145CD"]}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 1 }}
             style={styles.heroCard}
@@ -340,7 +340,7 @@ export default function ReferralScreen() {
                       </ThemedText>
                     </View>
                     {isUnlocked ? (
-                      <Feather name="check-circle" size={20} color="#2E96EF" />
+                      <Feather name="check-circle" size={20} color="#5145CD" />
                     ) : (
                       <Feather name="lock" size={20} color={theme.textSecondary} />
                     )}

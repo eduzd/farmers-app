@@ -41,9 +41,9 @@ const UPCOMING_CHALLENGES: Challenge[] = [];
 
 const getDifficultyConfig = (difficulty: string) => {
   const configs: Record<string, { color: string; label: string }> = {
-    easy: { color: "#2E96EF", label: "সহজ" },
+    easy: { color: "#5145CD", label: "সহজ" },
     medium: { color: "#B25E09", label: "মাঝারি" },
-    hard: { color: "#DA2F2F", label: "কঠিন" },
+    hard: { color: "#E5485D", label: "কঠিন" },
   };
   return configs[difficulty] || configs.easy;
 };
@@ -84,7 +84,7 @@ export default function ChallengesScreen() {
               <View style={[styles.difficultyBadge, { backgroundColor: difficulty.color }]}>
                 <ThemedText style={styles.difficultyText}>{difficulty.label}</ThemedText>
               </View>
-              <View style={[styles.daysBadge, { backgroundColor: item.daysLeft <= 3 ? "#DA2F2F" : theme.card }]}>
+              <View style={[styles.daysBadge, { backgroundColor: item.daysLeft <= 3 ? "#E5485D" : theme.card }]}>
                 <Feather name="clock" size={10} color={item.daysLeft <= 3 ? "#fff" : theme.text} />
                 <ThemedText style={[styles.daysText, { color: item.daysLeft <= 3 ? "#fff" : theme.text }]}>
                   {item.daysLeft} দিন
@@ -133,9 +133,9 @@ export default function ChallengesScreen() {
                   <ThemedText style={styles.joinButtonText}>যোগ দিন</ThemedText>
                 </Pressable>
               ) : (
-                <View style={[styles.joinedBadge, { backgroundColor: "#2E96EF15" }]}>
-                  <Feather name="check" size={14} color="#2E96EF" />
-                  <ThemedText style={[styles.joinedText, { color: "#2E96EF" }]}>যোগ দিয়েছেন</ThemedText>
+                <View style={[styles.joinedBadge, { backgroundColor: "#5145CD15" }]}>
+                  <Feather name="check" size={14} color="#5145CD" />
+                  <ThemedText style={[styles.joinedText, { color: "#5145CD" }]}>যোগ দিয়েছেন</ThemedText>
                 </View>
               )}
             </View>

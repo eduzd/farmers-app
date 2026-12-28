@@ -146,8 +146,8 @@ export default function MyPostsScreen() {
               style={[
                 styles.filterTab,
                 isActive 
-                  ? { backgroundColor: "#202936" } 
-                  : { backgroundColor: "transparent", borderWidth: 1, borderColor: filter.key === "pending" ? "#B25E09" : filter.key === "approved" ? "#00BB77" : theme.cardBorder }
+                  ? { backgroundColor: "#171A2B" } 
+                  : { backgroundColor: "transparent", borderWidth: 1, borderColor: filter.key === "pending" ? "#B25E09" : filter.key === "approved" ? "#12B886" : theme.cardBorder }
               ]}
               onPress={() => {
                 Haptics.selectionAsync();
@@ -157,11 +157,11 @@ export default function MyPostsScreen() {
               <AppIcon 
                 name={filter.icon} 
                 size={14} 
-                color={isActive ? "#fff" : filter.key === "pending" ? "#B25E09" : filter.key === "approved" ? "#00BB77" : theme.text} 
+                color={isActive ? "#fff" : filter.key === "pending" ? "#B25E09" : filter.key === "approved" ? "#12B886" : theme.text} 
               />
               <ThemedText style={[
                 styles.filterTabText, 
-                { color: isActive ? "#fff" : filter.key === "pending" ? "#B25E09" : filter.key === "approved" ? "#00BB77" : theme.text }
+                { color: isActive ? "#fff" : filter.key === "pending" ? "#B25E09" : filter.key === "approved" ? "#12B886" : theme.text }
               ]}>
                 {filter.label} ({filter.count})
               </ThemedText>
@@ -224,15 +224,15 @@ export default function MyPostsScreen() {
           >
             <View style={[
               styles.actionIconCircle,
-              item.isLiked && { backgroundColor: "#DA2F2F20" }
+              item.isLiked && { backgroundColor: "#E5485D20" }
             ]}>
               <Feather 
                 name="heart" 
                 size={18} 
-                color={item.isLiked ? "#DA2F2F" : theme.textSecondary} 
+                color={item.isLiked ? "#E5485D" : theme.textSecondary} 
               />
             </View>
-            <ThemedText style={[styles.actionCount, { color: item.isLiked ? "#DA2F2F" : theme.textSecondary }]}>
+            <ThemedText style={[styles.actionCount, { color: item.isLiked ? "#E5485D" : theme.textSecondary }]}>
               {item.likes}
             </ThemedText>
           </Pressable>

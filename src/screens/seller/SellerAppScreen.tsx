@@ -358,7 +358,7 @@ function Dashboard({ L, store, stats, orders, products, go, wide }: { L: any; st
     { label: L("Revenue", "আয়"), value: taka(stats?.revenue || 0), icon: "trending-up" as const, color: S.success },
     { label: L("Orders", "অর্ডার"), value: String(stats?.orders || 0), icon: "shopping-bag" as const, color: S.primary },
     { label: L("To confirm", "নিশ্চিত করতে হবে"), value: String(stats?.byStatus?.pending || 0), icon: "clock" as const, color: S.warning },
-    { label: L("Products", "পণ্য"), value: String(stats?.products || 0), icon: "package" as const, color: "#3D38D0" },
+    { label: L("Products", "পণ্য"), value: String(stats?.products || 0), icon: "package" as const, color: "#5145CD" },
     { label: L("Out of stock", "স্টক শেষ"), value: String(stats?.outOfStock || 0), icon: "alert-triangle" as const, color: S.danger },
   ];
   return (

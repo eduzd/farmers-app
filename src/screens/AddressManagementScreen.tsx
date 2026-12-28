@@ -210,7 +210,7 @@ export default function AddressManagementScreen() {
                     </ThemedText>
                   </View>
                   {address.isDefault ? (
-                    <View style={[styles.defaultBadge, { backgroundColor: "#00BB77" }]}>
+                    <View style={[styles.defaultBadge, { backgroundColor: "#12B886" }]}>
                       <ThemedText style={styles.defaultText}>{tr("ডিফল্ট")}</ThemedText>
                     </View>
                   ) : null}
@@ -226,7 +226,7 @@ export default function AddressManagementScreen() {
                     style={styles.actionButton} 
                     onPress={() => handleDeleteAddress(address.id)}
                   >
-                    <Feather name="trash-2" size={18} color="#DA2F2F" />
+                    <Feather name="trash-2" size={18} color="#E5485D" />
                   </Pressable>
                 </View>
               </View>

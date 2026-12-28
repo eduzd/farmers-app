@@ -256,12 +256,12 @@ export default function GroupDetailScreen() {
           <Feather
             name="heart"
             size={20}
-            color={item.isLiked ? "#DA2F2F" : theme.textSecondary}
+            color={item.isLiked ? "#E5485D" : theme.textSecondary}
           />
           <ThemedText
             style={[
               styles.actionText,
-              { color: item.isLiked ? "#DA2F2F" : theme.textSecondary },
+              { color: item.isLiked ? "#E5485D" : theme.textSecondary },
             ]}
           >
             {item.likes}

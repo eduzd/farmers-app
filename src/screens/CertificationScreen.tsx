@@ -46,7 +46,7 @@ const CERTIFICATES: Certificate[] = [
     status: "completed",
     completedDate: "১৫ জানুয়ারি ২০২৫",
     badge: "leaf",
-    color: "#2E96EF",
+    color: "#5145CD",
   },
   {
     id: "2",
@@ -62,7 +62,7 @@ const CERTIFICATES: Certificate[] = [
     status: "in_progress",
     progress: 65,
     badge: "droplet",
-    color: "#2E96EF",
+    color: "#5145CD",
   },
   {
     id: "3",
@@ -77,7 +77,7 @@ const CERTIFICATES: Certificate[] = [
     duration: "৪ মাস",
     status: "available",
     badge: "heart",
-    color: "#FF4BB7",
+    color: "#F472B6",
   },
   {
     id: "4",
@@ -169,7 +169,7 @@ export default function CertificationScreen() {
   const getStatusColor = (status: string) => {
     switch (status) {
       case "completed":
-        return "#2E96EF";
+        return "#5145CD";
       case "in_progress":
         return "#B25E09";
       case "available":
@@ -246,8 +246,8 @@ export default function CertificationScreen() {
 
           {item.status === "completed" && item.completedDate ? (
             <View style={styles.completedSection}>
-              <Feather name="check-circle" size={16} color="#2E96EF" />
-              <ThemedText style={[styles.completedText, { color: "#2E96EF" }]}>
+              <Feather name="check-circle" size={16} color="#5145CD" />
+              <ThemedText style={[styles.completedText, { color: "#5145CD" }]}>
                 {item.completedDate} তারিখে অর্জিত
               </ThemedText>
             </View>
@@ -328,8 +328,8 @@ export default function CertificationScreen() {
         ItemSeparatorComponent={() => <View style={styles.separator} />}
         ListHeaderComponent={
           <View style={styles.statsRow}>
-            <View style={[styles.statCard, { backgroundColor: "#2E96EF" + "15" }]}>
-              <Feather name="award" size={24} color="#2E96EF" />
+            <View style={[styles.statCard, { backgroundColor: "#5145CD" + "15" }]}>
+              <Feather name="award" size={24} color="#5145CD" />
               <ThemedText style={[styles.statValue, { color: theme.text }]}>
                 {completedCount}
               </ThemedText>

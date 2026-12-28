@@ -57,7 +57,7 @@ export default function FarmDiaryScreen() {
   const filteredEntries = entries.filter((e) => selectedCategory === "সব" || e.category === selectedCategory);
 
   const getCategoryColor = (cat: string) => {
-    const colors: Record<string, string> = { ফসল: "#2E96EF", সার: "#3D38D0", সমস্যা: "#DA2F2F", রোপণ: "#2E96EF", সেচ: "#00BB77", বিক্রি: "#B25E09" };
+    const colors: Record<string, string> = { ফসল: "#5145CD", সার: "#5145CD", সমস্যা: "#E5485D", রোপণ: "#5145CD", সেচ: "#12B886", বিক্রি: "#B25E09" };
     return colors[cat] || theme.primary;
   };
 

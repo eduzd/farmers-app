@@ -28,8 +28,8 @@ const PROFESSIONALS: any[] = [];
 const DISCUSSIONS: any[] = [];
 
 const EMERGENCY = [
-  { title: "বন্যা হটলাইন", number: "1090", icon: "alert-circle", color: "#DA2F2F" },
-  { title: "WASA", number: "16162", icon: "phone", color: "#2E96EF" },
+  { title: "বন্যা হটলাইন", number: "1090", icon: "alert-circle", color: "#E5485D" },
+  { title: "WASA", number: "16162", icon: "phone", color: "#5145CD" },
 ];
 
 export default function WaterServicesScreen() {
@@ -46,7 +46,7 @@ export default function WaterServicesScreen() {
   return (
     <View style={[styles.container, { backgroundColor: theme.backgroundRoot }]}>
       <LinearGradient
-        colors={isDark ? ["#0c4a6e", "#202936"] : ["#e0f2fe", "#f0f9ff"]}
+        colors={isDark ? ["#0c4a6e", "#171A2B"] : ["#e0f2fe", "#f0f9ff"]}
         style={styles.headerGradient}
       >
         <View style={styles.emergencyRow}>
@@ -130,8 +130,8 @@ export default function WaterServicesScreen() {
               <Animated.View key={pro.id} entering={FadeInUp.delay(index * 80).duration(400)}>
                 <View style={[styles.proCard, { backgroundColor: theme.card, borderColor: theme.cardBorder }]}>
                   <View style={styles.proHeader}>
-                    <View style={[styles.proIcon, { backgroundColor: "#2E96EF20" }]}>
-                      <Feather name="droplet" size={24} color="#2E96EF" />
+                    <View style={[styles.proIcon, { backgroundColor: "#5145CD20" }]}>
+                      <Feather name="droplet" size={24} color="#5145CD" />
                     </View>
                     <View style={styles.proInfo}>
                       <ThemedText style={[styles.proName, { color: theme.text }]}>{pro.name}</ThemedText>
@@ -194,7 +194,7 @@ export default function WaterServicesScreen() {
               <Animated.View key={discussion.id} entering={FadeInUp.delay(index * 80).duration(400)}>
                 <Pressable style={[styles.discussionCard, { backgroundColor: theme.card, borderColor: theme.cardBorder }]}>
                   <View style={styles.discussionHeader}>
-                    <View style={[styles.authorAvatar, { backgroundColor: "#2E96EF" }]}>
+                    <View style={[styles.authorAvatar, { backgroundColor: "#5145CD" }]}>
                       <ThemedText style={styles.authorInitial}>{discussion.author.charAt(0)}</ThemedText>
                     </View>
                     <View style={styles.discussionMeta}>
@@ -202,9 +202,9 @@ export default function WaterServicesScreen() {
                       <ThemedText style={[styles.postTime, { color: theme.textSecondary }]}>{discussion.time}</ThemedText>
                     </View>
                     {discussion.solved ? (
-                      <View style={[styles.solvedBadge, { backgroundColor: "#00BB7720" }]}>
-                        <Feather name="check-circle" size={14} color="#00BB77" />
-                        <ThemedText style={[styles.solvedText, { color: "#00BB77" }]}>সমাধান</ThemedText>
+                      <View style={[styles.solvedBadge, { backgroundColor: "#12B88620" }]}>
+                        <Feather name="check-circle" size={14} color="#12B886" />
+                        <ThemedText style={[styles.solvedText, { color: "#12B886" }]}>সমাধান</ThemedText>
                       </View>
                     ) : null}
                   </View>
@@ -214,8 +214,8 @@ export default function WaterServicesScreen() {
                   </ThemedText>
                   <View style={styles.tagsRow}>
                     {discussion.tags.map((tag: string, i: number) => (
-                      <View key={i} style={[styles.tag, { backgroundColor: "#2E96EF20" }]}>
-                        <ThemedText style={[styles.tagText, { color: "#2E96EF" }]}>{tag}</ThemedText>
+                      <View key={i} style={[styles.tag, { backgroundColor: "#5145CD20" }]}>
+                        <ThemedText style={[styles.tagText, { color: "#5145CD" }]}>{tag}</ThemedText>
                       </View>
                     ))}
                   </View>

@@ -118,11 +118,11 @@ export default function RfqScreen() {
             {item.createdAtIso && !item.id.includes("-seed-") ? timeAgo(item.createdAtIso, language) : tr(item.createdAt)}
           </ThemedText>
         </View>
-        <View style={[styles.statusBadge, { backgroundColor: item.status === "open" ? "#00BB7720" : theme.backgroundSecondary }]}>
+        <View style={[styles.statusBadge, { backgroundColor: item.status === "open" ? "#12B88620" : theme.backgroundSecondary }]}>
           <ThemedText
             style={[
               styles.statusText,
-              { color: item.status === "open" ? "#00BB77" : theme.textSecondary },
+              { color: item.status === "open" ? "#12B886" : theme.textSecondary },
             ]}
           >
             {item.status === "open" ? tr("Open") : tr("Closed")}

@@ -125,7 +125,7 @@ export default function UserSearchScreen() {
         <View style={styles.userInfo}>
           <View style={styles.userNameRow}>
             <ThemedText style={[styles.userName, { color: theme.text }]} numberOfLines={1}>{item.name}</ThemedText>
-            {item.verified ? <Feather name="check-circle" size={14} color="#2E96EF" /> : null}
+            {item.verified ? <Feather name="check-circle" size={14} color="#5145CD" /> : null}
           </View>
           <ThemedText style={[styles.userMeta, { color: theme.textSecondary }]}>{metaOf(item)}</ThemedText>
         </View>

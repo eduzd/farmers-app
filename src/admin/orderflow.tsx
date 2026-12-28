@@ -182,8 +182,8 @@ export function OrderProgress({ order, onChanged }: { order: any; onChanged: () 
         );
       })}
       {cancelled ? (
-        <View style={{ flexDirection: "row", gap: 10, alignItems: "center", marginTop: 12, padding: 12, borderRadius: 12, backgroundColor: "#DA2F2F12" }}>
-          <Feather name="x-circle" size={18} color="#DA2F2F" />
+        <View style={{ flexDirection: "row", gap: 10, alignItems: "center", marginTop: 12, padding: 12, borderRadius: 12, backgroundColor: "#E5485D12" }}>
+          <Feather name="x-circle" size={18} color="#E5485D" />
           <Text style={{ color: theme.error, fontWeight: "700", flex: 1 }}>
             {L("This order was cancelled", "এই অর্ডার বাতিল হয়েছে")}{when("cancelled") ? ` · ${fmtDate(when("cancelled"))}` : ""}
           </Text>
@@ -378,7 +378,7 @@ export function DeliverySettings() {
         ))}
       </Card>
       {errors.length ? <View style={{ gap: 4 }}>{errors.map((e) => <Text key={e} style={{ color: theme.error, fontSize: 12.5 }}>• {e}</Text>)}</View> : null}
-      {msg ? <Text style={{ color: msg.ok ? "#00875A" : "#DA2F2F", fontWeight: "600" }}>{msg.text}</Text> : null}
+      {msg ? <Text style={{ color: msg.ok ? "#00875A" : "#E5485D", fontWeight: "600" }}>{msg.text}</Text> : null}
       <View style={{ flexDirection: "row", gap: 10 }}>
         {changed ? <Btn kind="ghost" label={L("Undo changes", "পরিবর্তন বাদ দিন")} onPress={() => reset(d)} /> : null}
         <Btn testID="delivery-save" style={{ flex: 1 }} icon="save" label={changed ? L("Save charges", "চার্জ সংরক্ষণ") : L("No changes", "কোনো পরিবর্তন নেই")} disabled={!changed || errors.length > 0} busy={busy} onPress={save} />

@@ -106,9 +106,9 @@ export default function TransportScreen() {
             </View>
           </View>
           {item.available ? (
-            <View style={[styles.statusDot, { backgroundColor: "#2E96EF" }]} />
+            <View style={[styles.statusDot, { backgroundColor: "#5145CD" }]} />
           ) : (
-            <View style={[styles.statusDot, { backgroundColor: "#DA2F2F" }]} />
+            <View style={[styles.statusDot, { backgroundColor: "#E5485D" }]} />
           )}
         </View>
 

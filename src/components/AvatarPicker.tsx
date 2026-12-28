@@ -38,7 +38,7 @@ export interface AvatarOption {
 }
 
 const BACKGROUNDS = [
-  "#FFF1DE", "#E3F4FF", "#FCE7F3", "#D8FFF2", "#FEE2E2", 
+  "#FFF1DE", "#ECEBFF", "#FCE7F3", "#D8FFF2", "#FEE2E2", 
   "#E0E7FF", "#CFFAFE", "#FDE68A", "#C7D2FE", "#B0FFE2",
   "#FBCFE8", "#CFEBFF", "#FED7AA", "#DDD6FE", "#B0FFE2",
   "#F5D0FE", "#D8FFF2", "#FECACA", "#C4B5FD", "#6EE7B7",

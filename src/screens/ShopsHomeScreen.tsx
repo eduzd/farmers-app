@@ -20,15 +20,15 @@ const { width: SCREEN_WIDTH } = Dimensions.get("window");
 
 const SHOP_CATEGORIES = [
   { id: "all", label: "সব", icon: "grid", color: "#37B1FF" },
-  { id: "seeds", label: "বীজ", icon: "sun", color: "#00BB77" },
+  { id: "seeds", label: "বীজ", icon: "sun", color: "#12B886" },
   { id: "fertilizer", label: "সার", icon: "droplet", color: "#37B1FF" },
   { id: "equipment", label: "যন্ত্রপাতি", icon: "tool", color: "#B25E09" },
-  { id: "feed", label: "খাদ্য", icon: "package", color: "#3D38D0" },
-  { id: "medicine", label: "ওষুধ", icon: "heart", color: "#DA2F2F" },
-  { id: "organic", label: "অর্গানিক", icon: "zap", color: "#00BB77" },
+  { id: "feed", label: "খাদ্য", icon: "package", color: "#5145CD" },
+  { id: "medicine", label: "ওষুধ", icon: "heart", color: "#E5485D" },
+  { id: "organic", label: "অর্গানিক", icon: "zap", color: "#12B886" },
   { id: "dairy", label: "দুগ্ধ", icon: "coffee", color: "#B25E09" },
   { id: "fish", label: "মাছ", icon: "anchor", color: "#37B1FF" },
-  { id: "poultry", label: "পোল্ট্রি", icon: "feather", color: "#FF4BB7" },
+  { id: "poultry", label: "পোল্ট্রি", icon: "feather", color: "#F472B6" },
 ];
 
 const CATEGORY_LABELS: Record<string, string> = {

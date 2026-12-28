@@ -170,19 +170,19 @@ export default function NearbyFarmersScreen() {
               <View
                 style={[
                   styles.openBadge,
-                  { backgroundColor: item.openNow ? "#2E96EF15" : "#DA2F2F15" },
+                  { backgroundColor: item.openNow ? "#5145CD15" : "#E5485D15" },
                 ]}
               >
                 <View
                   style={[
                     styles.openDot,
-                    { backgroundColor: item.openNow ? "#2E96EF" : "#DA2F2F" },
+                    { backgroundColor: item.openNow ? "#5145CD" : "#E5485D" },
                   ]}
                 />
                 <ThemedText
                   style={[
                     styles.openText,
-                    { color: item.openNow ? "#2E96EF" : "#DA2F2F" },
+                    { color: item.openNow ? "#5145CD" : "#E5485D" },
                   ]}
                 >
                   {item.openNow ? "খোলা" : "বন্ধ"}

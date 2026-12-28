@@ -374,11 +374,11 @@ const styles = StyleSheet.create({
     width: 8,
     height: 8,
     borderRadius: 4,
-    backgroundColor: "#00BB77",
+    backgroundColor: "#12B886",
   },
   availableText: {
     fontSize: 12,
-    color: "#00BB77",
+    color: "#12B886",
     fontWeight: "500",
   },
   specialty: {

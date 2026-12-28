@@ -29,7 +29,7 @@ export type ShopSummary = {
 };
 
 export function ShopLogo({ shop, size = 52 }: { shop: Pick<ShopSummary, "name" | "logo" | "themeColor">; size?: number }) {
-  const color = shop.themeColor || "#00BB77";
+  const color = shop.themeColor || "#12B886";
   const initials = (shop.name || "?").split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
   if (shop.logo) return <Image source={{ uri: shop.logo }} style={{ width: size, height: size, borderRadius: size / 2 }} contentFit="cover" />;
   return (
@@ -293,7 +293,7 @@ const styles = StyleSheet.create({
   meta: { flexDirection: "row", alignItems: "center", gap: 4 },
   card: { flex: 1, maxWidth: "48.5%", borderRadius: 14, borderWidth: 1, overflow: "hidden" },
   cardImg: { width: "100%", aspectRatio: 1 },
-  outTag: { position: "absolute", top: 8, left: 8, backgroundColor: "#DA2F2F", borderRadius: 8, paddingHorizontal: 8, paddingVertical: 3 },
+  outTag: { position: "absolute", top: 8, left: 8, backgroundColor: "#E5485D", borderRadius: 8, paddingHorizontal: 8, paddingVertical: 3 },
   outText: { color: "#fff", fontSize: 11, fontWeight: "700" },
   empty: { alignItems: "center", paddingTop: 40, paddingHorizontal: 24 },
   retry: { marginTop: 12, borderWidth: 1.5, borderRadius: 10, paddingHorizontal: 16, paddingVertical: 8 },

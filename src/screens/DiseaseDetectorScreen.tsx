@@ -29,7 +29,7 @@ const CATS: { id: string; en: string; bn: string; icon: any }[] = [
 const SEV: Record<string, { c: string; en: string; bn: string }> = {
   low: { c: "#00875A", en: "Mild", bn: "হালকা" },
   medium: { c: "#B25E09", en: "Moderate", bn: "মাঝারি" },
-  high: { c: "#DA2F2F", en: "Serious", bn: "গুরুতর" },
+  high: { c: "#E5485D", en: "Serious", bn: "গুরুতর" },
 };
 
 export default function DiseaseDetectorScreen() {

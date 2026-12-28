@@ -53,7 +53,7 @@ const SIZES = {
   },
 };
 
-function VerifiedBadge({ size, color = "#00BB77" }: { size: number; color?: string }) {
+function VerifiedBadge({ size, color = "#12B886" }: { size: number; color?: string }) {
   const darkerColor = "#00875A";
   const lighterColor = "#22D193";
   
@@ -177,7 +177,7 @@ export function UserAvatar({
       {/* Corners never shared: profile badge bottom-left, online dot bottom-right, welfare tick top-right. */}
       {isWelfareMember ? (
         <View style={[styles.badgeContainer, styles.welfareTopRight]}>
-          <VerifiedBadge size={Math.max(14, Math.round(sizeConfig.avatar * 0.34))} color="#00BB77" />
+          <VerifiedBadge size={Math.max(14, Math.round(sizeConfig.avatar * 0.34))} color="#12B886" />
         </View>
       ) : null}
       {presence ? (
@@ -187,7 +187,7 @@ export function UserAvatar({
           style={[
             styles.onlineDot,
             {
-              backgroundColor: presence === "online" ? "#00BB77" : "#9CA3AF",
+              backgroundColor: presence === "online" ? "#12B886" : "#9CA3AF",
               width: onlineSize,
               height: onlineSize,
               borderRadius: onlineSize / 2,
@@ -230,7 +230,7 @@ const styles = StyleSheet.create({
     position: "absolute",
     right: 0,
     bottom: 0,
-    backgroundColor: "#00BB77",
+    backgroundColor: "#12B886",
   },
   badgeContainer: {
     position: "absolute",

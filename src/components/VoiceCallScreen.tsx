@@ -174,12 +174,12 @@ export function VoiceCallScreen({
   return (
     <Modal visible={visible} animationType="slide" statusBarTranslucent>
       <LinearGradient
-        colors={["#202936", "#202936", "#202936"]}
+        colors={["#171A2B", "#171A2B", "#171A2B"]}
         style={[styles.container, { paddingTop: insets.top + 20, paddingBottom: insets.bottom + 20 }]}
       >
         {status === "ringing" && (
           <View style={styles.incomingBadge}>
-            <Feather name="phone-incoming" size={16} color="#00BB77" />
+            <Feather name="phone-incoming" size={16} color="#12B886" />
             <Text style={styles.incomingBadgeText}>ইনকামিং কল</Text>
           </View>
         )}
@@ -188,7 +188,7 @@ export function VoiceCallScreen({
           <Animated.View style={[styles.avatarContainer, pulseStyle]}>
             <View style={styles.avatarRing}>
               <LinearGradient
-                colors={status === "connected" ? ["#00BB77", "#00BB77"] : ["#2E96EF", "#2E96EF"]}
+                colors={status === "connected" ? ["#12B886", "#12B886"] : ["#5145CD", "#5145CD"]}
                 style={styles.avatar}
               >
                 <Text style={styles.avatarText}>
@@ -238,7 +238,7 @@ export function VoiceCallScreen({
                   <AppIcon
                     name={isMuted ? "mic-off" : "mic"}
                     size={24}
-                    color={isMuted ? "#DA2F2F" : "white"}
+                    color={isMuted ? "#E5485D" : "white"}
                   />
                 </View>
                 <Text style={styles.controlLabel}>
@@ -267,7 +267,7 @@ export function VoiceCallScreen({
                   <AppIcon
                     name={isSpeakerOn ? "volume-2" : "volume"}
                     size={24}
-                    color={isSpeakerOn ? "#00BB77" : "white"}
+                    color={isSpeakerOn ? "#12B886" : "white"}
                   />
                 </View>
                 <Text style={styles.controlLabel}>
@@ -301,7 +301,7 @@ export function VoiceCallScreen({
                   <AppIcon
                     name={isVideoOn ? "video" : "video-off"}
                     size={24}
-                    color={isVideoOn ? "#2E96EF" : "white"}
+                    color={isVideoOn ? "#5145CD" : "white"}
                   />
                 </View>
                 <Text style={styles.controlLabel}>
@@ -317,7 +317,7 @@ export function VoiceCallScreen({
                   <Feather
                     name="bluetooth"
                     size={24}
-                    color={isBluetoothOn ? "#3D38D0" : "white"}
+                    color={isBluetoothOn ? "#5145CD" : "white"}
                   />
                 </View>
                 <Text style={styles.controlLabel}>
@@ -439,7 +439,7 @@ const styles = StyleSheet.create({
     marginTop: 10,
   },
   incomingBadgeText: {
-    color: "#00BB77",
+    color: "#12B886",
     fontSize: 14,
     fontWeight: "600",
   },
@@ -474,7 +474,7 @@ const styles = StyleSheet.create({
     position: "absolute",
     bottom: 8,
     right: 8,
-    backgroundColor: "#202936",
+    backgroundColor: "#171A2B",
     padding: 4,
     borderRadius: 12,
   },
@@ -482,7 +482,7 @@ const styles = StyleSheet.create({
     width: 16,
     height: 16,
     borderRadius: 8,
-    backgroundColor: "#00BB77",
+    backgroundColor: "#12B886",
   },
   userName: {
     fontSize: 32,
@@ -497,7 +497,7 @@ const styles = StyleSheet.create({
     fontWeight: "500",
   },
   statusTextConnected: {
-    color: "#00BB77",
+    color: "#12B886",
     fontWeight: "600",
   },
   statusTextHold: {
@@ -628,13 +628,13 @@ const styles = StyleSheet.create({
     elevation: 8,
   },
   acceptButton: {
-    backgroundColor: "#00BB77",
+    backgroundColor: "#12B886",
   },
   rejectButton: {
-    backgroundColor: "#DA2F2F",
+    backgroundColor: "#E5485D",
   },
   endCallButton: {
-    backgroundColor: "#DA2F2F",
+    backgroundColor: "#E5485D",
   },
   callingHint: {
     flexDirection: "row",

@@ -45,7 +45,7 @@ type Cfg = {
 };
 
 const OK = "#00875A";
-const BAD = "#DA2F2F";
+const BAD = "#E5485D";
 const WARN = "#B25E09";
 const GREY = "#7A8CA3";
 /** Which languages each voice company can speak. HeyGen has no Bangla. */

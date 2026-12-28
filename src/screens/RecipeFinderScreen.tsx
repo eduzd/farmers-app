@@ -162,10 +162,10 @@ export default function RecipeFinderScreen() {
                       {
                         backgroundColor:
                           recipe.difficulty === "সহজ"
-                            ? "#00BB7720"
+                            ? "#12B88620"
                             : recipe.difficulty === "মাঝারি"
                             ? "#B25E0920"
-                            : "#DA2F2F20",
+                            : "#E5485D20",
                       },
                     ]}
                   >
@@ -175,10 +175,10 @@ export default function RecipeFinderScreen() {
                         {
                           color:
                             recipe.difficulty === "সহজ"
-                              ? "#00BB77"
+                              ? "#12B886"
                               : recipe.difficulty === "মাঝারি"
                               ? "#B25E09"
-                              : "#DA2F2F",
+                              : "#E5485D",
                         },
                       ]}
                     >

@@ -269,7 +269,7 @@ export default function InternationalFishSummitScreen() {
       ]}
       showsVerticalScrollIndicator={false}
     >
-      <View style={[styles.headerCard, { backgroundColor: "#202936" }]}>
+      <View style={[styles.headerCard, { backgroundColor: "#171A2B" }]}>
         <LinearGradient
           colors={["rgba(255,255,255,0.15)", "transparent"]}
           style={styles.headerGradient}
@@ -371,7 +371,7 @@ export default function InternationalFishSummitScreen() {
               {
                 backgroundColor: theme.backgroundRoot,
                 color: theme.text,
-                borderColor: errors.name ? "#DA2F2F" : theme.inputBorder,
+                borderColor: errors.name ? "#E5485D" : theme.inputBorder,
               },
             ]}
             placeholder={isBn ? "আপনার পূর্ণ নাম লিখুন" : "Enter your full name"}
@@ -397,7 +397,7 @@ export default function InternationalFishSummitScreen() {
               {
                 backgroundColor: theme.backgroundRoot,
                 color: theme.text,
-                borderColor: errors.phone ? "#DA2F2F" : theme.inputBorder,
+                borderColor: errors.phone ? "#E5485D" : theme.inputBorder,
               },
             ]}
             placeholder="01XXXXXXXXX"
@@ -425,7 +425,7 @@ export default function InternationalFishSummitScreen() {
               {
                 backgroundColor: theme.backgroundRoot,
                 color: theme.text,
-                borderColor: errors.email ? "#DA2F2F" : theme.inputBorder,
+                borderColor: errors.email ? "#E5485D" : theme.inputBorder,
               },
             ]}
             placeholder={isBn ? "আপনার ইমেইল" : "Your email"}
@@ -473,7 +473,7 @@ export default function InternationalFishSummitScreen() {
               {
                 backgroundColor: theme.backgroundRoot,
                 color: theme.text,
-                borderColor: errors.nidNumber ? "#DA2F2F" : theme.inputBorder,
+                borderColor: errors.nidNumber ? "#E5485D" : theme.inputBorder,
               },
             ]}
             placeholder={isBn ? "আপনার NID নম্বর লিখুন" : "Enter your NID number"}
@@ -505,7 +505,7 @@ export default function InternationalFishSummitScreen() {
               styles.uploadBox,
               {
                 backgroundColor: theme.backgroundRoot,
-                borderColor: errors.photo ? "#DA2F2F" : theme.inputBorder,
+                borderColor: errors.photo ? "#E5485D" : theme.inputBorder,
               },
             ]}
             onPress={() => pickImage("photo")}
@@ -536,7 +536,7 @@ export default function InternationalFishSummitScreen() {
               styles.nidUploadBox,
               {
                 backgroundColor: theme.backgroundRoot,
-                borderColor: errors.nid ? "#DA2F2F" : theme.inputBorder,
+                borderColor: errors.nid ? "#E5485D" : theme.inputBorder,
               },
             ]}
             onPress={() => pickImage("nid")}
@@ -610,8 +610,8 @@ export default function InternationalFishSummitScreen() {
         {[
           { id: "bkash", name: "bKash", color: "#E2136E" },
           { id: "nagad", name: "Nagad", color: "#F6921E" },
-          { id: "rocket", name: "Rocket", color: "#3D38D0" },
-          { id: "bank", name: isBn ? "ব্যাংক ট্রান্সফার" : "Bank Transfer", color: "#3D38D0" },
+          { id: "rocket", name: "Rocket", color: "#5145CD" },
+          { id: "bank", name: isBn ? "ব্যাংক ট্রান্সফার" : "Bank Transfer", color: "#5145CD" },
         ].map((method) => (
           <Pressable
             key={method.id}
@@ -709,7 +709,7 @@ export default function InternationalFishSummitScreen() {
             <AppIcon
               name={submissionProgress >= 30 ? "check-circle" : "circle"}
               size={18}
-              color={submissionProgress >= 30 ? "#00BB77" : theme.textSecondary}
+              color={submissionProgress >= 30 ? "#12B886" : theme.textSecondary}
             />
             <ThemedText style={[styles.verifyStepText, { color: submissionProgress >= 30 ? theme.text : theme.textSecondary }]}>
               {isBn ? "পেমেন্ট গ্রহণ করা হয়েছে" : "Payment received"}
@@ -719,7 +719,7 @@ export default function InternationalFishSummitScreen() {
             <AppIcon
               name={submissionProgress >= 60 ? "check-circle" : "circle"}
               size={18}
-              color={submissionProgress >= 60 ? "#00BB77" : theme.textSecondary}
+              color={submissionProgress >= 60 ? "#12B886" : theme.textSecondary}
             />
             <ThemedText style={[styles.verifyStepText, { color: submissionProgress >= 60 ? theme.text : theme.textSecondary }]}>
               {isBn ? "তথ্য যাচাই করা হচ্ছে" : "Verifying information"}
@@ -729,7 +729,7 @@ export default function InternationalFishSummitScreen() {
             <AppIcon
               name={submissionProgress >= 100 ? "check-circle" : "circle"}
               size={18}
-              color={submissionProgress >= 100 ? "#00BB77" : theme.textSecondary}
+              color={submissionProgress >= 100 ? "#12B886" : theme.textSecondary}
             />
             <ThemedText style={[styles.verifyStepText, { color: submissionProgress >= 100 ? theme.text : theme.textSecondary }]}>
               {isBn ? "আবেদন জমা হচ্ছে" : "Submitting application"}
@@ -743,8 +743,8 @@ export default function InternationalFishSummitScreen() {
   const renderSuccessStep = () => (
     <View style={[styles.successContainer, { backgroundColor: theme.backgroundRoot }]}>
       <View style={[styles.successCard, { backgroundColor: theme.card, borderColor: theme.cardBorder }]}>
-        <View style={[styles.successIcon, { backgroundColor: "#00BB7710" }]}>
-          <Feather name="check-circle" size={60} color="#00BB77" />
+        <View style={[styles.successIcon, { backgroundColor: "#12B88610" }]}>
+          <Feather name="check-circle" size={60} color="#12B886" />
         </View>
         <ThemedText style={[styles.successTitle, { color: theme.text }]}>
           {isBn ? "আবেদন জমা হয়েছে!" : "Application Submitted!"}
@@ -941,7 +941,7 @@ const styles = StyleSheet.create({
     fontFamily: "DMSans_400Regular",
   },
   errorText: {
-    color: "#DA2F2F",
+    color: "#E5485D",
     fontSize: 12,
     marginTop: Spacing.xs,
   },

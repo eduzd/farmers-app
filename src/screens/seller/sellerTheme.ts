@@ -6,20 +6,20 @@
 const LIGHT = {
   bg: "#F5F7FA",
   surface: "#FFFFFF",
-  sidebar: "#202936",
+  sidebar: "#171A2B",
   sidebarText: "#CBD5E1",
-  sidebarActive: "#202936",
+  sidebarActive: "#171A2B",
   border: "#E2E8F0",
-  text: "#202936",
+  text: "#171A2B",
   muted: "#7A8CA3",
   faint: "#7A8CA3",
-  primary: "#2E96EF",
+  primary: "#5145CD",
   primarySoft: "#EFF6FF",
   success: "#00875A",
   successSoft: "#D8FFF2",
   warning: "#B25E09",
   warningSoft: "#FFFBEB",
-  danger: "#DA2F2F",
+  danger: "#E5485D",
   dangerSoft: "#FEF2F2",
   dangerBorder: "#FECACA",
   thead: "#F8FAFC",
@@ -53,11 +53,11 @@ const DARK: SellerPalette = {
 
 const STATUS_LIGHT: Record<string, { fg: string; bg: string }> = {
   pending: { fg: "#B25E09", bg: "#FFF1DE" },
-  confirmed: { fg: "#3D38D0", bg: "#E3F4FF" },
-  processing: { fg: "#3D38D0", bg: "#EDE9FE" },
+  confirmed: { fg: "#5145CD", bg: "#ECEBFF" },
+  processing: { fg: "#5145CD", bg: "#EDE9FE" },
   shipped: { fg: "#1F86DB", bg: "#CFFAFE" },
   delivered: { fg: "#00875A", bg: "#D8FFF2" },
-  cancelled: { fg: "#DA2F2F", bg: "#FEE2E2" },
+  cancelled: { fg: "#E5485D", bg: "#FEE2E2" },
 };
 const STATUS_DARK: Record<string, { fg: string; bg: string }> = {
   pending: { fg: "#F2A23A", bg: "#382810" },
@@ -99,5 +99,5 @@ export const NEXT_STATUS: Record<string, string[]> = {
   cancelled: [],
 };
 
-export const THEME_SWATCHES = ["#2E96EF", "#3D38D0", "#00875A", "#3D38D0", "#FF4BB7", "#B25E09", "#B25E09", "#202936"];
+export const THEME_SWATCHES = ["#5145CD", "#5145CD", "#00875A", "#5145CD", "#F472B6", "#B25E09", "#B25E09", "#171A2B"];
 export const CATEGORIES = ["vegetables", "fruits", "grains", "fish", "livestock", "dairy", "seeds", "fertilizer", "equipment", "other"];

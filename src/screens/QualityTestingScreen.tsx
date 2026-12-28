@@ -125,9 +125,9 @@ export default function QualityTestingScreen() {
                       </View>
                     </View>
                     {lab.accredited ? (
-                      <View style={[styles.accreditedBadge, { backgroundColor: "#00BB7720" }]}>
-                        <Feather name="check-circle" size={14} color="#00BB77" />
-                        <ThemedText style={[styles.accreditedText, { color: "#00BB77" }]}>স্বীকৃত</ThemedText>
+                      <View style={[styles.accreditedBadge, { backgroundColor: "#12B88620" }]}>
+                        <Feather name="check-circle" size={14} color="#12B886" />
+                        <ThemedText style={[styles.accreditedText, { color: "#12B886" }]}>স্বীকৃত</ThemedText>
                       </View>
                     ) : null}
                   </View>
@@ -170,11 +170,11 @@ export default function QualityTestingScreen() {
                   <View
                     style={[
                       styles.statusBadge,
-                      { backgroundColor: test.status === "completed" ? "#00BB7720" : "#B25E0920" },
+                      { backgroundColor: test.status === "completed" ? "#12B88620" : "#B25E0920" },
                     ]}
                   >
                     <ThemedText
-                      style={[styles.statusText, { color: test.status === "completed" ? "#00BB77" : "#B25E09" }]}
+                      style={[styles.statusText, { color: test.status === "completed" ? "#12B886" : "#B25E09" }]}
                     >
                       {test.status === "completed" ? "সম্পন্ন" : "চলমান"}
                     </ThemedText>
@@ -191,8 +191,8 @@ export default function QualityTestingScreen() {
                   </View>
                   {test.result ? (
                     <View style={styles.myTestDetail}>
-                      <Feather name="check-circle" size={14} color="#00BB77" />
-                      <ThemedText style={[styles.myTestDetailText, { color: "#00BB77" }]}>ফলাফল: {test.result}</ThemedText>
+                      <Feather name="check-circle" size={14} color="#12B886" />
+                      <ThemedText style={[styles.myTestDetailText, { color: "#12B886" }]}>ফলাফল: {test.result}</ThemedText>
                     </View>
                   ) : null}
                 </View>

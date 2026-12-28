@@ -324,8 +324,8 @@ function ShiftingBackground({ live }: { live: boolean }) {
     };
   }, [shift, sheen]);
 
-  const base: [string, string, string] = live ? [Palette.leafLight, Palette.leaf, Palette.leafDark] : ["#2A3646", "#202936", "#161D27"];
-  const alt: [string, string, string] = live ? ["#2E96EF", "#3D38D0", "#202936"] : ["#34425A", "#263142", "#1A2230"];
+  const base: [string, string, string] = live ? [Palette.leafLight, Palette.leaf, Palette.leafDark] : ["#2A3646", "#171A2B", "#161D27"];
+  const alt: [string, string, string] = live ? ["#5145CD", "#5145CD", "#171A2B"] : ["#34425A", "#263142", "#1A2230"];
   return (
     <View pointerEvents="none" style={StyleSheet.absoluteFill}>
       <LinearGradient colors={base} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />

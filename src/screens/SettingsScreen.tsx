@@ -332,8 +332,8 @@ export default function SettingsScreen() {
             onPress={handleLogout}
           >
             <View style={styles.settingLeft}>
-              <Feather name="log-out" size={20} color="#DA2F2F" />
-              <ThemedText style={[styles.settingLabel, { color: "#DA2F2F" }]}>
+              <Feather name="log-out" size={20} color="#E5485D" />
+              <ThemedText style={[styles.settingLabel, { color: "#E5485D" }]}>
                 {t("auth.signOut")}
               </ThemedText>
             </View>
@@ -723,7 +723,7 @@ const styles = StyleSheet.create({
     gap: Spacing.md,
     padding: Spacing["2xl"],
     borderTopWidth: 1,
-    borderTopColor: "#D6EAF8",
+    borderTopColor: "#E3E6EF",
   },
   cancelButton: {
     flex: 1,

@@ -12,8 +12,8 @@ const MONTHS = ['বৈশাখ', 'জ্যৈষ্ঠ', 'আষাঢ়', '
 const ENGLISH_MONTHS = ['এপ্রিল-মে', 'মে-জুন', 'জুন-জুলাই', 'জুলাই-আগস্ট', 'আগস্ট-সেপ্টে', 'সেপ্টে-অক্টো', 'অক্টো-নভে', 'নভে-ডিসে', 'ডিসে-জানু', 'জানু-ফেব্রু', 'ফেব্রু-মার্চ', 'মার্চ-এপ্রিল'];
 
 const SEASONS = [
-  { id: 'kharif1', name: 'খরিফ-১', months: [0, 1, 2, 3], color: '#00BB77' },
-  { id: 'kharif2', name: 'খরিফ-২', months: [4, 5, 6, 7], color: '#2E96EF' },
+  { id: 'kharif1', name: 'খরিফ-১', months: [0, 1, 2, 3], color: '#12B886' },
+  { id: 'kharif2', name: 'খরিফ-২', months: [4, 5, 6, 7], color: '#5145CD' },
   { id: 'rabi', name: 'রবি', months: [8, 9, 10, 11], color: '#B25E09' },
 ];
 
@@ -24,7 +24,7 @@ const CROPS = [
     category: 'ধান',
     plantingMonths: [0, 1],
     harvestMonths: [3, 4],
-    color: '#00BB77',
+    color: '#12B886',
     tips: 'বৈশাখ-জ্যৈষ্ঠ মাসে বপন, শ্রাবণ-ভাদ্র মাসে ফসল তোলা',
   },
   {
@@ -33,7 +33,7 @@ const CROPS = [
     category: 'ধান',
     plantingMonths: [2, 3],
     harvestMonths: [6, 7],
-    color: '#2E96EF',
+    color: '#5145CD',
     tips: 'আষাঢ়-শ্রাবণে চারা রোপণ, কার্তিক-অগ্রহায়ণে কাটা',
   },
   {
@@ -42,7 +42,7 @@ const CROPS = [
     category: 'ধান',
     plantingMonths: [8, 9],
     harvestMonths: [11, 0],
-    color: '#3D38D0',
+    color: '#5145CD',
     tips: 'পৌষ-মাঘে রোপণ, চৈত্র-বৈশাখে ফসল তোলা',
   },
   {
@@ -60,7 +60,7 @@ const CROPS = [
     category: 'সবজি',
     plantingMonths: [6, 7],
     harvestMonths: [9, 10],
-    color: '#FF4BB7',
+    color: '#F472B6',
     tips: 'কার্তিক-অগ্রহায়ণে রোপণ, মাঘ-ফাল্গুনে তোলা',
   },
   {
@@ -69,7 +69,7 @@ const CROPS = [
     category: 'আঁশ',
     plantingMonths: [11, 0],
     harvestMonths: [3, 4],
-    color: '#00BB77',
+    color: '#12B886',
     tips: 'চৈত্র-বৈশাখে বপন, শ্রাবণ-ভাদ্রে কাটা',
   },
   {
@@ -87,7 +87,7 @@ const CROPS = [
     category: 'সবজি',
     plantingMonths: [7, 8],
     harvestMonths: [11, 0],
-    color: '#DA2F2F',
+    color: '#E5485D',
     tips: 'অগ্রহায়ণ-পৌষে রোপণ, চৈত্র-বৈশাখে তোলা',
   },
   {
@@ -105,7 +105,7 @@ const CROPS = [
     category: 'সবজি',
     plantingMonths: [5, 6],
     harvestMonths: [8, 9, 10],
-    color: '#DA2F2F',
+    color: '#E5485D',
     tips: 'আশ্বিন-কার্তিকে চারা রোপণ, পৌষ থেকে ফল তোলা',
   },
   {
@@ -262,7 +262,7 @@ export default function CropCalendarScreen() {
       borderRadius: 2,
     },
     monthCellPlanting: {
-      backgroundColor: '#00BB77',
+      backgroundColor: '#12B886',
     },
     monthCellHarvest: {
       backgroundColor: '#B25E09',
@@ -381,7 +381,7 @@ export default function CropCalendarScreen() {
                 <Text style={styles.tipText}>{crop.tips}</Text>
                 <View style={styles.legendRow}>
                   <View style={styles.legendItem}>
-                    <View style={[styles.legendDot, { backgroundColor: '#00BB77' }]} />
+                    <View style={[styles.legendDot, { backgroundColor: '#12B886' }]} />
                     <Text style={styles.legendText}>রোপণ/বপন</Text>
                   </View>
                   <View style={styles.legendItem}>

@@ -25,9 +25,9 @@ const VET_CATEGORIES = [
 const VETS: any[] = [];
 
 const EMERGENCY_SERVICES = [
-  { title: "জরুরি হটলাইন", number: "16263", icon: "phone-call", color: "#DA2F2F" },
+  { title: "জরুরি হটলাইন", number: "16263", icon: "phone-call", color: "#E5485D" },
   { title: "অ্যাম্বুলেন্স", number: "01711-XXXX", icon: "truck", color: "#B25E09" },
-  { title: "রাত্রি সেবা", number: "01811-XXXX", icon: "moon", color: "#3D38D0" },
+  { title: "রাত্রি সেবা", number: "01811-XXXX", icon: "moon", color: "#5145CD" },
 ];
 
 export default function VeterinaryScreen() {
@@ -123,14 +123,14 @@ export default function VeterinaryScreen() {
                     <View style={styles.vetNameRow}>
                       <ThemedText style={[styles.vetName, { color: theme.text }]}>{vet.name}</ThemedText>
                       {vet.available ? (
-                        <View style={[styles.statusBadge, { backgroundColor: "#00BB7720" }]}>
-                          <View style={[styles.statusDot, { backgroundColor: "#00BB77" }]} />
-                          <ThemedText style={[styles.statusText, { color: "#00BB77" }]}>অনলাইন</ThemedText>
+                        <View style={[styles.statusBadge, { backgroundColor: "#12B88620" }]}>
+                          <View style={[styles.statusDot, { backgroundColor: "#12B886" }]} />
+                          <ThemedText style={[styles.statusText, { color: "#12B886" }]}>অনলাইন</ThemedText>
                         </View>
                       ) : (
-                        <View style={[styles.statusBadge, { backgroundColor: "#DA2F2F20" }]}>
-                          <View style={[styles.statusDot, { backgroundColor: "#DA2F2F" }]} />
-                          <ThemedText style={[styles.statusText, { color: "#DA2F2F" }]}>অফলাইন</ThemedText>
+                        <View style={[styles.statusBadge, { backgroundColor: "#E5485D20" }]}>
+                          <View style={[styles.statusDot, { backgroundColor: "#E5485D" }]} />
+                          <ThemedText style={[styles.statusText, { color: "#E5485D" }]}>অফলাইন</ThemedText>
                         </View>
                       )}
                     </View>

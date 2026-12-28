@@ -13,7 +13,7 @@ import { AppIcon } from "@/components/icons/AppIcon";
 
 const taka = (n: number) => `৳${Math.round(Number(n) || 0).toLocaleString("en-IN")}`;
 const STATUSES = ["pending", "confirmed", "processing", "shipped", "delivered", "cancelled"];
-const STATUS_COLOR: Record<string, string> = { pending: "#B25E09", confirmed: "#3D38D0", processing: "#3D38D0", shipped: "#1F86DB", delivered: "#00875A", cancelled: "#DA2F2F" };
+const STATUS_COLOR: Record<string, string> = { pending: "#B25E09", confirmed: "#5145CD", processing: "#5145CD", shipped: "#1F86DB", delivered: "#00875A", cancelled: "#E5485D" };
 
 function useL() {
   const { language } = useI18n();
@@ -283,9 +283,9 @@ export function AdminMarketplacePanel({ onOpen, onOpenSellerHub }: { onOpen: (ta
   const pending = Number(data?.ordersByStatus?.pending || 0);
   const tiles: { tab: "orders" | "stores" | "listings" | "delivery"; icon: any; color: string; label: string; value: string; sub: string }[] = [
     { tab: "orders", icon: "shopping-bag", color: "#B25E09", label: L("Orders", "অর্ডার"), value: String(data?.orders ?? "–"), sub: pending ? L(`${pending} waiting`, `${pending}টি অপেক্ষায়`) : L("None waiting", "কোনো অপেক্ষা নেই") },
-    { tab: "stores", icon: "briefcase", color: "#2E96EF", label: L("Sellers", "বিক্রেতা"), value: String(data?.stores ?? "–"), sub: data?.suspendedStores ? L(`${data.suspendedStores} suspended`, `${data.suspendedStores}টি স্থগিত`) : L("All active", "সব চালু") },
-    { tab: "listings", icon: "package", color: "#3D38D0", label: L("Listings", "লিস্টিং"), value: String(data?.listings ?? "–"), sub: data?.hiddenListings ? L(`${data.hiddenListings} hidden`, `${data.hiddenListings}টি লুকানো`) : L("All visible", "সব দৃশ্যমান") },
-    { tab: "delivery", icon: "truck", color: "#00BB77", label: L("Sales", "বিক্রি"), value: data ? taka(data.revenue) : "–", sub: L("Delivery charges", "ডেলিভারি চার্জ") },
+    { tab: "stores", icon: "briefcase", color: "#5145CD", label: L("Sellers", "বিক্রেতা"), value: String(data?.stores ?? "–"), sub: data?.suspendedStores ? L(`${data.suspendedStores} suspended`, `${data.suspendedStores}টি স্থগিত`) : L("All active", "সব চালু") },
+    { tab: "listings", icon: "package", color: "#5145CD", label: L("Listings", "লিস্টিং"), value: String(data?.listings ?? "–"), sub: data?.hiddenListings ? L(`${data.hiddenListings} hidden`, `${data.hiddenListings}টি লুকানো`) : L("All visible", "সব দৃশ্যমান") },
+    { tab: "delivery", icon: "truck", color: "#12B886", label: L("Sales", "বিক্রি"), value: data ? taka(data.revenue) : "–", sub: L("Delivery charges", "ডেলিভারি চার্জ") },
   ];
   return (
     <View testID="admin-marketplace-panel" style={{ marginBottom: 16 }}>

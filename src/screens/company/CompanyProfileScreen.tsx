@@ -352,19 +352,19 @@ export default function CompanyProfileScreen() {
           <ThemedText type="h4" style={styles.sectionTitle}>{t("vendor.quickActions")}</ThemedText>
           <View style={styles.quickActionsRow}>
             <Pressable
-              style={[styles.quickActionBtn, { backgroundColor: "#00BB7715" }]}
+              style={[styles.quickActionBtn, { backgroundColor: "#12B88615" }]}
               onPress={() => Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light)}
             >
-              <View style={[styles.quickActionIcon, { backgroundColor: "#00BB77" }]}>
+              <View style={[styles.quickActionIcon, { backgroundColor: "#12B886" }]}>
                 <Feather name="plus" size={18} color="#FFFFFF" />
               </View>
               <ThemedText style={[styles.quickActionText, { color: theme.text }]}>{t("vendor.addProduct")}</ThemedText>
             </Pressable>
             <Pressable
-              style={[styles.quickActionBtn, { backgroundColor: "#2E96EF15" }]}
+              style={[styles.quickActionBtn, { backgroundColor: "#5145CD15" }]}
               onPress={() => Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light)}
             >
-              <View style={[styles.quickActionIcon, { backgroundColor: "#2E96EF" }]}>
+              <View style={[styles.quickActionIcon, { backgroundColor: "#5145CD" }]}>
                 <Feather name="clipboard" size={18} color="#FFFFFF" />
               </View>
               <ThemedText style={[styles.quickActionText, { color: theme.text }]}>{t("vendor.orders")}</ThemedText>
@@ -379,13 +379,13 @@ export default function CompanyProfileScreen() {
               <ThemedText style={[styles.quickActionText, { color: theme.text }]}>{language === "bn" ? "রিপোর্ট" : "Report"}</ThemedText>
             </Pressable>
             <Pressable
-              style={[styles.quickActionBtn, { backgroundColor: "#3D38D015" }]}
+              style={[styles.quickActionBtn, { backgroundColor: "#5145CD15" }]}
               onPress={() => {
                 Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
                 setShowEditModal(true);
               }}
             >
-              <View style={[styles.quickActionIcon, { backgroundColor: "#3D38D0" }]}>
+              <View style={[styles.quickActionIcon, { backgroundColor: "#5145CD" }]}>
                 <Feather name="settings" size={18} color="#FFFFFF" />
               </View>
               <ThemedText style={[styles.quickActionText, { color: theme.text }]}>{language === "bn" ? "সেটিংস" : "Settings"}</ThemedText>
@@ -519,8 +519,8 @@ export default function CompanyProfileScreen() {
           <ScrollView style={styles.policyContent} contentContainerStyle={{ paddingBottom: insets.bottom + Spacing.xl }}>
             <View style={[styles.policySection, { backgroundColor: theme.card, borderColor: theme.cardBorder }]}>
               <View style={styles.policySectionHeader}>
-                <View style={[styles.policyIconSmall, { backgroundColor: "#00BB7720" }]}>
-                  <Feather name="refresh-cw" size={18} color="#00BB77" />
+                <View style={[styles.policyIconSmall, { backgroundColor: "#12B88620" }]}>
+                  <Feather name="refresh-cw" size={18} color="#12B886" />
                 </View>
                 <ThemedText type="h4">{t("vendor.returnPolicy")}</ThemedText>
               </View>
@@ -531,8 +531,8 @@ export default function CompanyProfileScreen() {
 
             <View style={[styles.policySection, { backgroundColor: theme.card, borderColor: theme.cardBorder }]}>
               <View style={styles.policySectionHeader}>
-                <View style={[styles.policyIconSmall, { backgroundColor: "#2E96EF20" }]}>
-                  <Feather name="truck" size={18} color="#2E96EF" />
+                <View style={[styles.policyIconSmall, { backgroundColor: "#5145CD20" }]}>
+                  <Feather name="truck" size={18} color="#5145CD" />
                 </View>
                 <ThemedText type="h4">{t("vendor.shippingPolicy")}</ThemedText>
               </View>
@@ -554,7 +554,7 @@ export default function CompanyProfileScreen() {
                   if (!method) return null;
                   return (
                     <View key={methodId} style={styles.paymentMethodItem}>
-                      <Feather name="check-circle" size={16} color="#00BB77" />
+                      <Feather name="check-circle" size={16} color="#12B886" />
                       <ThemedText style={{ color: theme.text }}>{method.label}</ThemedText>
                     </View>
                   );
@@ -956,20 +956,20 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
   statCardGradient1: {
-    backgroundColor: "#00BB77",
-    borderColor: "#00BB77",
+    backgroundColor: "#12B886",
+    borderColor: "#12B886",
   },
   statCardGradient2: {
-    backgroundColor: "#2E96EF",
-    borderColor: "#2E96EF",
+    backgroundColor: "#5145CD",
+    borderColor: "#5145CD",
   },
   statCardGradient3: {
     backgroundColor: "#B25E09",
     borderColor: "#B25E09",
   },
   statCardGradient4: {
-    backgroundColor: "#3D38D0",
-    borderColor: "#3D38D0",
+    backgroundColor: "#5145CD",
+    borderColor: "#5145CD",
   },
   statIconNew: {
     width: 44,

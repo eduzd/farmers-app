@@ -211,14 +211,14 @@ export default function ProductCompareScreen() {
                           styles.organicBadge,
                           {
                             backgroundColor:
-                              value === "হ্যাঁ" ? theme.primary + "15" : "#DA2F2F15",
+                              value === "হ্যাঁ" ? theme.primary + "15" : "#E5485D15",
                           },
                         ]}
                       >
                         <AppIcon
                           name={value === "হ্যাঁ" ? "check" : "x"}
                           size={14}
-                          color={value === "হ্যাঁ" ? theme.primary : "#DA2F2F"}
+                          color={value === "হ্যাঁ" ? theme.primary : "#E5485D"}
                         />
                       </View>
                     ) : (

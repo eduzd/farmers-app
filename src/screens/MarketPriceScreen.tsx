@@ -52,7 +52,7 @@ function MiniChart({ data, trend, theme }: { data: number[]; trend: string; them
     .map((p, i) => `${i === 0 ? "M" : "L"} ${p.x} ${p.y}`)
     .join(" ");
 
-  const color = trend === "up" ? "#2E96EF" : trend === "down" ? "#DA2F2F" : theme.textSecondary;
+  const color = trend === "up" ? "#5145CD" : trend === "down" ? "#E5485D" : theme.textSecondary;
 
   return (
     <View style={{ width: chartWidth, height: chartHeight }}>
@@ -103,7 +103,7 @@ export default function MarketPriceScreen() {
   const renderPriceCard = (item: PriceItem, index: number) => {
     const changePercent = getChangePercentage(item.currentPrice, item.previousPrice);
     const trendColor =
-      item.trend === "up" ? "#2E96EF" : item.trend === "down" ? "#DA2F2F" : theme.textSecondary;
+      item.trend === "up" ? "#5145CD" : item.trend === "down" ? "#E5485D" : theme.textSecondary;
 
     return (
       <Animated.View
@@ -193,10 +193,10 @@ export default function MarketPriceScreen() {
         </ThemedText>
         <View style={styles.summaryStats}>
           <View style={styles.summaryStat}>
-            <View style={[styles.summaryIcon, { backgroundColor: "#2E96EF15" }]}>
-              <Feather name="trending-up" size={18} color="#2E96EF" />
+            <View style={[styles.summaryIcon, { backgroundColor: "#5145CD15" }]}>
+              <Feather name="trending-up" size={18} color="#5145CD" />
             </View>
-            <ThemedText style={[styles.summaryValue, { color: "#2E96EF" }]}>
+            <ThemedText style={[styles.summaryValue, { color: "#5145CD" }]}>
               ৫টি
             </ThemedText>
             <ThemedText style={[styles.summaryLabel, { color: theme.textSecondary }]}>
@@ -205,10 +205,10 @@ export default function MarketPriceScreen() {
           </View>
 
           <View style={styles.summaryStat}>
-            <View style={[styles.summaryIcon, { backgroundColor: "#DA2F2F15" }]}>
-              <Feather name="trending-down" size={18} color="#DA2F2F" />
+            <View style={[styles.summaryIcon, { backgroundColor: "#E5485D15" }]}>
+              <Feather name="trending-down" size={18} color="#E5485D" />
             </View>
-            <ThemedText style={[styles.summaryValue, { color: "#DA2F2F" }]}>
+            <ThemedText style={[styles.summaryValue, { color: "#E5485D" }]}>
               ২টি
             </ThemedText>
             <ThemedText style={[styles.summaryLabel, { color: theme.textSecondary }]}>

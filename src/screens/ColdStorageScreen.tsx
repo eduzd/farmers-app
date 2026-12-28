@@ -58,8 +58,8 @@ export default function ColdStorageScreen() {
         onPress={() => handleBook(item)}
       >
         <View style={styles.storageHeader}>
-          <View style={[styles.tempIcon, { backgroundColor: "#00BB77" + "20" }]}>
-            <Feather name="thermometer" size={24} color="#00BB77" />
+          <View style={[styles.tempIcon, { backgroundColor: "#12B886" + "20" }]}>
+            <Feather name="thermometer" size={24} color="#12B886" />
           </View>
           <View style={styles.storageInfo}>
             <ThemedText style={[styles.storageName, { color: theme.text }]}>{item.name}</ThemedText>
@@ -77,15 +77,15 @@ export default function ColdStorageScreen() {
         </View>
 
         <View style={styles.tempRow}>
-          <View style={[styles.tempBadge, { backgroundColor: "#00BB77" + "15" }]}>
-            <Feather name="wind" size={14} color="#00BB77" />
-            <ThemedText style={[styles.tempText, { color: "#00BB77" }]}>{item.temperature}</ThemedText>
+          <View style={[styles.tempBadge, { backgroundColor: "#12B886" + "15" }]}>
+            <Feather name="wind" size={14} color="#12B886" />
+            <ThemedText style={[styles.tempText, { color: "#12B886" }]}>{item.temperature}</ThemedText>
           </View>
           <View style={styles.capacityInfo}>
             <ThemedText style={[styles.capacityLabel, { color: theme.textSecondary }]}>
               মোট: {item.capacity}
             </ThemedText>
-            <ThemedText style={[styles.availableText, { color: "#2E96EF" }]}>
+            <ThemedText style={[styles.availableText, { color: "#5145CD" }]}>
               উপলব্ধ: {item.available}
             </ThemedText>
           </View>
@@ -128,8 +128,8 @@ export default function ColdStorageScreen() {
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={handleRefresh} tintColor={theme.primary} />}
         ItemSeparatorComponent={() => <View style={styles.separator} />}
         ListHeaderComponent={
-          <View style={[styles.headerCard, { backgroundColor: "#00BB77" + "15" }]}>
-            <Feather name="box" size={24} color="#00BB77" />
+          <View style={[styles.headerCard, { backgroundColor: "#12B886" + "15" }]}>
+            <Feather name="box" size={24} color="#12B886" />
             <View style={styles.headerContent}>
               <ThemedText style={[styles.headerTitle, { color: theme.text }]}>হিমাগার খুঁজুন</ThemedText>
               <ThemedText style={[styles.headerSubtitle, { color: theme.textSecondary }]}>

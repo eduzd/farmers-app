@@ -68,27 +68,27 @@ export default function SkillExchangeScreen() {
 
         <View style={styles.skillsSection}>
           <View style={styles.skillRow}>
-            <View style={[styles.skillLabel, { backgroundColor: "#2E96EF15" }]}>
-              <Feather name="gift" size={12} color="#2E96EF" />
-              <ThemedText style={[styles.skillLabelText, { color: "#2E96EF" }]}>দিতে পারি</ThemedText>
+            <View style={[styles.skillLabel, { backgroundColor: "#5145CD15" }]}>
+              <Feather name="gift" size={12} color="#5145CD" />
+              <ThemedText style={[styles.skillLabelText, { color: "#5145CD" }]}>দিতে পারি</ThemedText>
             </View>
             <View style={styles.skillChips}>
               {item.offering.map((skill, idx) => (
-                <View key={idx} style={[styles.skillChip, { backgroundColor: "#2E96EF10", borderColor: "#2E96EF" }]}>
-                  <ThemedText style={[styles.skillChipText, { color: "#2E96EF" }]}>{skill}</ThemedText>
+                <View key={idx} style={[styles.skillChip, { backgroundColor: "#5145CD10", borderColor: "#5145CD" }]}>
+                  <ThemedText style={[styles.skillChipText, { color: "#5145CD" }]}>{skill}</ThemedText>
                 </View>
               ))}
             </View>
           </View>
           <View style={styles.skillRow}>
-            <View style={[styles.skillLabel, { backgroundColor: "#2E96EF15" }]}>
-              <Feather name="search" size={12} color="#2E96EF" />
-              <ThemedText style={[styles.skillLabelText, { color: "#2E96EF" }]}>খুঁজছি</ThemedText>
+            <View style={[styles.skillLabel, { backgroundColor: "#5145CD15" }]}>
+              <Feather name="search" size={12} color="#5145CD" />
+              <ThemedText style={[styles.skillLabelText, { color: "#5145CD" }]}>খুঁজছি</ThemedText>
             </View>
             <View style={styles.skillChips}>
               {item.seeking.map((skill, idx) => (
-                <View key={idx} style={[styles.skillChip, { backgroundColor: "#2E96EF10", borderColor: "#2E96EF" }]}>
-                  <ThemedText style={[styles.skillChipText, { color: "#2E96EF" }]}>{skill}</ThemedText>
+                <View key={idx} style={[styles.skillChip, { backgroundColor: "#5145CD10", borderColor: "#5145CD" }]}>
+                  <ThemedText style={[styles.skillChipText, { color: "#5145CD" }]}>{skill}</ThemedText>
                 </View>
               ))}
             </View>
@@ -138,21 +138,21 @@ export default function SkillExchangeScreen() {
         </View>
         <View style={styles.mySkillsRow}>
           <View style={styles.mySkillSection}>
-            <ThemedText style={[styles.mySkillLabel, { color: "#2E96EF" }]}>দিতে পারি:</ThemedText>
+            <ThemedText style={[styles.mySkillLabel, { color: "#5145CD" }]}>দিতে পারি:</ThemedText>
             <View style={styles.mySkillChipsRow}>
               {MY_SKILLS.offering.map((skill, idx) => (
-                <View key={idx} style={[styles.mySkillChip, { backgroundColor: "#2E96EF20" }]}>
-                  <ThemedText style={[styles.mySkillChipText, { color: "#2E96EF" }]}>{skill}</ThemedText>
+                <View key={idx} style={[styles.mySkillChip, { backgroundColor: "#5145CD20" }]}>
+                  <ThemedText style={[styles.mySkillChipText, { color: "#5145CD" }]}>{skill}</ThemedText>
                 </View>
               ))}
             </View>
           </View>
           <View style={styles.mySkillSection}>
-            <ThemedText style={[styles.mySkillLabel, { color: "#2E96EF" }]}>খুঁজছি:</ThemedText>
+            <ThemedText style={[styles.mySkillLabel, { color: "#5145CD" }]}>খুঁজছি:</ThemedText>
             <View style={styles.mySkillChipsRow}>
               {MY_SKILLS.seeking.map((skill, idx) => (
-                <View key={idx} style={[styles.mySkillChip, { backgroundColor: "#2E96EF20" }]}>
-                  <ThemedText style={[styles.mySkillChipText, { color: "#2E96EF" }]}>{skill}</ThemedText>
+                <View key={idx} style={[styles.mySkillChip, { backgroundColor: "#5145CD20" }]}>
+                  <ThemedText style={[styles.mySkillChipText, { color: "#5145CD" }]}>{skill}</ThemedText>
                 </View>
               ))}
             </View>

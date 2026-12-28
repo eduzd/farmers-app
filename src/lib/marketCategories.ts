@@ -6,17 +6,17 @@ export type MarketCategory = { slug: string; nameEn: string; nameBn: string; ico
 
 /** Used only until the server answers, or if it can't be reached. Same list the server seeds. */
 export const FALLBACK_CATEGORIES: MarketCategory[] = [
-  ["vegetables", "Vegetables", "সবজি", "feather", "#00BB77"],
+  ["vegetables", "Vegetables", "সবজি", "feather", "#12B886"],
   ["fruits", "Fruits", "ফল", "sun", "#B25E09"],
   ["grains", "Grains", "শস্য", "layers", "#B25E09"],
   ["livestock", "Livestock", "গবাদি পশু", "github", "#B25E09"],
-  ["seeds", "Seeds", "বীজ", "sun", "#00BB77"],
-  ["fertilizer", "Fertilizer", "সার", "droplet", "#39B1FE"],
+  ["seeds", "Seeds", "বীজ", "sun", "#12B886"],
+  ["fertilizer", "Fertilizer", "সার", "droplet", "#6C63FF"],
   ["equipment", "Equipment", "যন্ত্রপাতি", "tool", "#4A5568"],
   ["feed", "Feed", "খাদ্য", "package", "#B25E09"],
-  ["medicine", "Medicine", "ওষুধ", "heart", "#DA2F2F"],
-  ["organic", "Organic", "অর্গানিক", "zap", "#2E96EF"],
-  ["dairy", "Dairy", "দুগ্ধ", "coffee", "#2E96EF"],
+  ["medicine", "Medicine", "ওষুধ", "heart", "#E5485D"],
+  ["organic", "Organic", "অর্গানিক", "zap", "#5145CD"],
+  ["dairy", "Dairy", "দুগ্ধ", "coffee", "#5145CD"],
   ["fish", "Fish", "মাছ", "anchor", "#1F86DB"],
   ["other", "Other", "অন্যান্য", "grid", "#7A8CA3"],
 ].map(([slug, nameEn, nameBn, icon, color]) => ({ slug, nameEn, nameBn, icon, color }));

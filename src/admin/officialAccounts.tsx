@@ -11,7 +11,7 @@ import { Page, Card, SectionTitle, Pill, Btn, Field, Empty, Loading, ErrorBox, T
  * ============================================================================================= */
 
 const ICONS = ["check-circle", "shield", "alert-triangle", "bell", "trending-up", "shopping-bag", "heart", "sun", "droplet", "info", "award", "truck"] as const;
-const COLORS = ["#2E96EF", "#00BB77", "#DA2F2F", "#B25E09", "#3D38D0", "#1F86DB", "#B25E09", "#FF4BB7"];
+const COLORS = ["#5145CD", "#12B886", "#E5485D", "#B25E09", "#5145CD", "#1F86DB", "#B25E09", "#F472B6"];
 
 type Acc = { id: string; nameEn: string; nameBn: string; aboutEn: string; aboutBn: string; icon: string; color: string; isDefault: boolean; active: boolean; messages: number };
 
@@ -31,7 +31,7 @@ function AccountForm({ acc, onDone }: { acc?: Acc | null; onDone: () => void }) 
   const [aboutEn, setAboutEn] = useState(acc?.aboutEn || "");
   const [aboutBn, setAboutBn] = useState(acc?.aboutBn || "");
   const [icon, setIcon] = useState(acc?.icon || "shield");
-  const [color, setColor] = useState(acc?.color || "#DA2F2F");
+  const [color, setColor] = useState(acc?.color || "#E5485D");
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const save = async () => {
@@ -78,7 +78,7 @@ function AccountForm({ acc, onDone }: { acc?: Acc | null; onDone: () => void }) 
           </Pressable>
         ))}
       </View>
-      {err ? <Text testID="oa-error" style={{ color: "#DA2F2F", fontWeight: "700", marginBottom: 10 }}>{err}</Text> : null}
+      {err ? <Text testID="oa-error" style={{ color: "#E5485D", fontWeight: "700", marginBottom: 10 }}>{err}</Text> : null}
       <View style={{ flexDirection: "row", gap: 10 }}>
         <Btn testID="oa-cancel" kind="ghost" label={L("Cancel", "বাতিল")} onPress={onDone} style={{ flex: 1 }} />
         <Btn testID="oa-save" icon="check" label={acc ? L("Save", "সেভ করুন") : L("Create account", "অ্যাকাউন্ট তৈরি")} busy={busy} disabled={!nameEn.trim() && !nameBn.trim()} onPress={save} style={{ flex: 1 }} />
@@ -128,8 +128,8 @@ export function OfficialAccountsScreen({ create }: { create?: boolean }) {
               {L(a.aboutEn, a.aboutBn) ? <Text style={{ color: theme.textSecondary, fontSize: 13, marginTop: 4 }} numberOfLines={2}>{L(a.aboutEn, a.aboutBn)}</Text> : null}
               <View style={{ flexDirection: "row", gap: 6, flexWrap: "wrap", marginTop: 8 }}>
                 {a.isDefault ? <Pill icon="star" label={L("Default", "ডিফল্ট")} color="#B25E09" /> : null}
-                <Pill icon={a.active ? "eye" : "eye-off"} label={a.active ? L("On", "চালু") : L("Off", "বন্ধ")} color={a.active ? "#00BB77" : "#7A8CA3"} />
-                <Pill icon="message-circle" label={L(`${a.messages} sent`, `${a.messages}টি পাঠানো`)} color="#2E96EF" />
+                <Pill icon={a.active ? "eye" : "eye-off"} label={a.active ? L("On", "চালু") : L("Off", "বন্ধ")} color={a.active ? "#12B886" : "#7A8CA3"} />
+                <Pill icon="message-circle" label={L(`${a.messages} sent`, `${a.messages}টি পাঠানো`)} color="#5145CD" />
               </View>
             </View>
           </View>

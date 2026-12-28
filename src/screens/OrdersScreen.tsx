@@ -27,11 +27,11 @@ type NavigationProp = NativeStackNavigationProp<RootStackParamList>;
 
 const STATUS_CONFIG: Record<OrderStatus, { color: string; icon: string; label: string }> = {
   pending: { color: "#FF9500", icon: "clock", label: "Pending" },
-  confirmed: { color: "#2E96EF", icon: "check-circle", label: "Confirmed" },
-  processing: { color: "#3D38D0", icon: "package", label: "Processing" },
-  shipped: { color: "#00BB77", icon: "truck", label: "Shipped" },
-  delivered: { color: "#00BB77", icon: "check", label: "Delivered" },
-  cancelled: { color: "#DA2F2F", icon: "x-circle", label: "Cancelled" },
+  confirmed: { color: "#5145CD", icon: "check-circle", label: "Confirmed" },
+  processing: { color: "#5145CD", icon: "package", label: "Processing" },
+  shipped: { color: "#12B886", icon: "truck", label: "Shipped" },
+  delivered: { color: "#12B886", icon: "check", label: "Delivered" },
+  cancelled: { color: "#E5485D", icon: "x-circle", label: "Cancelled" },
 };
 
 export default function OrdersScreen() {

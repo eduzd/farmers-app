@@ -401,10 +401,10 @@ export default function PollsScreen() {
                   />
                   {newOptions.length > 2 ? (
                     <Pressable
-                      style={[styles.removeOptionBtn, { backgroundColor: "#DA2F2F20" }]}
+                      style={[styles.removeOptionBtn, { backgroundColor: "#E5485D20" }]}
                       onPress={() => handleRemoveOption(index)}
                     >
-                      <Feather name="minus" size={18} color="#DA2F2F" />
+                      <Feather name="minus" size={18} color="#E5485D" />
                     </Pressable>
                   ) : null}
                 </View>

@@ -79,15 +79,15 @@ function CountdownTimer({ endsAt, theme }: { endsAt: Date; theme: any }) {
 
   return (
     <View style={styles.timerContainer}>
-      <View style={[styles.timerBox, { backgroundColor: "#DA2F2F" }]}>
+      <View style={[styles.timerBox, { backgroundColor: "#E5485D" }]}>
         <ThemedText style={styles.timerText}>{pad(timeLeft.hours)}</ThemedText>
       </View>
       <ThemedText style={[styles.timerSeparator, { color: theme.text }]}>:</ThemedText>
-      <View style={[styles.timerBox, { backgroundColor: "#DA2F2F" }]}>
+      <View style={[styles.timerBox, { backgroundColor: "#E5485D" }]}>
         <ThemedText style={styles.timerText}>{pad(timeLeft.minutes)}</ThemedText>
       </View>
       <ThemedText style={[styles.timerSeparator, { color: theme.text }]}>:</ThemedText>
-      <View style={[styles.timerBox, { backgroundColor: "#DA2F2F" }]}>
+      <View style={[styles.timerBox, { backgroundColor: "#E5485D" }]}>
         <ThemedText style={styles.timerText}>{pad(timeLeft.seconds)}</ThemedText>
       </View>
     </View>
@@ -162,7 +162,7 @@ export default function FlashSaleScreen() {
             ফ্ল্যাশ সেল
           </ThemedText>
         </View>
-        <View style={[styles.liveBadge, { backgroundColor: "#DA2F2F" }]}>
+        <View style={[styles.liveBadge, { backgroundColor: "#E5485D" }]}>
           <View style={styles.liveDot} />
           <ThemedText style={styles.liveText}>LIVE</ThemedText>
         </View>
@@ -194,7 +194,7 @@ export default function FlashSaleScreen() {
             contentFit="cover"
             transition={200}
           />
-          <View style={[styles.discountBadge, { backgroundColor: "#DA2F2F" }]}>
+          <View style={[styles.discountBadge, { backgroundColor: "#E5485D" }]}>
             <ThemedText style={styles.discountText}>-{discount}%</ThemedText>
           </View>
         </View>
@@ -212,7 +212,7 @@ export default function FlashSaleScreen() {
           </ThemedText>
 
           <View style={styles.priceRow}>
-            <ThemedText style={[styles.price, { color: "#DA2F2F" }]}>
+            <ThemedText style={[styles.price, { color: "#E5485D" }]}>
               ৳{item.price}
             </ThemedText>
             <ThemedText style={[styles.originalPrice, { color: theme.textSecondary }]}>
@@ -221,7 +221,7 @@ export default function FlashSaleScreen() {
           </View>
 
           <View style={styles.timerRow}>
-            <Feather name="clock" size={12} color="#DA2F2F" />
+            <Feather name="clock" size={12} color="#E5485D" />
             <CountdownTimer endsAt={item.endsAt} theme={theme} />
           </View>
 
@@ -230,7 +230,7 @@ export default function FlashSaleScreen() {
               <View
                 style={[
                   styles.progressFill,
-                  { backgroundColor: "#DA2F2F", width: `${soldPercentage}%` },
+                  { backgroundColor: "#E5485D", width: `${soldPercentage}%` },
                 ]}
               />
             </View>
@@ -240,7 +240,7 @@ export default function FlashSaleScreen() {
           </View>
 
           <Pressable
-            style={[styles.buyButton, { backgroundColor: "#DA2F2F" }]}
+            style={[styles.buyButton, { backgroundColor: "#E5485D" }]}
             onPress={() => handleBuyNow(item)}
           >
             <Feather name="shopping-bag" size={16} color="#FFFFFF" />

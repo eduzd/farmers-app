@@ -246,7 +246,7 @@ const styles = StyleSheet.create({
   langBtn: { paddingHorizontal: 12, paddingVertical: 5, borderRadius: BorderRadius.full },
   langBtnActive: { backgroundColor: "#FFFFFF" },
   langText: { color: "rgba(255,255,255,0.85)", fontSize: 12, lineHeight: 16, fontFamily: FontFamily.semibold },
-  langTextActive: { color: "#202936" },
+  langTextActive: { color: "#171A2B" },
   spacer: { flex: 1, minHeight: 120 },
   headline: {
     color: "#FFFFFF",
@@ -285,7 +285,7 @@ const styles = StyleSheet.create({
     paddingLeft: Spacing.xl,
     paddingRight: 8,
   },
-  primaryText: { color: "#202936", fontSize: 16, lineHeight: 22, fontFamily: FontFamily.bold },
+  primaryText: { color: "#171A2B", fontSize: 16, lineHeight: 22, fontFamily: FontFamily.bold },
   primaryArrow: {
     width: 40,
     height: 40,

@@ -24,9 +24,9 @@ type FishDetailRouteProp = RouteProp<RootStackParamList, "FishDetail">;
 
 const getDifficultyConfig = (difficulty: string) => {
   const configs: Record<string, { color: string; label: string; description: string }> = {
-    easy: { color: "#2E96EF", label: "সহজ", description: "নতুন চাষিদের জন্য উপযুক্ত" },
+    easy: { color: "#5145CD", label: "সহজ", description: "নতুন চাষিদের জন্য উপযুক্ত" },
     medium: { color: "#B25E09", label: "মাঝারি", description: "কিছু অভিজ্ঞতা প্রয়োজন" },
-    hard: { color: "#DA2F2F", label: "কঠিন", description: "অভিজ্ঞ চাষিদের জন্য" },
+    hard: { color: "#E5485D", label: "কঠিন", description: "অভিজ্ঞ চাষিদের জন্য" },
   };
   return configs[difficulty] || configs.easy;
 };
@@ -35,16 +35,16 @@ const getProfitabilityConfig = (profitability: string) => {
   const configs: Record<string, { color: string; label: string }> = {
     low: { color: "#7A8CA3", label: "কম লাভজনক" },
     medium: { color: "#B25E09", label: "মাঝারি লাভজনক" },
-    high: { color: "#2E96EF", label: "অত্যন্ত লাভজনক" },
+    high: { color: "#5145CD", label: "অত্যন্ত লাভজনক" },
   };
   return configs[profitability] || configs.medium;
 };
 
 const getTypeConfig = (type: string) => {
   const configs: Record<string, { color: string; label: string; icon: keyof typeof Feather.glyphMap }> = {
-    freshwater: { color: "#2E96EF", label: "মিঠা পানি", icon: "droplet" },
-    marine: { color: "#00BB77", label: "সমুদ্রের পানি", icon: "navigation" },
-    brackish: { color: "#00BB77", label: "লোনা পানি", icon: "anchor" },
+    freshwater: { color: "#5145CD", label: "মিঠা পানি", icon: "droplet" },
+    marine: { color: "#12B886", label: "সমুদ্রের পানি", icon: "navigation" },
+    brackish: { color: "#12B886", label: "লোনা পানি", icon: "anchor" },
   };
   return configs[type] || configs.freshwater;
 };
@@ -159,13 +159,13 @@ export default function FishDetailScreen() {
 
         {activeTab === "overview" ? (
           <View style={styles.content}>
-            <Section title="বিবরণ" icon="file-text" iconColor="#2E96EF" delay={100}>
+            <Section title="বিবরণ" icon="file-text" iconColor="#5145CD" delay={100}>
               <ThemedText style={[styles.sectionContent, { color: theme.text }]}>
                 {fish.description}
               </ThemedText>
             </Section>
 
-            <Section title="বাসস্থান" icon="home" iconColor="#2E96EF" delay={150}>
+            <Section title="বাসস্থান" icon="home" iconColor="#5145CD" delay={150}>
               <ThemedText style={[styles.sectionContent, { color: theme.text }]}>
                 {fish.habitat}
               </ThemedText>
@@ -179,7 +179,7 @@ export default function FishDetailScreen() {
               </View>
             </Section>
 
-            <Section title="মূল তথ্য" icon="list" iconColor="#3D38D0" delay={250}>
+            <Section title="মূল তথ্য" icon="list" iconColor="#5145CD" delay={250}>
               <View style={styles.infoGrid}>
                 <View style={[styles.infoItem, { backgroundColor: theme.surface }]}>
                   <Feather name="clock" size={20} color={theme.primary} />
@@ -208,7 +208,7 @@ export default function FishDetailScreen() {
 
         {activeTab === "care" ? (
           <View style={styles.content}>
-            <Section title="প্রজনন" icon="heart" iconColor="#FF4BB7" delay={100}>
+            <Section title="প্রজনন" icon="heart" iconColor="#F472B6" delay={100}>
               <ThemedText style={[styles.sectionContent, { color: theme.text }]}>
                 {fish.breeding}
               </ThemedText>
@@ -220,7 +220,7 @@ export default function FishDetailScreen() {
               </ThemedText>
             </Section>
 
-            <Section title="পানির গুণাগুণ" icon="droplet" iconColor="#39B1FE" delay={200}>
+            <Section title="পানির গুণাগুণ" icon="droplet" iconColor="#6C63FF" delay={200}>
               <ThemedText style={[styles.sectionContent, { color: theme.text }]}>
                 {fish.waterQuality}
               </ThemedText>
@@ -243,15 +243,15 @@ export default function FishDetailScreen() {
 
         {activeTab === "disease" ? (
           <View style={styles.content}>
-            <Section title="সাধারণ রোগসমূহ" icon="alert-circle" iconColor="#DA2F2F" delay={100}>
+            <Section title="সাধারণ রোগসমূহ" icon="alert-circle" iconColor="#E5485D" delay={100}>
               <View style={styles.diseaseList}>
                 {fish.diseases.map((disease, index) => (
                   <View 
                     key={index} 
                     style={[styles.diseaseItem, { backgroundColor: theme.surface }]}
                   >
-                    <View style={[styles.diseaseIcon, { backgroundColor: "#DA2F2F20" }]}>
-                      <Feather name="alert-triangle" size={16} color="#DA2F2F" />
+                    <View style={[styles.diseaseIcon, { backgroundColor: "#E5485D20" }]}>
+                      <Feather name="alert-triangle" size={16} color="#E5485D" />
                     </View>
                     <ThemedText style={[styles.diseaseText, { color: theme.text }]}>
                       {disease}
@@ -261,34 +261,34 @@ export default function FishDetailScreen() {
               </View>
             </Section>
 
-            <Section title="রোগ প্রতিরোধ টিপস" icon="shield" iconColor="#2E96EF" delay={150}>
+            <Section title="রোগ প্রতিরোধ টিপস" icon="shield" iconColor="#5145CD" delay={150}>
               <View style={styles.tipsList}>
                 <View style={styles.tipItem}>
-                  <Feather name="check-circle" size={16} color="#2E96EF" />
+                  <Feather name="check-circle" size={16} color="#5145CD" />
                   <ThemedText style={[styles.tipText, { color: theme.text }]}>
                     নিয়মিত পানির গুণাগুণ পরীক্ষা করুন
                   </ThemedText>
                 </View>
                 <View style={styles.tipItem}>
-                  <Feather name="check-circle" size={16} color="#2E96EF" />
+                  <Feather name="check-circle" size={16} color="#5145CD" />
                   <ThemedText style={[styles.tipText, { color: theme.text }]}>
                     মাছের খাবারের পরিমাণ সঠিক রাখুন
                   </ThemedText>
                 </View>
                 <View style={styles.tipItem}>
-                  <Feather name="check-circle" size={16} color="#2E96EF" />
+                  <Feather name="check-circle" size={16} color="#5145CD" />
                   <ThemedText style={[styles.tipText, { color: theme.text }]}>
                     পুকুরে অতিরিক্ত মাছ রাখবেন না
                   </ThemedText>
                 </View>
                 <View style={styles.tipItem}>
-                  <Feather name="check-circle" size={16} color="#2E96EF" />
+                  <Feather name="check-circle" size={16} color="#5145CD" />
                   <ThemedText style={[styles.tipText, { color: theme.text }]}>
                     নতুন মাছ ছাড়ার আগে পৃথকীকরণ করুন
                   </ThemedText>
                 </View>
                 <View style={styles.tipItem}>
-                  <Feather name="check-circle" size={16} color="#2E96EF" />
+                  <Feather name="check-circle" size={16} color="#5145CD" />
                   <ThemedText style={[styles.tipText, { color: theme.text }]}>
                     প্রয়োজনে পশু চিকিৎসকের পরামর্শ নিন
                   </ThemedText>

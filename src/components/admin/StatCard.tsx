@@ -46,19 +46,19 @@ export function StatCard({
             style={[
               styles.trendBadge,
               {
-                backgroundColor: trend.isPositive ? "#00BB7715" : "#DA2F2F15",
+                backgroundColor: trend.isPositive ? "#12B88615" : "#E5485D15",
               },
             ]}
           >
             <AppIcon
               name={trend.isPositive ? "trending-up" : "trending-down"}
               size={12}
-              color={trend.isPositive ? "#00BB77" : "#DA2F2F"}
+              color={trend.isPositive ? "#12B886" : "#E5485D"}
             />
             <ThemedText
               style={[
                 styles.trendText,
-                { color: trend.isPositive ? "#00BB77" : "#DA2F2F" },
+                { color: trend.isPositive ? "#12B886" : "#E5485D" },
               ]}
             >
               {trend.value}%

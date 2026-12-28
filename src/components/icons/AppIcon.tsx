@@ -4,6 +4,7 @@ import { StyleSheet } from "react-native";
 import Svg, { Circle, Ellipse, Line, Path, Polygon, Polyline, Rect } from "react-native-svg";
 import { ChatIcon } from "./ChatIcon";
 import { ShareIcon, isShareIconName } from "./ShareIcon";
+import { HERO_PATHS } from "./heroPaths";
 import { FEATHER_PATHS } from "./featherPaths";
 import { useThemeScope } from "@/contexts/ThemeScope";
 import { MAYA_ICON_STROKE, liftForDark } from "@/constants/mayaTheme";
@@ -25,7 +26,7 @@ const camel = (k: string) => k.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
 export function ThinIcon({
   name,
   size = 20,
-  color = "#202936",
+  color = "#171A2B",
   style,
   testID,
   strokeWidth = MAYA_ICON_STROKE,
@@ -39,7 +40,7 @@ export function ThinIcon({
   strokeWidth?: number;
   fill?: string;
 }) {
-  const els = FEATHER_PATHS[name];
+  const els = HERO_PATHS[name] || FEATHER_PATHS[name];
   if (!els) return null;
   return (
     <Svg

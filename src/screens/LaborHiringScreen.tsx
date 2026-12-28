@@ -83,11 +83,11 @@ export default function LaborHiringScreen() {
             </View>
           </View>
           {item.available ? (
-            <View style={[styles.availableBadge, { backgroundColor: "#2E96EF" }]}>
+            <View style={[styles.availableBadge, { backgroundColor: "#5145CD" }]}>
               <ThemedText style={styles.availableText}>উপলব্ধ</ThemedText>
             </View>
           ) : (
-            <View style={[styles.availableBadge, { backgroundColor: "#DA2F2F" }]}>
+            <View style={[styles.availableBadge, { backgroundColor: "#E5485D" }]}>
               <ThemedText style={styles.availableText}>ব্যস্ত</ThemedText>
             </View>
           )}

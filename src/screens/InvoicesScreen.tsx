@@ -27,8 +27,8 @@ import { useI18n } from "@/lib/i18n";
 import { AppIcon } from "@/components/icons/AppIcon";
 const getPaymentStatusConfig = (status: Invoice["paymentStatus"]) => {
   const configs: Record<string, { color: string; labelBn: string; labelEn: string; icon: string }> = {
-    paid: { color: "#2E96EF", labelBn: "পেইড", labelEn: "Paid", icon: "check-circle" },
-    unpaid: { color: "#DA2F2F", labelBn: "আনপেইড", labelEn: "Unpaid", icon: "alert-circle" },
+    paid: { color: "#5145CD", labelBn: "পেইড", labelEn: "Paid", icon: "check-circle" },
+    unpaid: { color: "#E5485D", labelBn: "আনপেইড", labelEn: "Unpaid", icon: "alert-circle" },
     partial: { color: "#B25E09", labelBn: "আংশিক", labelEn: "Partial", icon: "clock" },
   };
   return configs[status] || configs.unpaid;
@@ -57,7 +57,7 @@ export default function InvoicesScreen() {
       .map((i) => `<tr><td>${esc(i.name)}</td><td>${i.quantity} ${esc(i.unit)}</td><td>${c}${i.unitPrice}</td><td>${c}${i.total}</td></tr>`)
       .join("");
     return `<!doctype html><html><head><meta charset="utf-8"><title>${esc(invoice.invoiceNumber)}</title>
-<style>body{font-family:system-ui,'Noto Sans Bengali',sans-serif;padding:24px;color:#1A2B22}h1{color:#2E96EF;margin:0}
+<style>body{font-family:system-ui,'Noto Sans Bengali',sans-serif;padding:24px;color:#1A2B22}h1{color:#5145CD;margin:0}
 table{width:100%;border-collapse:collapse;margin-top:16px}td,th{border-bottom:1px solid #ddd;padding:8px;text-align:left}
 .row{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:16px}.tot{text-align:right;margin-top:12px}</style></head>
 <body><h1>${isBn ? "ইনভয়েস" : "Invoice"} ${esc(invoice.invoiceNumber)}</h1>

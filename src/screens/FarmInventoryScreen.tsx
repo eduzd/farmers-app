@@ -46,7 +46,7 @@ const INITIAL_CATEGORIES: InventoryCategory[] = [
     name: "Seeds",
     nameBn: "বীজ",
     icon: "sun",
-    color: "#2E96EF",
+    color: "#5145CD",
     items: [],
   },
   {
@@ -62,7 +62,7 @@ const INITIAL_CATEGORIES: InventoryCategory[] = [
     name: "Pesticides",
     nameBn: "কীটনাশক",
     icon: "shield",
-    color: "#DA2F2F",
+    color: "#E5485D",
     items: [],
   },
   {
@@ -86,7 +86,7 @@ const INITIAL_CATEGORIES: InventoryCategory[] = [
     name: "Animal Feed",
     nameBn: "পশু খাদ্য",
     icon: "heart",
-    color: "#FF4BB7",
+    color: "#F472B6",
     items: [],
   },
 ];
@@ -255,9 +255,9 @@ export default function FarmInventoryScreen() {
             <View style={styles.itemTitleRow}>
               <ThemedText style={styles.itemName}>{item.nameBn}</ThemedText>
               {isLowStock && (
-                <View style={[styles.lowStockBadge, { backgroundColor: "#DA2F2F" + "20" }]}>
-                  <Feather name="alert-triangle" size={12} color="#DA2F2F" />
-                  <ThemedText style={[styles.lowStockText, { color: "#DA2F2F" }]}>কম স্টক</ThemedText>
+                <View style={[styles.lowStockBadge, { backgroundColor: "#E5485D" + "20" }]}>
+                  <Feather name="alert-triangle" size={12} color="#E5485D" />
+                  <ThemedText style={[styles.lowStockText, { color: "#E5485D" }]}>কম স্টক</ThemedText>
                 </View>
               )}
             </View>
@@ -318,10 +318,10 @@ export default function FarmInventoryScreen() {
                 <Feather name="edit-2" size={14} color={theme.primary} />
               </Pressable>
               <Pressable
-                style={[styles.actionBtn, { backgroundColor: "#DA2F2F" + "20" }]}
+                style={[styles.actionBtn, { backgroundColor: "#E5485D" + "20" }]}
                 onPress={() => handleDeleteItem(item.id)}
               >
-                <Feather name="trash-2" size={14} color="#DA2F2F" />
+                <Feather name="trash-2" size={14} color="#E5485D" />
               </Pressable>
             </View>
           </View>
@@ -342,7 +342,7 @@ export default function FarmInventoryScreen() {
       >
         <Animated.View entering={FadeIn.duration(400)}>
           <LinearGradient
-            colors={["#2E96EF", "#2E96EF"]}
+            colors={["#5145CD", "#5145CD"]}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 1 }}
             style={styles.summaryCard}

@@ -189,19 +189,19 @@ export default function WeatherForecastScreen() {
   const getPriorityColor = (priority: string) => {
     switch (priority) {
       case 'high':
-        return { bg: '#FEE2E2', text: '#DA2F2F', icon: '#DA2F2F' };
+        return { bg: '#FEE2E2', text: '#E5485D', icon: '#E5485D' };
       case 'medium':
         return { bg: '#FFF1DE', text: '#B25E09', icon: '#B25E09' };
       default:
-        return { bg: '#D8FFF2', text: '#00875A', icon: '#00BB77' };
+        return { bg: '#D8FFF2', text: '#00875A', icon: '#12B886' };
     }
   };
 
   const getWeatherGradient = (): [string, string] => {
     const hour = new Date().getHours();
     if (hour >= 6 && hour < 12) return ['#FCD34D', '#B25E09'];
-    if (hour >= 12 && hour < 17) return ['#38BDF8', '#39B1FE'];
-    if (hour >= 17 && hour < 20) return ['#FB923C', '#DA2F2F'];
+    if (hour >= 12 && hour < 17) return ['#38BDF8', '#6C63FF'];
+    if (hour >= 17 && hour < 20) return ['#FB923C', '#E5485D'];
     return ['#1E3A8A', '#312E81'];
   };
 
@@ -312,11 +312,11 @@ export default function WeatherForecastScreen() {
                 <AppIcon
                   name={hour.icon}
                   size={24}
-                  color={hour.icon === 'cloud-rain' ? '#2E96EF' : '#B25E09'}
+                  color={hour.icon === 'cloud-rain' ? '#5145CD' : '#B25E09'}
                 />
                 <ThemedText style={styles.hourlyTemp}>{hour.temp}°</ThemedText>
                 <View style={styles.rainChance}>
-                  <Feather name="droplet" size={10} color="#2E96EF" />
+                  <Feather name="droplet" size={10} color="#5145CD" />
                   <ThemedText style={styles.rainChanceText}>
                     {hour.rainChance}%
                   </ThemedText>
@@ -341,7 +341,7 @@ export default function WeatherForecastScreen() {
                 <View style={styles.dailyLeft}>
                   <ThemedText style={styles.dailyDay}>{day.dayBn}</ThemedText>
                   <View style={styles.rainChance}>
-                    <Feather name="droplet" size={12} color="#2E96EF" />
+                    <Feather name="droplet" size={12} color="#5145CD" />
                     <ThemedText style={[styles.rainChanceText, { color: theme.textSecondary }]}>
                       {day.rainChance}%
                     </ThemedText>
@@ -350,7 +350,7 @@ export default function WeatherForecastScreen() {
                 <AppIcon
                   name={day.icon}
                   size={24}
-                  color={day.icon === 'sun' ? '#B25E09' : day.icon === 'cloud-rain' ? '#2E96EF' : '#9CA3AF'}
+                  color={day.icon === 'sun' ? '#B25E09' : day.icon === 'cloud-rain' ? '#5145CD' : '#9CA3AF'}
                 />
                 <View style={styles.dailyRight}>
                   <ThemedText style={styles.dailyHigh}>{day.high}°</ThemedText>
@@ -501,7 +501,7 @@ const styles = StyleSheet.create({
   },
   rainChanceText: {
     fontSize: 10,
-    color: '#2E96EF',
+    color: '#5145CD',
   },
   dailyContainer: {
     borderRadius: BorderRadius.lg,

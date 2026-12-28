@@ -1,10 +1,13 @@
 /**
- * Maya-style theme for the whole app (main app and admin dashboard).
+ * Aurora Midnight theme for the whole app (main app and admin dashboard). The names still say
+ * "Maya" (the earlier look) so no screen had to change; the values follow AURORA_MIDNIGHT_DESIGN_SYSTEM.md.
  *
- * Every screen uses the visual language of maya.net: deep navy (#202936) for text and the
- * solid buttons, sky blue (#39B1FE / #2E96EF) for icons, tabs, links and active states,
- * Maya pink (#FF4BB7) for prices, favourites and badges, the pale blue (#E3F4FF), pink
- * (#FFD5EE) and mint (#D8FFF2) bands for soft fills, green (#00BB77) for success, flat
+ * Earlier Maya notes:
+ *
+ * Every screen uses the visual language of maya.net: deep navy (#171A2B) for text and the
+ * solid buttons, sky blue (#6C63FF / #5145CD) for icons, tabs, links and active states,
+ * Maya pink (#F472B6) for prices, favourites and badges, the pale blue (#ECEBFF), pink
+ * (#FFD5EE) and mint (#D8FFF2) bands for soft fills, green (#12B886) for success, flat
  * white cards with pale-blue hairlines and 12px corners, DM Sans for text and a heavy
  * condensed display face for big headings. No neutral greys.
  *
@@ -16,25 +19,25 @@
 import type { ThemeColors } from "@/constants/theme";
 
 export const MayaPalette = {
-  ink: "#202936", // Maya navy: headings, body text, dark buttons
+  ink: "#171A2B", // Maya navy: headings, body text, dark buttons
   inkSoft: "#4A5568", // navy-tinted secondary text
-  sky: "#39B1FE", // Maya sky blue: icons, highlights, tags, bands
-  skyStrong: "#2E96EF", // Maya link blue: active states, tabs, links, accent fills
-  skySoft: "#E3F4FF", // Maya pale blue band
-  skyMist: "#F3FAFF", // lightest step of the pale blue band, page background
-  pink: "#FF4BB7", // Maya pink: prices, favourites, badges
+  sky: "#6C63FF", // Maya sky blue: icons, highlights, tags, bands
+  skyStrong: "#5145CD", // Maya link blue: active states, tabs, links, accent fills
+  skySoft: "#ECEBFF", // Maya pale blue band
+  skyMist: "#F0F2F8", // lightest step of the pale blue band, page background
+  pink: "#F472B6", // Maya pink: prices, favourites, badges
   pinkSoft: "#FFD5EE", // Maya pink band
-  green: "#00BB77", // Maya "supported" green
+  green: "#12B886", // Maya "supported" green
   greenBright: "#00CC58",
   mint: "#D8FFF2", // Maya mint band
   mintStrong: "#B0FFE2",
-  violet: "#3D38D0",
+  violet: "#5145CD",
   lavender: "#F2F2FF",
   amber: "#B25E09",
-  red: "#DA2F2F",
-  line: "#D6EAF8", // pale-blue hairline instead of grey
-  surface: "#F3FAFF",
-  surface2: "#E3F4FF",
+  red: "#E5485D",
+  line: "#E3E6EF", // pale-blue hairline instead of grey
+  surface: "#F0F2F8",
+  surface2: "#ECEBFF",
   white: "#FFFFFF",
 };
 
@@ -44,86 +47,85 @@ export const MayaPalette = {
  * pink and mint bands for soft fills. No neutral greys.
  */
 export const MayaColors: { light: ThemeColors; dark: ThemeColors } = {
+  // Aurora Midnight, light theme (the default): white surfaces, ink text, deep-indigo primary,
+  // thin #E3E6EF borders instead of shadows.
   light: {
-    primary: MayaPalette.skyStrong,
-    primaryTint: MayaPalette.sky,
-    primaryDark: MayaPalette.ink,
-    primarySoft: MayaPalette.skySoft,
-    accent: MayaPalette.pink,
-    accentSoft: MayaPalette.pinkSoft,
-    text: MayaPalette.ink,
-    textSecondary: MayaPalette.inkSoft,
-    textTertiary: "#7A8CA3",
+    primary: "#5145CD",
+    primaryTint: "#6C63FF",
+    primaryDark: "#171A2B",
+    primarySoft: "#ECEBFF",
+    accent: "#F472B6",
+    accentSoft: "#FDE7F3",
+    text: "#171A2B",
+    textSecondary: "#626A7D",
+    textTertiary: "#7C8497",
     buttonText: "#FFFFFF",
-    tabIconDefault: "#7A8CA3",
-    tabIconSelected: MayaPalette.skyStrong,
-    link: MayaPalette.skyStrong,
-    backgroundRoot: MayaPalette.skyMist,
-    backgroundDefault: MayaPalette.white,
-    backgroundSecondary: MayaPalette.skySoft,
-    backgroundTertiary: "#CFEBFF",
-    white: MayaPalette.white,
-    overlay: "rgba(32, 41, 54, 0.45)",
-    inputBorder: "#C7E3F8",
-    inputBackground: MayaPalette.white,
-    gradientStart: MayaPalette.sky,
-    gradientEnd: MayaPalette.violet,
-    card: MayaPalette.white,
-    cardBorder: MayaPalette.line,
-    cardText: MayaPalette.ink,
-    surface: MayaPalette.white,
-    surfaceSecondary: MayaPalette.skyMist,
-    divider: "#E1F0FB",
-    border: MayaPalette.line,
-    iconDefault: MayaPalette.ink,
-    iconSecondary: "#5E7FA3",
-    success: MayaPalette.green,
-    error: MayaPalette.red,
-    warning: MayaPalette.amber,
-    info: MayaPalette.sky,
-    shadow: "rgba(46, 150, 239, 0.12)",
+    tabIconDefault: "#626A7D",
+    tabIconSelected: "#5145CD",
+    link: "#5B63E6",
+    backgroundRoot: "#FFFFFF",
+    backgroundDefault: "#FFFFFF",
+    backgroundSecondary: "#F1F2F8",
+    backgroundTertiary: "#E5E8F1",
+    white: "#FFFFFF",
+    overlay: "rgba(23, 26, 43, 0.45)",
+    inputBorder: "#C8CDDA",
+    inputBackground: "#FFFFFF",
+    gradientStart: "#6C63FF",
+    gradientEnd: "#8B5CF6",
+    card: "#FFFFFF",
+    cardBorder: "#E3E6EF",
+    cardText: "#171A2B",
+    surface: "#FFFFFF",
+    surfaceSecondary: "#F0F2F8",
+    divider: "#E3E6EF",
+    border: "#E3E6EF",
+    iconDefault: "#171A2B",
+    iconSecondary: "#626A7D",
+    success: "#12B886",
+    error: "#E5485D",
+    warning: "#9A6500",
+    info: "#22C7D6",
+    shadow: "rgba(23, 26, 43, 0.06)",
   },
-  // maya.net has no dark mode; this is a deep Maya navy night with the same sky blue and pink accents.
-  // Darker, low-glare surfaces in clear steps (page < card < raised), softened white text so it is
-  // easy on the eyes, and every text/icon tone at 4.5:1 or more on the surfaces it sits on.
+  // Aurora Midnight, dark theme: deep blue-black (#0B1020) page, #131B2E cards, violet primary.
   dark: {
-    // A touch deeper than the light-mode blue: less glare, and white button text reads clearly on it.
-    primary: "#2186DF",
-    primaryTint: MayaPalette.sky,
-    primaryDark: "#1A75C4",
-    primarySoft: "#132A40",
-    accent: "#FF6EC4",
+    primary: "#6C63FF",
+    primaryTint: "#8B85FF",
+    primaryDark: "#5145CD",
+    primarySoft: "#29245F",
+    accent: "#F472B6",
     accentSoft: "#3D1631",
-    text: "#E6EEF7",
-    textSecondary: "#A6B8CC",
-    textTertiary: "#8095AD",
+    text: "#F6F5FF",
+    textSecondary: "#AAB3C7",
+    textTertiary: "#8790A6",
     buttonText: "#FFFFFF",
-    tabIconDefault: "#8095AD",
-    tabIconSelected: MayaPalette.sky,
-    link: "#6CC6FF",
-    backgroundRoot: "#0B1119",
-    backgroundDefault: "#141C27",
-    backgroundSecondary: "#1A2432",
-    backgroundTertiary: "#222E3F",
-    white: "#141C27",
-    overlay: "rgba(2, 6, 12, 0.75)",
-    inputBorder: "#2B3B52",
-    inputBackground: "#101823",
-    gradientStart: "#1E8FD9",
-    gradientEnd: MayaPalette.violet,
-    card: "#141C27",
-    cardBorder: "#233146",
-    cardText: "#E6EEF7",
-    surface: "#1A2432",
-    surfaceSecondary: "#141C27",
-    divider: "#1E2A3A",
-    border: "#233146",
-    iconDefault: "#E6EEF7",
-    iconSecondary: "#93B3D4",
-    success: "#22D193",
-    error: "#F26464",
-    warning: "#F2A23A",
-    info: "#6CC6FF",
+    tabIconDefault: "#AAB3C7",
+    tabIconSelected: "#8B85FF",
+    link: "#9C97FF",
+    backgroundRoot: "#0B1020",
+    backgroundDefault: "#131B2E",
+    backgroundSecondary: "#171A2B",
+    backgroundTertiary: "#26324B",
+    white: "#131B2E",
+    overlay: "rgba(3, 5, 12, 0.75)",
+    inputBorder: "#3B4660",
+    inputBackground: "#101729",
+    gradientStart: "#6C63FF",
+    gradientEnd: "#8B5CF6",
+    card: "#131B2E",
+    cardBorder: "#252F47",
+    cardText: "#F6F5FF",
+    surface: "#171A2B",
+    surfaceSecondary: "#101729",
+    divider: "#252F47",
+    border: "#252F47",
+    iconDefault: "#F6F5FF",
+    iconSecondary: "#AAB3C7",
+    success: "#12B886",
+    error: "#FF7185",
+    warning: "#F5A524",
+    info: "#22C7D6",
     shadow: "rgba(0, 0, 0, 0.6)",
   },
 };
@@ -174,7 +176,7 @@ export const MayaBanglaFontFamily: Record<string, string> = {
 };
 
 /** Maya corners: 12px buttons and cards, 8px small buttons, pill chips. */
-export const MayaRadius = { sm: 8, md: 12, lg: 12, xl: 16, pill: 999 };
+export const MayaRadius = { sm: 10, md: 14, lg: 16, xl: 20, pill: 999 };
 
 /** Maya icon treatment: thin outline strokes. */
 export const MAYA_ICON_STROKE = 1.5;
@@ -185,16 +187,16 @@ export const MAYA_ICON_STROKE = 1.5;
  * Unknown colours come back unchanged.
  */
 const DARK_TONES: Record<string, string> = {
-  "#202936": "#C9D6E6",
-  "#4A5568": "#AAB7C9",
-  "#3D38D0": "#A29EFF",
-  "#2D2A9E": "#A29EFF",
-  "#B25E09": "#F2A23A",
-  "#DA2F2F": "#FF7B7B",
-  "#2E96EF": "#6CC6FF",
-  "#1F86DB": "#6CC6FF",
+  "#171A2B": "#D6D9E8",
+  "#4A5568": "#AAB3C7",
+  "#5145CD": "#9C97FF",
+  "#2D2A9E": "#9C97FF",
+  "#B25E09": "#F5A524",
+  "#9A6500": "#F5A524",
+  "#E5485D": "#FF7185",
+  "#1F86DB": "#9C97FF",
   "#4F46E5": "#A29EFF",
-  "#00BB77": "#22D193",
+  "#12B886": "#22D193",
 };
 export function darkTone(color: string, isDark: boolean): string {
   if (!isDark || !color) return color;
@@ -207,7 +209,7 @@ export function darkTone(color: string, isDark: boolean): string {
  * lifted to its light tone so it stays readable on the dark cards. Navy and blue are left alone,
  * because those sit on purpose on white buttons and chips.
  */
-const AUTO_LIFT = new Set(["#DA2F2F", "#3D38D0", "#B25E09", "#4A5568", "#00875A"]);
+const AUTO_LIFT = new Set(["#E5485D", "#5145CD", "#B25E09", "#9A6500", "#4A5568", "#00875A"]);
 const AUTO_LIFT_TO: Record<string, string> = { ...DARK_TONES, "#00875A": "#22D193" };
 export function liftForDark(color: unknown, isDark: boolean): string | undefined {
   if (!isDark || typeof color !== "string") return undefined;

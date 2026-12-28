@@ -124,7 +124,7 @@ export default function EquipmentRentalScreen() {
               <ThemedText style={[styles.priceLabel, { color: theme.textSecondary }]}>
                 সাপ্তাহিক
               </ThemedText>
-              <ThemedText style={[styles.price, { color: "#2E96EF" }]}>
+              <ThemedText style={[styles.price, { color: "#5145CD" }]}>
                 ৳{item.weeklyRate.toLocaleString()}
               </ThemedText>
             </View>
@@ -251,7 +251,7 @@ const styles = StyleSheet.create({
     position: "absolute",
     top: Spacing.sm,
     right: Spacing.sm,
-    backgroundColor: "#DA2F2F",
+    backgroundColor: "#E5485D",
     paddingHorizontal: Spacing.sm,
     paddingVertical: 4,
     borderRadius: BorderRadius.sm,

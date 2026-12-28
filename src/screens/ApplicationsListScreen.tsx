@@ -31,9 +31,9 @@ export default function ApplicationsListScreen() {
   const getStatusColor = (status: string) => {
     switch (status) {
       case "approved":
-        return "#00BB77";
+        return "#12B886";
       case "rejected":
-        return "#DA2F2F";
+        return "#E5485D";
       default:
         return "#B25E09";
     }
@@ -42,9 +42,9 @@ export default function ApplicationsListScreen() {
   const getStatusBgColor = (status: string) => {
     switch (status) {
       case "approved":
-        return "#00BB7720";
+        return "#12B88620";
       case "rejected":
-        return "#DA2F2F20";
+        return "#E5485D20";
       default:
         return "#B25E0920";
     }
@@ -100,13 +100,13 @@ export default function ApplicationsListScreen() {
                 <View
                   style={[
                     styles.applicationIcon,
-                    { backgroundColor: app.type === "welfare" ? "#3D38D020" : "#20293620" },
+                    { backgroundColor: app.type === "welfare" ? "#5145CD20" : "#171A2B20" },
                   ]}
                 >
                   <AppIcon
                     name={app.type === "welfare" ? "award" : "globe"}
                     size={22}
-                    color={app.type === "welfare" ? "#3D38D0" : "#202936"}
+                    color={app.type === "welfare" ? "#5145CD" : "#171A2B"}
                   />
                 </View>
                 <View style={styles.applicationDetails}>

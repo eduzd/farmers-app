@@ -20,9 +20,9 @@ interface Props {
   onToggleSpeaker: () => void;
 }
 
-const GREEN = "#00BB77";
-const RED = "#DA2F2F";
-const BG = "#202936";
+const GREEN = "#12B886";
+const RED = "#E5485D";
+const BG = "#171A2B";
 
 function endText(reason?: string): string {
   switch (reason) {
@@ -148,7 +148,7 @@ export function CallOverlay({ call, onAccept, onReject, onHangup, onToggleMute, 
           </View>
         ) : call.phase === "ended" ? (
           <View style={styles.row}>
-            <RoundButton icon="x" label={tr("বন্ধ করুন")} color="#202936" onPress={onHangup} />
+            <RoundButton icon="x" label={tr("বন্ধ করুন")} color="#171A2B" onPress={onHangup} />
           </View>
         ) : (
           <View>

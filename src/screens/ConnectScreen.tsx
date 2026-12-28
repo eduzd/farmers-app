@@ -285,7 +285,7 @@ export default function ConnectScreen() {
       title: L("Animal doctors", "পশু চিকিৎসক"),
       subtitle: L("Cow, goat and poultry health advice", "গরু, ছাগল ও হাঁস-মুরগির চিকিৎসা পরামর্শ"),
       cta: L("See", "দেখুন"),
-      colors: ["#202936", "#2E96EF"],
+      colors: ["#171A2B", "#5145CD"],
       onPress: () => setField("vet"),
     },
     {
@@ -294,7 +294,7 @@ export default function ConnectScreen() {
       title: L("Fish health experts", "মাছ বিশেষজ্ঞ"),
       subtitle: L("Pond water, feed and fish disease", "পুকুরের পানি, খাদ্য ও মাছের রোগ"),
       cta: L("See", "দেখুন"),
-      colors: ["#3D38D0", "#00BB77"],
+      colors: ["#5145CD", "#12B886"],
       onPress: () => setField("fish"),
     },
   ];
@@ -312,7 +312,7 @@ export default function ConnectScreen() {
           ? L(`None live now, ${num(upcomingRooms)} coming up.`, `এখন লাইভ নেই, ${num(upcomingRooms)}টি আসছে।`)
           : L("Listen to farmers and experts talk live.", "কৃষক ও বিশেষজ্ঞদের লাইভ আলোচনা শুনুন।"),
     cta: L("Open", "খুলুন"),
-    colors: ["#3D38D0", "#FF4BB7"],
+    colors: ["#5145CD", "#F472B6"],
     onPress: () => (navigation as any).navigate("VoiceRooms"),
   };
   const adCards: AdCard[] = [voiceCard, ...(adminAds && adminAds.length ? adsToCards(adminAds, bn, navigation) : builtInCards)];
@@ -432,7 +432,7 @@ export default function ConnectScreen() {
               accessibilityRole="switch"
               accessibilityState={{ checked: onlineOnly }}
             >
-              <View style={[styles.dotSample, { backgroundColor: "#00BB77" }]} />
+              <View style={[styles.dotSample, { backgroundColor: "#12B886" }]} />
               <ThemedText style={{ flex: 1 }}>{L("Online now", "এখন অনলাইন")}</ThemedText>
               <Feather name={onlineOnly ? "check-square" : "square"} size={20} color={onlineOnly ? theme.primary : theme.textSecondary} />
             </Pressable>
@@ -639,8 +639,8 @@ const styles = StyleSheet.create({
     flexShrink: 0,
   },
   activeRow: { flexDirection: "row", alignItems: "center", gap: 5, marginTop: 1 },
-  activeDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: "#00BB77" },
-  activeText: { fontSize: 12, fontWeight: "600", color: "#00BB77" },
+  activeDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: "#12B886" },
+  activeText: { fontSize: 12, fontWeight: "600", color: "#12B886" },
   empty: { alignItems: "center", paddingTop: Spacing["3xl"], paddingHorizontal: Spacing.xl, gap: Spacing.md },
   emptyText: { textAlign: "center", fontSize: 14, lineHeight: 20 },
   retry: { borderWidth: 1, borderRadius: BorderRadius.full, paddingHorizontal: Spacing.lg, paddingVertical: 8 },

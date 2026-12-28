@@ -21,8 +21,8 @@ import { Page, Text, Btn, Empty, ErrorBox, Loading, Segmented, shadow, st, useAd
 type N = { id: string; type: string; title: string; body: string; data: any; read: boolean; createdAt: string };
 
 const COLOR: Record<string, string> = {
-  support: "#00BB77", message: "#2E96EF", order: "#B25E09", moderation: "#DA2F2F", official: "#1F86DB", admin: "#B25E09",
-  follow: "#3D38D0", like: "#FF4BB7", comment: "#2E96EF", new_post: "#39B1FE", store: "#3D38D0", review: "#B25E09",
+  support: "#12B886", message: "#5145CD", order: "#B25E09", moderation: "#E5485D", official: "#1F86DB", admin: "#B25E09",
+  follow: "#5145CD", like: "#F472B6", comment: "#5145CD", new_post: "#6C63FF", store: "#5145CD", review: "#B25E09",
 };
 const ICON: Record<string, string> = {
   order: "package", moderation: "shield", official: "award", admin: "bell", follow: "user-plus", like: "heart",

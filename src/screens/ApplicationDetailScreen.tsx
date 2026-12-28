@@ -33,9 +33,9 @@ export default function ApplicationDetailScreen() {
   const getStatusColor = (status: string) => {
     switch (status) {
       case "approved":
-        return "#00BB77";
+        return "#12B886";
       case "rejected":
-        return "#DA2F2F";
+        return "#E5485D";
       default:
         return "#B25E09";
     }
@@ -132,7 +132,7 @@ export default function ApplicationDetailScreen() {
             <AppIcon
               name={application.type === "welfare" ? "award" : "globe"}
               size={24}
-              color={application.type === "welfare" ? "#3D38D0" : "#202936"}
+              color={application.type === "welfare" ? "#5145CD" : "#171A2B"}
             />
             <ThemedText style={[styles.cardTitle, { color: theme.text }]}>
               {application.type === "welfare"
@@ -157,7 +157,7 @@ export default function ApplicationDetailScreen() {
               <ThemedText style={[styles.infoLabel, { color: theme.textSecondary }]}>
                 {language === "bn" ? "সদস্য নম্বর" : "Member Number"}
               </ThemedText>
-              <ThemedText style={[styles.infoValue, { color: "#00BB77" }]}>
+              <ThemedText style={[styles.infoValue, { color: "#12B886" }]}>
                 {application.memberNumber}
               </ThemedText>
             </View>
@@ -279,7 +279,7 @@ export default function ApplicationDetailScreen() {
               <ThemedText style={[styles.infoLabel, { color: theme.textSecondary }]}>
                 {language === "bn" ? "ট্রানজেকশন আইডি" : "Transaction ID"}
               </ThemedText>
-              <ThemedText style={[styles.infoValue, { color: "#00BB77", fontWeight: "600" }]}>
+              <ThemedText style={[styles.infoValue, { color: "#12B886", fontWeight: "600" }]}>
                 {application.transactionId}
               </ThemedText>
             </View>
@@ -289,13 +289,13 @@ export default function ApplicationDetailScreen() {
             <ThemedText style={[styles.infoLabel, { color: theme.textSecondary }]}>
               {language === "bn" ? "পেমেন্ট যাচাই" : "Payment Verified"}
             </ThemedText>
-            <View style={[styles.verifyBadge, { backgroundColor: application.paymentVerified ? "#00BB7720" : "#B25E0920" }]}>
+            <View style={[styles.verifyBadge, { backgroundColor: application.paymentVerified ? "#12B88620" : "#B25E0920" }]}>
               <AppIcon
                 name={application.paymentVerified ? "check-circle" : "clock"}
                 size={14}
-                color={application.paymentVerified ? "#00BB77" : "#B25E09"}
+                color={application.paymentVerified ? "#12B886" : "#B25E09"}
               />
-              <ThemedText style={[styles.verifyText, { color: application.paymentVerified ? "#00BB77" : "#B25E09" }]}>
+              <ThemedText style={[styles.verifyText, { color: application.paymentVerified ? "#12B886" : "#B25E09" }]}>
                 {application.paymentVerified
                   ? (language === "bn" ? "যাচাই হয়েছে" : "Verified")
                   : (language === "bn" ? "যাচাই বাকি" : "Pending")}

@@ -248,9 +248,9 @@ export default function OrderDetailScreen() {
         </View>
 
         {order.status === "cancelled" ? (
-          <FadeSlideIn runKey="cancelled" style={[styles.cancelledBanner, { backgroundColor: "#DA2F2F15" }]}>
-            <AppIcon name="x-circle" size={20} color="#DA2F2F" />
-            <ThemedText style={[styles.cancelledText, { color: "#DA2F2F" }]}>
+          <FadeSlideIn runKey="cancelled" style={[styles.cancelledBanner, { backgroundColor: "#E5485D15" }]}>
+            <AppIcon name="x-circle" size={20} color="#E5485D" />
+            <ThemedText style={[styles.cancelledText, { color: "#E5485D" }]}>
               {tr("This order has been cancelled")}
             </ThemedText>
           </FadeSlideIn>
@@ -471,10 +471,10 @@ export default function OrderDetailScreen() {
 
       {(isSellerView ? order.status === "pending" || order.status === "confirmed" || order.status === "processing" : buyerCanCancel) ? (
         <Pressable
-          style={[styles.cancelButton, { borderColor: "#DA2F2F" }]}
+          style={[styles.cancelButton, { borderColor: "#E5485D" }]}
           onPress={handleCancelOrder}
         >
-          <AppIcon name="x" size={18} color="#DA2F2F" />
+          <AppIcon name="x" size={18} color="#E5485D" />
           <ThemedText style={styles.cancelButtonText}>
             {tr("Cancel Order")}
           </ThemedText>
@@ -676,7 +676,7 @@ const styles = StyleSheet.create({
   },
   cancelButtonText: {
     fontSize: 16,
-    color: "#DA2F2F",
+    color: "#E5485D",
     fontWeight: "600",
     fontFamily: "DMSans_600SemiBold",
   },

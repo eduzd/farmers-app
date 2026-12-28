@@ -68,21 +68,21 @@ const getNotificationIcon = (type: string): keyof typeof Feather.glyphMap => {
 
 const getNotificationColor = (type: string) => {
   const colors: Record<string, string> = {
-    like: "#DA2F2F",
-    comment: "#2E96EF",
-    follow: "#2E96EF",
+    like: "#E5485D",
+    comment: "#5145CD",
+    follow: "#5145CD",
     new_post: "#0E9F6E",
-    mention: "#3D38D0",
+    mention: "#5145CD",
     order: "#B25E09",
     system: "#4A5568",
-    voice_room: "#FF4BB7",
+    voice_room: "#F472B6",
     badge: "#F5B700",
-    message: "#2E96EF",
+    message: "#5145CD",
     review: "#F5B700",
-    answer: "#3D38D0",
-    rfq: "#00BB77",
-    price: "#DA2F2F",
-    reminder: "#2E96EF",
+    answer: "#5145CD",
+    rfq: "#12B886",
+    price: "#E5485D",
+    reminder: "#5145CD",
   };
   return colors[type] || "#4A5568";
 };
@@ -401,7 +401,7 @@ const styles = StyleSheet.create({
     borderRadius: BorderRadius.full,
   },
   segmentItemActive: {
-    shadowColor: "#202936",
+    shadowColor: "#171A2B",
     shadowOpacity: 0.18,
     shadowRadius: 6,
     shadowOffset: { width: 0, height: 2 },

@@ -484,19 +484,19 @@ export function FeedMixCalculatorScreen() {
     const verdictText = (v: string) => v === 'low' ? L('কম', 'Low') : v === 'high' ? L('বেশি', 'High') : v === 'optimal' ? L('ঠিক আছে', 'Looks right') : L('বলা যাচ্ছে না', 'Unclear');
     const html = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>
       body { font-family: Arial, 'Noto Sans Bengali', sans-serif; padding: 24px; color: #1B2533; }
-      h1 { color: #2E96EF; text-align: center; margin: 0 0 4px; font-size: 22px; }
+      h1 { color: #5145CD; text-align: center; margin: 0 0 4px; font-size: 22px; }
       .date { text-align: center; color: #666; margin-bottom: 14px; }
       .title { text-align: center; font-size: 16px; margin-bottom: 14px; }
       table { width: 100%; border-collapse: collapse; margin-bottom: 18px; font-size: 13px; }
       th, td { border: 1px solid #ddd; padding: 8px; text-align: center; }
       td.name { text-align: left; }
-      th { background-color: #2E96EF; color: white; }
-      tfoot td { font-weight: bold; background: #F3FAFF; }
-      .box { background: #F3FAFF; padding: 12px 16px; border-radius: 8px; margin-top: 12px; }
+      th { background-color: #5145CD; color: white; }
+      tfoot td { font-weight: bold; background: #F0F2F8; }
+      .box { background: #F0F2F8; padding: 12px 16px; border-radius: 8px; margin-top: 12px; }
       .row { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid #e6eef6; }
       .row:last-child { border-bottom: none; }
       .label { color: #555; } .value { font-weight: bold; }
-      .big { font-size: 22px; color: #2E96EF; text-align: center; margin: 16px 0 6px; font-weight: bold; }
+      .big { font-size: 22px; color: #5145CD; text-align: center; margin: 16px 0 6px; font-weight: bold; }
       .note { color: #777; font-size: 11px; margin-top: 6px; }
       h2 { font-size: 15px; margin: 18px 0 6px; }
       .footer { text-align: center; margin-top: 26px; color: #999; font-size: 11px; }

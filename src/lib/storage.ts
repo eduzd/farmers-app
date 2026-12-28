@@ -284,7 +284,8 @@ export const getThemePreference = async (): Promise<"light" | "dark" | "system">
   const data = await AsyncStorage.getItem(STORAGE_KEYS.THEME_PREFERENCE);
   // Only a known value: anything else (e.g. a quoted "dark") used to blank the whole app.
   const v = String(data || "").replace(/"/g, "").trim();
-  return v === "light" || v === "dark" || v === "system" ? v : "system";
+  // Aurora Midnight: light is the default look until the person picks dark or system.
+  return v === "light" || v === "dark" || v === "system" ? v : "light";
 };
 
 // User storage

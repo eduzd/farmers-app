@@ -31,10 +31,10 @@ const MOCK_ANNOUNCEMENTS: Announcement[] = [];
 
 const getTypeConfig = (type: string) => {
   const configs: Record<string, { color: string; icon: keyof typeof Feather.glyphMap; bgColor: string }> = {
-    info: { color: "#2E96EF", icon: "info", bgColor: "#2E96EF20" },
+    info: { color: "#5145CD", icon: "info", bgColor: "#5145CD20" },
     warning: { color: "#B25E09", icon: "alert-triangle", bgColor: "#B25E0920" },
-    success: { color: "#2E96EF", icon: "check-circle", bgColor: "#2E96EF20" },
-    urgent: { color: "#DA2F2F", icon: "alert-circle", bgColor: "#DA2F2F20" },
+    success: { color: "#5145CD", icon: "check-circle", bgColor: "#5145CD20" },
+    urgent: { color: "#E5485D", icon: "alert-circle", bgColor: "#E5485D20" },
   };
   return configs[type] || configs.info;
 };

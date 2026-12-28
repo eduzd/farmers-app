@@ -32,7 +32,7 @@ const QUICK_ACTIONS: QuickAction[] = [
     title: 'Disease Detection',
     titleBn: 'রোগ সনাক্তকরণ',
     description: 'ফসলের ছবি তুলে রোগ চিহ্নিত করুন',
-    color: '#DA2F2F',
+    color: '#E5485D',
     gradient: ['#FEE2E2', '#FECACA'],
   },
   {
@@ -41,8 +41,8 @@ const QUICK_ACTIONS: QuickAction[] = [
     title: 'Weather Forecast',
     titleBn: 'আবহাওয়া পূর্বাভাস',
     description: '৭ দিনের আবহাওয়া ও কৃষি পরামর্শ',
-    color: '#2E96EF',
-    gradient: ['#E3F4FF', '#BFDBFE'],
+    color: '#5145CD',
+    gradient: ['#ECEBFF', '#BFDBFE'],
   },
   {
     id: 'market',
@@ -50,7 +50,7 @@ const QUICK_ACTIONS: QuickAction[] = [
     title: 'Market Prices',
     titleBn: 'বাজার দর',
     description: 'আজকের ফসলের দাম দেখুন',
-    color: '#00BB77',
+    color: '#12B886',
     gradient: ['#D8FFF2', '#B0FFE2'],
   },
   {
@@ -68,7 +68,7 @@ const QUICK_ACTIONS: QuickAction[] = [
     title: 'Soil Analysis',
     titleBn: 'মাটি বিশ্লেষণ',
     description: 'মাটির গুণাগুণ ও সার পরামর্শ',
-    color: '#3D38D0',
+    color: '#5145CD',
     gradient: ['#EDE9FE', '#DDD6FE'],
   },
   {
@@ -77,7 +77,7 @@ const QUICK_ACTIONS: QuickAction[] = [
     title: 'Livestock Health',
     titleBn: 'পশুস্বাস্থ্য',
     description: 'গবাদি পশুর স্বাস্থ্য ট্র্যাকিং',
-    color: '#FF4BB7',
+    color: '#F472B6',
     gradient: ['#FCE7F3', '#FBCFE8'],
   },
   {
@@ -86,7 +86,7 @@ const QUICK_ACTIONS: QuickAction[] = [
     title: 'Fish Farming',
     titleBn: 'মাছ চাষ',
     description: 'মাছের তালিকা ও চাষ পদ্ধতি',
-    color: '#39B1FE',
+    color: '#6C63FF',
     gradient: ['#E0F2FE', '#CFEBFF'],
   },
 ];
@@ -207,10 +207,10 @@ export default function SmartFarmingScreen() {
       case 'warning':
         return { bg: '#FFF1DE', text: '#B25E09', icon: '#B25E09' };
       case 'success':
-        return { bg: '#D8FFF2', text: '#00875A', icon: '#00BB77' };
+        return { bg: '#D8FFF2', text: '#00875A', icon: '#12B886' };
       case 'tip':
       default:
-        return { bg: '#E3F4FF', text: '#1E40AF', icon: '#2E96EF' };
+        return { bg: '#ECEBFF', text: '#1E40AF', icon: '#5145CD' };
     }
   };
 
@@ -266,7 +266,7 @@ export default function SmartFarmingScreen() {
                     onSubmitEditing={handleAskAI}
                   />
                   <Pressable onPress={handleAskAI} style={styles.sendButton}>
-                    <Feather name="send" size={18} color="#00BB77" />
+                    <Feather name="send" size={18} color="#12B886" />
                   </Pressable>
                 </View>
 
@@ -281,7 +281,7 @@ export default function SmartFarmingScreen() {
                     <AppIcon
                       name={isListening ? 'mic' : 'mic-off'}
                       size={24}
-                      color={isListening ? '#fff' : '#00BB77'}
+                      color={isListening ? '#fff' : '#12B886'}
                     />
                   </Pressable>
                 </Animated.View>
@@ -340,7 +340,7 @@ export default function SmartFarmingScreen() {
                   <View style={[styles.actionIconContainer, { backgroundColor: action.color + '20' }]}>
                     <AppIcon name={action.icon} size={24} color={action.color} />
                   </View>
-                  <ThemedText style={[styles.actionTitle, { color: '#202936' }]}>
+                  <ThemedText style={[styles.actionTitle, { color: '#171A2B' }]}>
                     {action.titleBn}
                   </ThemedText>
                   <ThemedText style={[styles.actionDescription, { color: '#7A8CA3' }]}>
@@ -363,21 +363,21 @@ export default function SmartFarmingScreen() {
               </ThemedText>
             </View>
             <View style={[styles.statCard, { backgroundColor: theme.card }]}>
-              <Feather name="droplet" size={24} color="#2E96EF" />
+              <Feather name="droplet" size={24} color="#5145CD" />
               <ThemedText style={styles.statValue}>৭৫%</ThemedText>
               <ThemedText style={[styles.statLabel, { color: theme.textSecondary }]}>
                 আর্দ্রতা
               </ThemedText>
             </View>
             <View style={[styles.statCard, { backgroundColor: theme.card }]}>
-              <Feather name="wind" size={24} color="#3D38D0" />
+              <Feather name="wind" size={24} color="#5145CD" />
               <ThemedText style={styles.statValue}>১২ km/h</ThemedText>
               <ThemedText style={[styles.statLabel, { color: theme.textSecondary }]}>
                 বাতাস
               </ThemedText>
             </View>
             <View style={[styles.statCard, { backgroundColor: theme.card }]}>
-              <Feather name="cloud-rain" size={24} color="#39B1FE" />
+              <Feather name="cloud-rain" size={24} color="#6C63FF" />
               <ThemedText style={styles.statValue}>৪০%</ThemedText>
               <ThemedText style={[styles.statLabel, { color: theme.textSecondary }]}>
                 বৃষ্টির সম্ভাবনা
@@ -450,7 +450,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   voiceButtonActive: {
-    backgroundColor: '#00BB77',
+    backgroundColor: '#12B886',
   },
   insightsSection: {
     marginBottom: Spacing.lg,

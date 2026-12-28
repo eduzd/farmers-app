@@ -30,11 +30,11 @@ interface FAQ {
 }
 
 const HELP_CATEGORIES: HelpCategory[] = [
-  { id: "1", title: "অ্যাকাউন্ট", icon: "user", color: "#2E96EF", articlesCount: 12 },
-  { id: "2", title: "মার্কেটপ্লেস", icon: "shopping-bag", color: "#2E96EF", articlesCount: 18 },
+  { id: "1", title: "অ্যাকাউন্ট", icon: "user", color: "#5145CD", articlesCount: 12 },
+  { id: "2", title: "মার্কেটপ্লেস", icon: "shopping-bag", color: "#5145CD", articlesCount: 18 },
   { id: "3", title: "পেমেন্ট", icon: "credit-card", color: "#B25E09", articlesCount: 15 },
-  { id: "4", title: "ডেলিভারি", icon: "truck", color: "#3D38D0", articlesCount: 8 },
-  { id: "5", title: "কমিউনিটি", icon: "users", color: "#DA2F2F", articlesCount: 10 },
+  { id: "4", title: "ডেলিভারি", icon: "truck", color: "#5145CD", articlesCount: 8 },
+  { id: "5", title: "কমিউনিটি", icon: "users", color: "#E5485D", articlesCount: 10 },
   { id: "6", title: "প্রযুক্তি", icon: "settings", color: "#4A5568", articlesCount: 7 },
 ];
 
@@ -119,7 +119,7 @@ export default function HelpCenterScreen() {
               <ThemedText style={[styles.quickActionText, { color: theme.text }]}>{tr("চ্যাট সাপোর্ট")}</ThemedText>
             </Pressable>
             <Pressable style={[styles.quickAction, { backgroundColor: theme.card }]}>
-              <Feather name="phone" size={20} color="#2E96EF" />
+              <Feather name="phone" size={20} color="#5145CD" />
               <ThemedText style={[styles.quickActionText, { color: theme.text }]}>{tr("কল করুন")}</ThemedText>
             </Pressable>
             <Pressable style={[styles.quickAction, { backgroundColor: theme.card }]}>

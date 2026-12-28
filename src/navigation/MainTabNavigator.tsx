@@ -1,3 +1,4 @@
+import { auroraTitle } from "@/components/AuroraTitle";
 import React from "react";
 import { createBottomTabNavigator, BottomTabNavigationOptions } from "@react-navigation/bottom-tabs";
 import { Feather } from "@/components/icons/Feather";
@@ -52,6 +53,7 @@ export default function MainTabNavigator() {
 
   const screenOptions: BottomTabNavigationOptions = {
     headerTitleAlign: "left",
+    headerTitle: auroraTitle(undefined, "tab"),
     headerTransparent: false,
     headerShadowVisible: false,
     headerTintColor: theme.text,
@@ -122,7 +124,7 @@ export default function MainTabNavigator() {
         component={ConnectScreen}
         options={{
           title: t("nav.connect"),
-          headerTitle: t("nav.connect"),
+          headerTitle: auroraTitle(t("nav.connect"), "tab"),
           tabBarIcon: renderIcon("users"),
         }}
       />
@@ -131,7 +133,7 @@ export default function MainTabNavigator() {
         component={MarketScreen}
         options={{
           title: t("nav.market"),
-          headerTitle: t("market.marketplace"),
+          headerTitle: auroraTitle(t("market.marketplace"), "tab"),
           headerStyle: { backgroundColor: MayaColors[isDark ? "dark" : "light"].backgroundRoot },
           headerTintColor: MayaColors[isDark ? "dark" : "light"].text,
           headerTitleStyle: {
@@ -146,7 +148,7 @@ export default function MainTabNavigator() {
         component={ChatListScreen}
         options={{
           title: t("nav.chats"),
-          headerTitle: t("chat.messages"),
+          headerTitle: auroraTitle(t("chat.messages"), "tab"),
           tabBarButtonTestID: "tab-chats",
           tabBarIcon: ({ color, focused }) => (
             <View style={[styles.iconPill, focused && { backgroundColor: theme.primarySoft }]}>
@@ -162,7 +164,7 @@ export default function MainTabNavigator() {
         component={ProfileScreen}
         options={{
           title: t("nav.profile"),
-          headerTitle: t("nav.profile"),
+          headerTitle: auroraTitle(t("nav.profile"), "tab"),
           tabBarIcon: ({ color, focused }) => (
             <View style={[styles.iconPill, focused && { backgroundColor: theme.primarySoft }]}>
               <ProfileIcon size={TAB_ICON_SIZE} color={color} />

@@ -285,13 +285,13 @@ export default function ProfileScreen() {
                     <ThemedText style={[styles.sectorBadgeText, { color: tone }]}>{bn ? b.labelBn : b.label}</ThemedText>
                   </View>
                   {isWelfareMember ? (
-                    <View style={[styles.verifiedBadge, { backgroundColor: "#3D38D0" }]}>
+                    <View style={[styles.verifiedBadge, { backgroundColor: "#5145CD" }]}>
                       <Feather name="award" size={12} color="#FFFFFF" />
                       <ThemedText style={[styles.verifiedText, { color: "#FFFFFF" }]}>{bn ? "কল্যাণ সদস্য" : "Welfare Member"}</ThemedText>
                     </View>
                   ) : null}
                   {isSummitMember ? (
-                    <View style={[styles.verifiedBadge, { backgroundColor: "#202936" }]}>
+                    <View style={[styles.verifiedBadge, { backgroundColor: "#171A2B" }]}>
                       <Feather name="globe" size={12} color="#FFFFFF" />
                       <ThemedText style={[styles.verifiedText, { color: "#FFFFFF" }]}>{bn ? "সামিট সদস্য" : "Summit Member"}</ThemedText>
                     </View>
@@ -654,7 +654,7 @@ const styles = StyleSheet.create({
   },
   logoutText: {
     fontSize: 16,
-    color: "#DA2F2F",
+    color: "#E5485D",
     fontWeight: "500",
     fontFamily: "DMSans_500Medium",
   },

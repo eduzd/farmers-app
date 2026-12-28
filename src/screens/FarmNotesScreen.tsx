@@ -229,7 +229,7 @@ export default function FarmNotesScreen() {
           <AppIcon
             name={item.isPinned ? "bookmark" : "bookmark"}
             size={16}
-            color={item.isPinned ? "#DA2F2F" : "#999"}
+            color={item.isPinned ? "#E5485D" : "#999"}
           />
         </Pressable>
       </View>

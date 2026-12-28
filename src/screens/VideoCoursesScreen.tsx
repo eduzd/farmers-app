@@ -56,11 +56,11 @@ export default function VideoCoursesScreen() {
   const getLevelColor = (level: string) => {
     switch (level) {
       case "beginner":
-        return "#2E96EF";
+        return "#5145CD";
       case "intermediate":
         return "#B25E09";
       case "advanced":
-        return "#DA2F2F";
+        return "#E5485D";
       default:
         return theme.primary;
     }
@@ -101,7 +101,7 @@ export default function VideoCoursesScreen() {
             <ThemedText style={styles.durationText}>{item.duration}</ThemedText>
           </View>
           {item.isFree ? (
-            <View style={[styles.priceBadge, { backgroundColor: "#2E96EF" }]}>
+            <View style={[styles.priceBadge, { backgroundColor: "#5145CD" }]}>
               <ThemedText style={styles.priceText}>ফ্রি</ThemedText>
             </View>
           ) : null}
@@ -226,8 +226,8 @@ export default function VideoCoursesScreen() {
                 কোর্স
               </ThemedText>
             </View>
-            <View style={[styles.statCard, { backgroundColor: "#2E96EF" + "15" }]}>
-              <Feather name="users" size={24} color="#2E96EF" />
+            <View style={[styles.statCard, { backgroundColor: "#5145CD" + "15" }]}>
+              <Feather name="users" size={24} color="#5145CD" />
               <ThemedText style={[styles.statValue, { color: theme.text }]}>
                 ১৩,৭৪০
               </ThemedText>

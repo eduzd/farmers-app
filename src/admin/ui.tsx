@@ -50,16 +50,16 @@ export function useL() {
 export const taka = (n: number) => `৳${Math.round(Number(n) || 0).toLocaleString("en-IN")}`;
 export const ORDER_STATUSES = ["pending", "confirmed", "processing", "shipped", "delivered", "cancelled"];
 export const STATUS_COLOR: Record<string, string> = {
-  pending: "#B25E09", confirmed: "#3D38D0", processing: "#3D38D0", shipped: "#1F86DB", delivered: "#00875A", cancelled: "#DA2F2F",
-  open: "#00875A", closed: "#7A8CA3", active: "#00875A", suspended: "#DA2F2F", hidden: "#B25E09",
+  pending: "#B25E09", confirmed: "#5145CD", processing: "#5145CD", shipped: "#1F86DB", delivered: "#00875A", cancelled: "#E5485D",
+  open: "#00875A", closed: "#7A8CA3", active: "#00875A", suspended: "#E5485D", hidden: "#B25E09",
 };
 /**
  * The darker Maya accents (violet, amber, deep green, red, link blue) read poorly on the navy
  * dark-mode surfaces, so in dark mode they switch to the lighter step of the same Maya colour.
  */
 const DARK_TONE: Record<string, string> = {
-  "#3D38D0": "#8F8BFF", "#00875A": "#22D193", "#00BB77": "#22D193", "#B25E09": "#F2A23A", "#DA2F2F": "#F05252",
-  "#1F86DB": "#6CC6FF", "#2E96EF": "#6CC6FF", "#7A8CA3": "#A9C2DC", "#4A5568": "#A9C2DC", "#FF4BB7": "#FF6EC4",
+  "#5145CD": "#8F8BFF", "#00875A": "#22D193", "#12B886": "#22D193", "#B25E09": "#F2A23A", "#E5485D": "#F05252",
+  "#1F86DB": "#8F8BFF", "#7A8CA3": "#A9C2DC", "#4A5568": "#A9C2DC", "#F472B6": "#FF6EC4",
 };
 export const tone = (color: string, dark: boolean) => (dark ? DARK_TONE[String(color).toUpperCase()] || color : color);
 export const statusLabel = (s: string, L: ReturnType<typeof useL>) =>
@@ -268,7 +268,7 @@ export function SearchBox({ value, onChange, placeholder, testID, autoFocus }: {
   );
 }
 
-// Maya link blue darkened one step: #2E96EF on the pale-blue fill was too faint (contrast under 3:1).
+// Maya link blue darkened one step: #5145CD on the pale-blue fill was too faint (contrast under 3:1).
 const SOFT_FG = "#1A6FC4";
 
 export function Btn({ label, onPress, icon, kind = "primary", busy, disabled, testID, small, style }: {

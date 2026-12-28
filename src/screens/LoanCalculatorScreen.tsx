@@ -203,11 +203,11 @@ export default function LoanCalculatorScreen() {
               </ThemedText>
             </View>
 
-            <View style={[styles.resultCard, { backgroundColor: "#2E96EF" + "15" }]}>
+            <View style={[styles.resultCard, { backgroundColor: "#5145CD" + "15" }]}>
               <ThemedText style={[styles.resultLabel, { color: theme.textSecondary }]}>
                 {tr("মোট সুদ")}
               </ThemedText>
-              <ThemedText style={[styles.resultValue, { color: "#2E96EF" }]}>
+              <ThemedText style={[styles.resultValue, { color: "#5145CD" }]}>
                 ৳{result.totalInterest.toLocaleString()}
               </ThemedText>
             </View>

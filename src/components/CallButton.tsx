@@ -59,10 +59,10 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   button: {
-    backgroundColor: "#00BB77",
+    backgroundColor: "#12B886",
     justifyContent: "center",
     alignItems: "center",
-    shadowColor: "#00BB77",
+    shadowColor: "#12B886",
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.3,
     shadowRadius: 8,

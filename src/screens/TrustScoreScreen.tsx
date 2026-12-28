@@ -97,7 +97,7 @@ export default function TrustScoreScreen() {
                 </View>
                 {isVerified ? (
                   <View style={styles.verifiedBadge}>
-                    <Feather name="check-circle" size={14} color="#2E96EF" />
+                    <Feather name="check-circle" size={14} color="#5145CD" />
                     <ThemedText style={styles.verifiedText}>
                       {isBn ? "পরিচয় যাচাইকৃত" : "Identity Verified"}
                     </ThemedText>
@@ -140,7 +140,7 @@ export default function TrustScoreScreen() {
                           styles.progressFill,
                           {
                             width: `${percentage}%`,
-                            backgroundColor: percentage >= 80 ? "#2E96EF" : percentage >= 50 ? "#B25E09" : "#DA2F2F",
+                            backgroundColor: percentage >= 80 ? "#5145CD" : percentage >= 50 ? "#B25E09" : "#E5485D",
                           },
                         ]}
                       />
@@ -181,7 +181,7 @@ export default function TrustScoreScreen() {
                     </ThemedText>
                   </View>
                   {isUnlocked ? (
-                    <Feather name="check-circle" size={20} color="#2E96EF" />
+                    <Feather name="check-circle" size={20} color="#5145CD" />
                   ) : (
                     <Feather name="lock" size={20} color={theme.textSecondary} />
                   )}
@@ -267,7 +267,7 @@ const styles = StyleSheet.create({
   verifiedText: {
     fontSize: 12,
     fontFamily: "DMSans_600SemiBold",
-    color: "#2E96EF",
+    color: "#5145CD",
   },
   sectionCard: {
     borderRadius: BorderRadius.lg,

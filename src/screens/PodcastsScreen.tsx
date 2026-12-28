@@ -69,7 +69,7 @@ export default function PodcastsScreen() {
           <View style={styles.thumbnailContainer}>
             <Image source={{ uri: item.thumbnail }} style={styles.thumbnail} contentFit="cover" />
             <Pressable
-              style={[styles.playButton, { backgroundColor: isPlaying ? "#DA2F2F" : theme.primary }]}
+              style={[styles.playButton, { backgroundColor: isPlaying ? "#E5485D" : theme.primary }]}
               onPress={() => handlePlay(item)}
             >
               <AppIcon name={isPlaying ? "pause" : "play"} size={24} color="#fff" />

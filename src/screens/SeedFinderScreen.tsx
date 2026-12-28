@@ -63,7 +63,7 @@ export default function SeedFinderScreen() {
             <ThemedText style={styles.cropText}>{item.crop}</ThemedText>
           </View>
           {item.certified ? (
-            <View style={[styles.certifiedBadge, { backgroundColor: "#2E96EF" }]}>
+            <View style={[styles.certifiedBadge, { backgroundColor: "#5145CD" }]}>
               <Feather name="check-circle" size={12} color="#fff" />
               <ThemedText style={styles.certifiedText}>সনদপ্রাপ্ত</ThemedText>
             </View>

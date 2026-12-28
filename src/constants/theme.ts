@@ -12,26 +12,26 @@ import { MayaColors } from "@/constants/mayaTheme";
 /** Brand + status hues. Each hue has a strong tone and a soft tint for backgrounds. */
 export const Palette = {
   // Brand hues now follow Maya (maya.net): the old names stay so every screen keeps working.
-  leaf: "#2E96EF", // Maya link blue (was brand green)
-  leafLight: "#39B1FE", // Maya sky blue
-  leafDark: "#202936", // Maya navy
-  leafSoft: "#E3F4FF", // Maya pale blue band
-  harvest: "#FF4BB7", // Maya pink accent
+  leaf: "#5145CD", // Maya link blue (was brand green)
+  leafLight: "#6C63FF", // Maya sky blue
+  leafDark: "#171A2B", // Maya navy
+  leafSoft: "#ECEBFF", // Maya pale blue band
+  harvest: "#F472B6", // Maya pink accent
   harvestSoft: "#FFD5EE",
-  river: "#2E96EF", // info / water / fish
-  riverSoft: "#E3F4FF",
-  clay: "#DA2F2F", // danger
+  river: "#5145CD", // info / water / fish
+  riverSoft: "#ECEBFF",
+  clay: "#E5485D", // danger
   claySoft: "#FDE7E7",
   sun: "#B25E09", // warning (Maya amber)
   sunSoft: "#FFF1DE",
-  plum: "#3D38D0", // Maya violet
+  plum: "#5145CD", // Maya violet
   plumSoft: "#F2F2FF",
-  teal: "#00BB77", // Maya green
+  teal: "#12B886", // Maya green
   tealSoft: "#D8FFF2",
-  rose: "#FF4BB7", // Maya pink
+  rose: "#F472B6", // Maya pink
   roseSoft: "#FFD5EE",
   slate: "#4A5568",
-  slateSoft: "#E3F4FF",
+  slateSoft: "#ECEBFF",
   gold: "#F5B700",
   white: "#FFFFFF",
   black: "#000000",

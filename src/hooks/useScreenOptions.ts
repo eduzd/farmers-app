@@ -1,3 +1,4 @@
+import { auroraTitle } from "@/components/AuroraTitle";
 import { Platform } from "react-native";
 import { NativeStackNavigationOptions } from "@react-navigation/native-stack";
 import { isLiquidGlassAvailable } from "expo-glass-effect";
@@ -19,6 +20,7 @@ export function useScreenOptions({
 
   return {
     headerTitleAlign: "left",
+    headerTitle: auroraTitle(),
     headerTransparent: transparent,
     headerBlurEffect: transparent ? (isDark ? "dark" : "light") : undefined,
     headerTintColor: theme.text,

@@ -217,7 +217,7 @@ export default function WeatherScreen() {
       showsVerticalScrollIndicator={false}
     >
       <LinearGradient
-        colors={weather.current.isDay ? ["#5B9BD5", "#87CEEB"] : ["#202936", "#202936"]}
+        colors={weather.current.isDay ? ["#5B9BD5", "#87CEEB"] : ["#171A2B", "#171A2B"]}
         style={styles.currentWeatherCard}
       >
         <View style={styles.locationRow}>
@@ -283,7 +283,7 @@ export default function WeatherScreen() {
                 <AppIcon name={dayWeather.icon} size={24} color={theme.primary} />
                 {day.precipitation > 0 ? (
                   <View style={styles.precipitationBadge}>
-                    <Feather name="droplet" size={10} color="#2E96EF" />
+                    <Feather name="droplet" size={10} color="#5145CD" />
                     <ThemedText style={styles.precipitationText}>
                       {Math.round(day.precipitation)}mm
                     </ThemedText>
@@ -462,7 +462,7 @@ const styles = StyleSheet.create({
   },
   precipitationText: {
     fontSize: 10,
-    color: "#2E96EF",
+    color: "#5145CD",
   },
   forecastTemps: {
     flexDirection: "row",

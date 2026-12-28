@@ -155,8 +155,8 @@ export function ProfileHero(p: Props) {
         {presence ? (
           <>
             <View style={styles.metaItem} testID={presence === "online" ? "profile-hero-online" : "profile-hero-offline"}>
-              <View style={[styles.dot, { backgroundColor: presence === "online" ? theme.success || "#00BB77" : theme.textTertiary || "#9CA3AF" }]} />
-              <ThemedText style={[styles.metaText, { color: presence === "online" ? theme.success || "#00BB77" : theme.textSecondary }]}>
+              <View style={[styles.dot, { backgroundColor: presence === "online" ? theme.success || "#12B886" : theme.textTertiary || "#9CA3AF" }]} />
+              <ThemedText style={[styles.metaText, { color: presence === "online" ? theme.success || "#12B886" : theme.textSecondary }]}>
                 {presence === "online" ? L("Online", "অনলাইন") : L("Offline", "অফলাইন")}
               </ThemedText>
             </View>
