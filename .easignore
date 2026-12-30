@@ -1,0 +1,7 @@
+dist/
+server/
+tests/
+scripts/
+.data/
+server_dist/
+*.md

@@ -5,8 +5,8 @@
 // Base settings live in app.json; this file only renames the app per variant so the
 // three APKs can sit side by side on one phone.
 const VARIANTS = {
-  main: { name: "Farmers", slug: "farmers", scheme: "farmers", package: "com.farmers.app" },
-  admin: { name: "Farmers Admin", slug: "farmers-admin", scheme: "farmersadmin", package: "com.farmers.admin" },
+  main: { name: "Farmers", slug: "farmers", scheme: "farmers", package: "com.farmers.app", projectId: "22760762-11c9-4ec5-9f8a-a84c89aa36a6" },
+  admin: { name: "Farmers Admin", slug: "farmers-admin", scheme: "farmersadmin", package: "com.farmers.admin", projectId: "8ad17265-cb81-481c-a36c-4b5c03241621" },
   seller: { name: "Farmers Seller", slug: "farmers-seller", scheme: "farmersseller", package: "com.farmers.seller" },
 };
 
@@ -24,6 +24,6 @@ module.exports = ({ config }) => {
     scheme: v.scheme,
     android,
     ios: { ...config.ios, bundleIdentifier: v.package },
-    extra: { ...config.extra, appVariant: process.env.EXPO_PUBLIC_APP_VARIANT || "main" },
+    extra: { ...config.extra, ...(v.projectId ? { eas: { ...(config.extra && config.extra.eas), projectId: v.projectId } } : {}), appVariant: process.env.EXPO_PUBLIC_APP_VARIANT || "main" },
   };
 };

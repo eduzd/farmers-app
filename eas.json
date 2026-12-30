@@ -1,1 +1,51 @@
-{"build":{"admin-apk":{"android":{"buildType":"apk"},"distribution":"internal","env":{"EXPO_PUBLIC_APP_VARIANT":"admin"}},"farmers-apk":{"android":{"buildType":"apk"},"distribution":"internal","env":{"EXPO_PUBLIC_APP_VARIANT":"main"}},"production":{"android":{"buildType":"app-bundle"},"autoIncrement":true,"env":{"EXPO_PUBLIC_APP_VARIANT":"main"}},"seller-apk":{"android":{"buildType":"apk"},"distribution":"internal","env":{"EXPO_PUBLIC_APP_VARIANT":"seller"}}},"cli":{"appVersionSource":"remote","version":">= 12.0.0"},"submit":{"production":{}}}
+{
+  "build": {
+    "admin-apk": {
+      "android": {
+        "buildType": "apk"
+      },
+      "distribution": "internal",
+      "env": {
+        "EXPO_PUBLIC_APP_VARIANT": "admin"
+      },
+      "developmentClient": false
+    },
+    "farmers-apk": {
+      "android": {
+        "buildType": "apk"
+      },
+      "distribution": "internal",
+      "env": {
+        "EXPO_PUBLIC_APP_VARIANT": "main"
+      },
+      "developmentClient": false
+    },
+    "production": {
+      "android": {
+        "buildType": "app-bundle"
+      },
+      "autoIncrement": true,
+      "env": {
+        "EXPO_PUBLIC_APP_VARIANT": "main"
+      },
+      "developmentClient": false
+    },
+    "seller-apk": {
+      "android": {
+        "buildType": "apk"
+      },
+      "distribution": "internal",
+      "env": {
+        "EXPO_PUBLIC_APP_VARIANT": "seller"
+      },
+      "developmentClient": false
+    }
+  },
+  "cli": {
+    "appVersionSource": "remote",
+    "version": ">= 12.0.0"
+  },
+  "submit": {
+    "production": {}
+  }
+}

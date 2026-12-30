@@ -2,7 +2,7 @@
   "expo": {
     "name": "Farmers",
     "slug": "farmers",
-    "owner": "dinaparp",
+    "owner": "fahdy",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
@@ -78,7 +78,11 @@
     },
     "extra": {
       "eas": {
-        "projectId": "506448c5-81c8-45ae-b73a-2f85302df243"
+        "projectId": "22760762-11c9-4ec5-9f8a-a84c89aa36a6"
+      },
+      "appVariant": "main",
+      "expo-navigation-bar": {
+        "barStyle": "dark"
       }
     },
     "androidNavigationBar": {
