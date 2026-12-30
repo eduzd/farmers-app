@@ -1,12 +1,17 @@
 # Render Blueprint: one free web service (API + web app) and one free Postgres database.
 # Both in Singapore, the closest Render region to Bangladesh.
+# The build exports the web app fresh (dist/) and bundles the server, so the
+# deployed web app always matches the pushed source.
+# Database alternative: create a free Neon Postgres project in Singapore (AWS
+# ap-southeast-1), delete the databases: section below, and set DATABASE_URL to
+# Neon's connection string in the Render dashboard instead.
 services:
   - type: web
     name: farmers
     runtime: node
     plan: free
     region: singapore
-    buildCommand: npm ci --include=dev && npm run server:build
+    buildCommand: npm ci --include=dev && npm run web:export && npm run server:build
     startCommand: npm run server:prod
     healthCheckPath: /api/health
     envVars:
@@ -15,6 +20,10 @@ services:
       - key: NODE_ENV
         value: production
       - key: JWT_SECRET
+        generateValue: true
+      # Encrypts the AI provider keys saved in the Admin dashboard.
+      # Never change it after keys are saved, or they become unreadable.
+      - key: AI_KEYS_SECRET
         generateValue: true
       - key: DATABASE_URL
         fromDatabase:
@@ -27,6 +36,33 @@ services:
       # Browser origins allowed to call the API (the Vercel copy of the web app).
       - key: CORS_ORIGINS
         value: https://instant-nickel-fnt1ir8.vercel.app
+      # Optional, fill in the Render dashboard when you have them (see .env.example):
+      # TURN relay for voice/video calls (or Cloudflare TURN below)
+      - key: TURN_URLS
+        sync: false
+      - key: TURN_USERNAME
+        sync: false
+      - key: TURN_CREDENTIAL
+        sync: false
+      - key: CLOUDFLARE_TURN_KEY_ID
+        sync: false
+      - key: CLOUDFLARE_TURN_API_TOKEN
+        sync: false
+      # S3-compatible storage for uploaded images (e.g. Cloudflare R2 free tier);
+      # without it uploads live on this service's disk and vanish on restart.
+      - key: STORAGE_S3_ENDPOINT
+        sync: false
+      - key: STORAGE_S3_BUCKET
+        sync: false
+      - key: STORAGE_S3_ACCESS_KEY_ID
+        sync: false
+      - key: STORAGE_S3_SECRET_ACCESS_KEY
+        sync: false
+      - key: STORAGE_PUBLIC_BASE_URL
+        sync: false
+      # Expo push access token (only if push security is on in the Expo project)
+      - key: EXPO_ACCESS_TOKEN
+        sync: false
 
 databases:
   - name: farmers-db

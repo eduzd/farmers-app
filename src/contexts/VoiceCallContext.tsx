@@ -31,18 +31,24 @@ export interface CallUi {
   endReason?: string;
   muted: boolean;
   speaker: boolean;
+  /** Video call (camera on both sides when allowed). */
+  video: boolean;
+  cameraOn: boolean;
+  localStream?: any;
+  remoteStream?: any;
 }
 
 interface VoiceCallContextValue {
   isConnected: boolean;
   call: CallUi | null;
   /** Start an in-app voice call to another Farmers user (their user id). */
-  startCall: (peerId: string, peerName: string, peerAvatar?: string | null, opts?: { support?: boolean }) => Promise<void>;
+  startCall: (peerId: string, peerName: string, peerAvatar?: string | null, opts?: { support?: boolean; video?: boolean }) => Promise<void>;
   accept: () => Promise<void>;
   reject: () => void;
   hangup: () => void;
   toggleMute: () => void;
   toggleSpeaker: () => void;
+  toggleCamera: () => void;
   /** Voice rooms: send a vr_* message on the live connection (false when it is down). */
   sendRoom: (msg: any) => boolean;
   /** Voice rooms: get every vr_* message, plus { type: "vr__ready" } each time the connection signs in. */
@@ -209,7 +215,10 @@ export function VoiceCallProvider({ children, userId }: Props) {
       });
       pc.addEventListener("track", (e: any) => {
         const stream = e?.streams?.[0];
-        if (stream) attachRemoteStream(stream);
+        if (stream) {
+          attachRemoteStream(stream);
+          setCall((c) => (c ? { ...c, remoteStream: stream } : c));
+        }
       });
       const onState = () => {
         if (rtc.current.pc !== pc) return;
@@ -262,7 +271,7 @@ export function VoiceCallProvider({ children, userId }: Props) {
   // ---------------------------------------------------------------- actions
 
   const startCall = useCallback(
-    async (peerId: string, peerName: string, peerAvatar?: string | null, opts?: { support?: boolean }) => {
+    async (peerId: string, peerName: string, peerAvatar?: string | null, opts?: { support?: boolean; video?: boolean }) => {
       if (!peerId || peerId === userId) return;
       if (callRef.current && callRef.current.phase !== "ended") return;
       if (!rtcSupported) {
@@ -272,9 +281,11 @@ export function VoiceCallProvider({ children, userId }: Props) {
       if (rtc.current.clearTimer) clearTimeout(rtc.current.clearTimer);
       const clientRef = newRef();
       rtc.current.clientRef = clientRef;
-      setCall({ phase: "outgoing", outgoing: true, callId: null, peerId, peerName, peerAvatar, muted: false, speaker: false });
+      setCall({ phase: "outgoing", outgoing: true, callId: null, peerId, peerName, peerAvatar, muted: false, speaker: !!opts?.video, video: !!opts?.video, cameraOn: !!opts?.video });
       try {
-        rtc.current.local = await getMicrophone();
+        rtc.current.local = await getMicrophone(!!opts?.video);
+        const hasCam = !!rtc.current.local?.getVideoTracks?.().length;
+        setCall((c) => (c ? { ...c, localStream: rtc.current.local, cameraOn: hasCam, video: !!opts?.video } : c));
       } catch (e: any) {
         finish(e?.code === "MIC_DENIED" ? "mic_denied" : "mic_error");
         return;
@@ -287,7 +298,7 @@ export function VoiceCallProvider({ children, userId }: Props) {
       }
       if (rtc.current.clientRef !== clientRef) return;
       callAudio.startCall(true);
-      send({ type: "call_initiate", calleeId: peerId, clientRef, ...(opts?.support ? { support: true } : {}) });
+      send({ type: "call_initiate", calleeId: peerId, clientRef, ...(opts?.support ? { support: true } : {}), ...(opts?.video ? { video: true } : {}) });
     },
     [finish, getIceServers, send, setCall, userId, waitForSocket],
   );
@@ -302,7 +313,9 @@ export function VoiceCallProvider({ children, userId }: Props) {
     } catch {}
     setCall({ ...c, phase: "connecting" });
     try {
-      rtc.current.local = await getMicrophone();
+      rtc.current.local = await getMicrophone(c.video);
+      const hasCam = !!rtc.current.local?.getVideoTracks?.().length;
+      setCall((cur) => (cur ? { ...cur, localStream: rtc.current.local, cameraOn: hasCam, speaker: cur.video || cur.speaker } : cur));
     } catch (e: any) {
       send({ type: "call_reject", callId });
       finish(e?.code === "MIC_DENIED" ? "mic_denied" : "mic_error");
@@ -357,6 +370,16 @@ export function VoiceCallProvider({ children, userId }: Props) {
     setCall({ ...c, speaker });
   }, [setCall]);
 
+  const toggleCamera = useCallback(() => {
+    const c = callRef.current;
+    if (!c || !c.video) return;
+    const on = !c.cameraOn;
+    try {
+      rtc.current.local?.getVideoTracks?.().forEach((t: any) => (t.enabled = on));
+    } catch {}
+    setCall({ ...c, cameraOn: on });
+  }, [setCall]);
+
   // ---------------------------------------------------------------- socket
 
   const handleMessage = useCallback(
@@ -406,7 +429,9 @@ export function VoiceCallProvider({ children, userId }: Props) {
             peerName: String(message.callerName || "Farmers user"),
             peerAvatar: message.callerAvatar || null,
             muted: false,
-            speaker: false,
+            speaker: !!message.video,
+            video: !!message.video,
+            cameraOn: !!message.video,
           });
           callAudio.startRingtone();
           if (Platform.OS !== "web") {
@@ -428,7 +453,7 @@ export function VoiceCallProvider({ children, userId }: Props) {
           callAudio.stopRingback();
           try {
             const pc = await buildPeer(c.peerId, c.callId!);
-            const offer = await pc.createOffer({ offerToReceiveAudio: true, offerToReceiveVideo: false });
+            const offer = await pc.createOffer({ offerToReceiveAudio: true, offerToReceiveVideo: !!callRef.current?.video });
             await pc.setLocalDescription(offer);
             send({ type: "webrtc_offer", callId: c.callId, targetUserId: c.peerId, offer: { type: offer.type, sdp: offer.sdp } });
           } catch {
@@ -617,8 +642,8 @@ export function VoiceCallProvider({ children, userId }: Props) {
   }, []);
 
   const value = useMemo<VoiceCallContextValue>(
-    () => ({ isConnected, call, startCall, accept, reject, hangup, toggleMute, toggleSpeaker, sendRoom, subscribeRoom, getIceServers }),
-    [isConnected, call, startCall, accept, reject, hangup, toggleMute, toggleSpeaker, sendRoom, subscribeRoom, getIceServers],
+    () => ({ isConnected, call, startCall, accept, reject, hangup, toggleMute, toggleSpeaker, toggleCamera, sendRoom, subscribeRoom, getIceServers }),
+    [isConnected, call, startCall, accept, reject, hangup, toggleMute, toggleSpeaker, toggleCamera, sendRoom, subscribeRoom, getIceServers],
   );
 
   return (
@@ -631,6 +656,7 @@ export function VoiceCallProvider({ children, userId }: Props) {
         onHangup={hangup}
         onToggleMute={toggleMute}
         onToggleSpeaker={toggleSpeaker}
+        onToggleCamera={toggleCamera}
       />
     </VoiceCallContext.Provider>
   );

@@ -337,14 +337,20 @@ export function OfficialScreen({ target, targetName, from: initialFrom }: { targ
   const send = async () => {
     const sendTo = to === "all" ? "all" : who.trim();
     if (!body.trim() || (to === "one" && !sendTo)) return;
-    if (to === "all") {
+    {
+      // Approval popup before every official send, one person or everyone.
       const preview = (title.trim() ? `${title.trim()} — ` : "") + body.trim();
       const short = preview.length > 140 ? `${preview.slice(0, 140)}…` : preview;
-      const summary = L(
-        `From: ${acct.nameEn}\nTo: Everyone\n\n“${short}”\n\nEvery user will get this in Chats.`,
-        `যার পক্ষ থেকে: ${acct.nameBn}\nযাদের কাছে: সবাই\n\n“${short}”\n\nসব ব্যবহারকারী চ্যাটে এটি পাবেন।`,
-      );
-      if (!(await confirmAsk(L("Send to everyone?", "সবাইকে পাঠাবেন?"), summary, L("Send", "পাঠান"), L("Cancel", "বাতিল"), "send"))) return;
+      const summary = to === "all"
+        ? L(
+            `From: ${acct.nameEn}\nTo: Everyone\n\n“${short}”\n\nEvery user will get this in Chats.`,
+            `যার পক্ষ থেকে: ${acct.nameBn}\nযাদের কাছে: সবাই\n\n“${short}”\n\nসব ব্যবহারকারী চ্যাটে এটি পাবেন।`,
+          )
+        : L(
+            `From: ${acct.nameEn}\nTo: ${targetName || sendTo}\n\n“${short}”\n\nThis will appear in their Chats from the verified account.`,
+            `যার পক্ষ থেকে: ${acct.nameBn}\nযার কাছে: ${targetName || sendTo}\n\n“${short}”\n\nএটি ভেরিফায়েড অ্যাকাউন্ট থেকে তার চ্যাটে দেখাবে।`,
+          );
+      if (!(await confirmAsk(to === "all" ? L("Send to everyone?", "সবাইকে পাঠাবেন?") : L("Send this message?", "এই মেসেজ পাঠাবেন?"), summary, L("Send", "পাঠান"), L("Cancel", "বাতিল"), "send"))) return;
     }
     setBusy(true);
     setMsg(null);

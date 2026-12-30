@@ -159,12 +159,8 @@ export default function InternationalFishSummitScreen() {
         const apiUrl = getApiUrl();
         const response = await fetch(`${apiUrl}/api/bkash/create-payment`, {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            amount: 2500,
-            paymentType: "summit",
-            userId: formData.phone,
-          }),
+          headers: { "Content-Type": "application/json", Authorization: `Bearer ${useAuthStore.getState().getToken() || ""}` },
+          body: JSON.stringify({ paymentType: "summit" }),
         });
 
         const data = await response.json();
@@ -184,7 +180,7 @@ export default function InternationalFishSummitScreen() {
           try {
             const executeResponse = await fetch(`${apiUrl}/api/bkash/execute-payment`, {
               method: "POST",
-              headers: { "Content-Type": "application/json" },
+              headers: { "Content-Type": "application/json", Authorization: `Bearer ${useAuthStore.getState().getToken() || ""}` },
               body: JSON.stringify({ paymentID: data.paymentID }),
             });
             const executeData = await executeResponse.json();

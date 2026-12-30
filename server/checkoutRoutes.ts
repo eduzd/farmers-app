@@ -181,8 +181,13 @@ export async function quoteOrder(input: any) {
       } else {
         itemErrors.push({ productId: pid, name, error: `${name || "An item"} is no longer in the shop` });
       }
-    } else if (!Number.isInteger(rawQty) || rawQty < 1 || rawQty > MAX_QTY) {
-      itemErrors.push({ productId: pid, name, error: `Quantity for ${name || "an item"} must be a whole number from 1 to 9999` });
+    } else {
+      // No product id: the price would have to come from the client, which is
+      // never trusted. Every real cart item carries its product id.
+      itemErrors.push({ productId: pid, name, error: `${name || "An item"} is no longer in the shop` });
+      if (!Number.isInteger(rawQty) || rawQty < 1 || rawQty > MAX_QTY) {
+        itemErrors.push({ productId: pid, name, error: `Quantity for ${name || "an item"} must be a whole number from 1 to 9999` });
+      }
     }
     if (!(Number.isFinite(qty) && qty > 0)) qty = rule.min;
     qty = round3(qty);

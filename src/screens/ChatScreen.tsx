@@ -386,7 +386,7 @@ export default function ChatScreen() {
   };
 
   // Phone button: an in-app voice call over the internet (WebRTC), no SIM charges.
-  const handleVoiceCall = async () => {
+  const handleVoiceCall = async (videoCall = false) => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
     if (mode === "guest") {
       Alert.alert(tr("Call"), tr("Please sign in to call or message people."));
@@ -415,7 +415,7 @@ export default function ChatScreen() {
       } catch {}
       setCalling(false);
     }
-    void voiceCall.startCall(peerId, peerName, peerAvatar);
+    void voiceCall.startCall(peerId, peerName, peerAvatar, { video: videoCall });
   };
 
   const markFailed = (id: string) =>
@@ -1047,7 +1047,7 @@ export default function ChatScreen() {
         <View style={styles.headerRightContainer}>
           <Pressable
             style={[styles.headerButton, { backgroundColor: theme.card, borderColor: theme.cardBorder }]}
-            onPress={handleVoiceCall}
+            onPress={() => handleVoiceCall(false)}
             onLongPress={handlePhoneCall}
             accessibilityRole="button"
             accessibilityLabel={`Voice call ${userName}`}
@@ -1055,6 +1055,15 @@ export default function ChatScreen() {
             testID="chat-call-button"
           >
             {calling ? <ActivityIndicator size="small" color={theme.text} /> : <Feather name="phone" size={20} color={theme.text} />}
+          </Pressable>
+          <Pressable
+            style={[styles.headerButton, { backgroundColor: theme.card, borderColor: theme.cardBorder }]}
+            onPress={() => handleVoiceCall(true)}
+            accessibilityRole="button"
+            accessibilityLabel={`${tr("Video call")} ${userName}`}
+            testID="chat-video-call-button"
+          >
+            <Feather name="video" size={20} color={theme.text} />
           </Pressable>
           <Pressable style={[styles.headerButton, { backgroundColor: theme.card, borderColor: theme.cardBorder }]} onPress={() => setShowOptionsMenu(true)} testID="dm-options-button">
             <Feather name="more-vertical" size={20} color={theme.text} />

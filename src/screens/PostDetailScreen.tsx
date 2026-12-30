@@ -36,6 +36,7 @@ import {
 } from "@/lib/feedApi";
 import { PostActionsSheet } from "@/components/PostActionsSheet";
 import { PostPhoto } from "@/components/PhotoViewer";
+import { PostTagChips } from "@/components/PostTags";
 import { PostPollCard, usePollStore } from "@/components/PostPollCard";
 import { VoiceRoomPostCard, VOICE_POST_RE, isVoiceRoomPostText } from "@/components/VoiceRoomPostCard";
 import { ChatIcon } from "@/components/icons/ChatIcon";
@@ -148,12 +149,15 @@ export default function PostDetailScreen() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [post.id, shared]);
   // Poll posts: fetch fresh vote counts when the page opens.
+  const [postTags, setPostTags] = useState<string[]>(post.tags || []);
   useEffect(() => {
-    if (!shared || !post.poll) return;
+    if (!shared) return;
     let alive = true;
     fetchServerPost(post.id, isBn, getToken())
       .then((fresh) => {
-        if (alive && fresh.poll) usePollStore.getState().setPoll(post.id, fresh.poll);
+        if (!alive) return;
+        if (fresh.poll) usePollStore.getState().setPoll(post.id, fresh.poll);
+        if (fresh.tags) setPostTags(fresh.tags);
       })
       .catch(() => {});
     return () => {
@@ -627,6 +631,12 @@ export default function PostDetailScreen() {
 
       {post.voiceRoom || isVoiceRoomPostText(post.content) ? (
         <VoiceRoomPostCard room={post.voiceRoom} fallbackTitle={post.content?.match(VOICE_POST_RE)?.[2]} />
+      ) : null}
+
+      {postTags.length ? (
+        <View style={{ marginTop: Spacing.sm }}>
+          <PostTagChips tags={postTags} />
+        </View>
       ) : null}
 
       {post.poll ? <PostPollCard postId={post.id} poll={post.poll} canVote={shared} style={styles.postPoll} /> : null}

@@ -22,7 +22,7 @@ type Props = {
 
 /**
  * Saves this calculation on the phone (encrypted, works with no internet).
- * It goes up to the user's account by itself the next time they are online and signed in.
+ * It stays on this phone unless the user turns on account backup in Calculate.
  */
 export function SaveCalcButton({ recordType, title, inputs, summary, disabled }: Props) {
   const { theme } = useTheme();
@@ -68,7 +68,7 @@ export function SaveCalcButton({ recordType, title, inputs, summary, disabled }:
         </ThemedText>
       </Pressable>
       <ThemedText style={[styles.hint, { color: theme.textSecondary }]}>
-        {tr('Works without internet. Syncs to your account when you are online.')}
+        {tr('Works without internet. Saved only on this phone.')}
       </ThemedText>
     </View>
   );

@@ -106,6 +106,8 @@ function IngredientDropdown({ value, lang, colors, customNames, onSelect }: {
       menuWidth={270}
       textLines={2}
       containerStyle={fx.nameCol}
+      searchable
+      searchPlaceholder={L('উপকরণ খুঁজুন বা লিখুন', 'Search or type an ingredient')}
       customPlaceholder={L('অন্য উপকরণ লিখুন', 'Type another ingredient')}
       customAddLabel={L('যোগ করুন', 'Add')}
       customTestID="feedmix-ingredient-custom"

@@ -150,12 +150,8 @@ export default function WelfareAssociationScreen() {
         const apiUrl = getApiUrl();
         const response = await fetch(`${apiUrl}/api/bkash/create-payment`, {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            amount: 500,
-            paymentType: "welfare",
-            userId: formData.phone,
-          }),
+          headers: { "Content-Type": "application/json", Authorization: `Bearer ${useAuthStore.getState().getToken() || ""}` },
+          body: JSON.stringify({ paymentType: "welfare" }),
         });
 
         const data = await response.json();
@@ -175,7 +171,7 @@ export default function WelfareAssociationScreen() {
           try {
             const executeResponse = await fetch(`${apiUrl}/api/bkash/execute-payment`, {
               method: "POST",
-              headers: { "Content-Type": "application/json" },
+              headers: { "Content-Type": "application/json", Authorization: `Bearer ${useAuthStore.getState().getToken() || ""}` },
               body: JSON.stringify({ paymentID: data.paymentID }),
             });
             const executeData = await executeResponse.json();

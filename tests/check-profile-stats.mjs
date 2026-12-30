@@ -144,6 +144,7 @@ try {
   ok((await call("POST", `/api/follows/${b.id}`, null, {})).status === 401, "following needs sign-in");
 
   // Ratings: only reviews of Asha's own listings count toward Asha.
+  await call("POST", "/api/seller/register", a.token, { name: "Asha Rice Shop" });
   const item = await call("POST", "/api/catalog/listings", a.token, { name: "Check rice 5kg" });
   ok(item.status === 201 && item.json?.id, "Asha lists an item");
   ok((await call("POST", `/api/reviews/${item.json.id}`, b.token, { rating: 4 })).status === 201, "Bilal rates it 4 stars");

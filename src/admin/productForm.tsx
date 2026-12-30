@@ -108,9 +108,16 @@ export function ProductForm({ id, storeId }: { id?: string; storeId?: string }) 
   const bn = L("en", "bn") === "bn";
   const N = (s: string | number) => (bn ? bnNum(s) : String(s));
   const cats = useLoader<Category[]>(() => apiGet("/api/admin/manage/categories"), []);
+  const unitsInfo = useLoader<any>(() => apiGet("/api/market/units").catch(() => ({ custom: [] })), []);
+  const customUnits: any[] = unitsInfo.data?.custom || [];
+  const unitsFor = (k: SellAs) => [...SELL_UNITS[k], ...customUnits.filter((u) => u.sellAs === k).map((u) => u.id)];
+  const customLabel = (u: string) => {
+    const c = customUnits.find((x) => x.id === u);
+    return c ? L(c.labelEn, c.labelBn || c.labelEn) : null;
+  };
   const stores = useLoader<any[]>(() => apiGet("/api/admin/manage/stores"), []);
   const existing = useLoader<any>(() => (id ? apiGet(`/api/admin/manage/products/${id}`) : Promise.resolve(null)), [id]);
-  const blank = { name: "", price: "", quantity: "", unit: "kg", sellAs: "weight", packSize: "", packUnit: "kg", category: "", description: "", image: "", minOrder: "", maxOrder: "", step: "", presets: "", location: "", storeId: storeId || "", grade: "", variety: "", origin: "", harvestDate: "", shelfLife: "", storage: "", organic: false };
+  const blank = { name: "", price: "", quantity: "", unit: "kg", sellAs: "weight", packSize: "", packUnit: "kg", category: "", description: "", image: "", minOrder: "", maxOrder: "", step: "", presets: "", location: "", storeId: storeId || "", grade: "", variety: "", origin: "", harvestDate: "", shelfLife: "", storage: "", organic: false, options: [] as any[] };
   const [f, setF] = useState<any>(blank);
   const [more, setMore] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -127,7 +134,7 @@ export function ProductForm({ id, storeId }: { id?: string; storeId?: string }) 
     const d = existing.data;
     if (!d) return;
     const s2 = (v: any) => (v === null || v === undefined ? "" : String(v));
-    setF({ ...blank, name: d.name, price: s2(d.price), quantity: s2(d.quantity), unit: d.unit || "kg", sellAs: guessSellAs(d), packSize: s2(d.packSize), packUnit: d.packUnit || "kg", category: d.category, description: d.description || "", image: d.image || "", minOrder: s2(d.minOrder), maxOrder: s2(d.maxOrder), step: s2(d.step), presets: Array.isArray(d.presets) ? d.presets.join(", ") : "", location: d.location || "", storeId: d.storeId || "", grade: d.grade || "", variety: d.variety || "", origin: d.origin || "", harvestDate: d.harvestDate || "", shelfLife: d.shelfLife || "", storage: d.storage || "", organic: !!d.organic });
+    setF({ ...blank, name: d.name, price: s2(d.price), quantity: s2(d.quantity), unit: d.unit || "kg", sellAs: guessSellAs(d), packSize: s2(d.packSize), packUnit: d.packUnit || "kg", category: d.category, description: d.description || "", image: d.image || "", minOrder: s2(d.minOrder), maxOrder: s2(d.maxOrder), step: s2(d.step), presets: Array.isArray(d.presets) ? d.presets.join(", ") : "", location: d.location || "", storeId: d.storeId || "", grade: d.grade || "", variety: d.variety || "", origin: d.origin || "", harvestDate: d.harvestDate || "", shelfLife: d.shelfLife || "", storage: d.storage || "", organic: !!d.organic, options: Array.isArray(d.options) ? d.options : [] });
     if (d.grade || d.variety || d.origin || d.harvestDate || d.shelfLife || d.storage || d.organic) setMore(true);
     if (d.step && !stepChoices(d.unit || "kg").includes(Number(d.step))) setCustomStep(true);
   }, [existing.data?.id]);
@@ -136,7 +143,7 @@ export function ProductForm({ id, storeId }: { id?: string; storeId?: string }) 
   const unitLabel = unitName(f.unit, L);
   const ruleFields = ["price", "quantity", "minOrder", "maxOrder", "step", "presets"];
 
-  const pickSellAs = (k: SellAs) => { setConv(null); setTpl(null); setF((x: any) => ({ ...x, sellAs: k, unit: SELL_UNITS[k].includes(x.unit) ? x.unit : SELL_UNITS[k][0] })); };
+  const pickSellAs = (k: SellAs) => { setConv(null); setTpl(null); setF((x: any) => ({ ...x, sellAs: k, unit: unitsFor(k).includes(x.unit) ? x.unit : SELL_UNITS[k][0] })); };
   const pickUnit = (u: string) => {
     if (u === f.unit) return;
     const a = UNIT_IN_BASE[f.unit], b = UNIT_IN_BASE[u];
@@ -227,6 +234,7 @@ export function ProductForm({ id, storeId }: { id?: string; storeId?: string }) 
       maxOrder: f.maxOrder ? Number(f.maxOrder) : null,
       step: f.step ? Number(f.step) : null,
       presets: presetList,
+      options: (f.options || []).filter((g: any) => g.name?.trim() && g.choices?.some((c: any) => c.label?.trim())),
     };
     try {
       if (id) {
@@ -304,10 +312,10 @@ export function ProductForm({ id, storeId }: { id?: string; storeId?: string }) 
           <Tile testID="sell-volume" on={sellAs === "volume"} icon="droplet" title={L("By litre", "লিটারে")} sub={L("Litre or ml, e.g. milk, oil, BKC", "লিটার বা মিলি, যেমন দুধ, তেল, বিকেসি")} onPress={() => pickSellAs("volume")} />
         </View>
         <View style={{ height: 14 }} />
-        {SELL_UNITS[sellAs].length > 1 ? (
+        {unitsFor(sellAs).length > 1 ? (
           <>
             {label(sellAs === "pack" ? L("What kind of pack?", "কোন ধরনের প্যাক?") : L("Price is per", "দাম যে এককে"))}
-            <Wrap>{SELL_UNITS[sellAs].map((u) => <Chip key={u} testID={`pf-unit-${u}`} label={unitChip(u, L)} on={f.unit === u} onPress={() => pickUnit(u)} />)}</Wrap>
+            <Wrap>{unitsFor(sellAs).map((u) => <Chip key={u} testID={`pf-unit-${u}`} label={customLabel(u) || unitChip(u, L)} on={f.unit === u} onPress={() => pickUnit(u)} />)}</Wrap>
           </>
         ) : null}
         <Note text={unitMeaning(sellAs, f.unit, L)} testID="pf-unit-meaning" />
@@ -456,6 +464,40 @@ export function ProductForm({ id, storeId }: { id?: string; storeId?: string }) 
             <Field testID="pf-storage" label={L("How to store", "কীভাবে সংরক্ষণ করবেন")} value={f.storage} onChange={set("storage")} maxLength={80} placeholder={L("e.g. Keep dry and cool", "যেমন: শুকনো ও ঠান্ডা জায়গায়")} />
           </>
         )}
+        {label(L("Buyer options (size, grade...)", "ক্রেতার অপশন (সাইজ, গ্রেড...)"), L("Each choice can add to the price per unit. Leave empty if buyers don't choose.", "প্রতিটি পছন্দে একক দামে যোগ হতে পারে। ক্রেতা বাছাই না করলে খালি রাখুন।"))}
+        {(f.options || []).map((g: any, gi: number) => (
+          <View key={gi} testID={`pf-option-${gi}`} style={{ borderWidth: 1, borderColor: theme.cardBorder, borderRadius: 12, padding: 10, marginBottom: 10 }}>
+            <View style={[st.row, { gap: 8 }]}>
+              <View style={{ flex: 1 }}>
+                <Field label={L("Option name", "অপশনের নাম")} value={g.name} maxLength={40} placeholder={L("e.g. Size", "যেমন: সাইজ")}
+                  onChange={(v) => setF((x: any) => ({ ...x, options: x.options.map((y: any, j: number) => (j === gi ? { ...y, name: v } : y)) }))} />
+              </View>
+              <Btn small kind="dangerSoft" icon="x" label={L("Remove", "সরান")}
+                onPress={() => setF((x: any) => ({ ...x, options: x.options.filter((_: any, j: number) => j !== gi) }))} />
+            </View>
+            {(g.choices || []).map((c: any, ci: number) => (
+              <View key={ci} style={[st.row, { gap: 8 }]}>
+                <View style={{ flex: 2 }}>
+                  <Field label={L("Choice", "পছন্দ")} value={c.label} maxLength={40} placeholder={L("e.g. Big", "যেমন: বড়")}
+                    onChange={(v) => setF((x: any) => ({ ...x, options: x.options.map((y: any, j: number) => j === gi ? { ...y, choices: y.choices.map((z: any, k: number) => (k === ci ? { ...z, label: v } : z)) } : y) }))} />
+                </View>
+                <View style={{ flex: 1 }}>
+                  <Field label={L("Extra ৳", "বাড়তি ৳")} value={String(c.extra ?? 0)} keyboardType="numeric"
+                    onChange={(v) => setF((x: any) => ({ ...x, options: x.options.map((y: any, j: number) => j === gi ? { ...y, choices: y.choices.map((z: any, k: number) => (k === ci ? { ...z, extra: Math.max(0, Math.round(Number(v.replace(/[^0-9]/g, "")) || 0)) } : z)) } : y) }))} />
+                </View>
+                <Btn small kind="ghost" icon="x" label={L("Remove", "সরান")}
+                  onPress={() => setF((x: any) => ({ ...x, options: x.options.map((y: any, j: number) => j === gi ? { ...y, choices: y.choices.filter((_: any, k: number) => k !== ci) } : y) }))} />
+              </View>
+            ))}
+            <Btn small kind="soft" icon="plus" label={L("Add choice", "পছন্দ যোগ করুন")}
+              onPress={() => setF((x: any) => ({ ...x, options: x.options.map((y: any, j: number) => j === gi ? { ...y, choices: [...(y.choices || []), { label: "", extra: 0 }] } : y) }))} />
+          </View>
+        ))}
+        {(f.options || []).length < 5 ? (
+          <Btn small kind="soft" icon="plus" testID="pf-option-add" label={L("Add an option", "অপশন যোগ করুন")}
+            onPress={() => setF((x: any) => ({ ...x, options: [...(x.options || []), { name: "", choices: [{ label: "", extra: 0 }] }] }))} />
+        ) : null}
+        <View style={{ height: 12 }} />
         <Field label={L("Location", "লোকেশন")} value={f.location} onChange={set("location")} maxLength={120} />
         <Field testID="pf-desc" label={L("Description", "বিবরণ")} value={f.description} onChange={set("description")} multiline maxLength={2000} />
         <Text style={{ color: theme.textTertiary, fontSize: 12 }}>{L("Delivery charges are the same for every product. Change them in More, Delivery charges.", "ডেলিভারি চার্জ সব পণ্যে একই। আরও > ডেলিভারি চার্জ থেকে বদলান।")}</Text>

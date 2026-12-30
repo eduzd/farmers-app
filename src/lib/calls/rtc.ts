@@ -10,16 +10,31 @@ export function createPeer(config: { iceServers: any[] }): any {
   return new RTCPeerConnection(config as any);
 }
 
-export async function getMicrophone(): Promise<any> {
+export async function getMicrophone(video = false): Promise<any> {
   if (Platform.OS === "android") {
-    const r = await PermissionsAndroid.request(PermissionsAndroid.PERMISSIONS.RECORD_AUDIO);
-    if (r !== PermissionsAndroid.RESULTS.GRANTED) {
+    const wanted = video
+      ? [PermissionsAndroid.PERMISSIONS.RECORD_AUDIO, PermissionsAndroid.PERMISSIONS.CAMERA]
+      : [PermissionsAndroid.PERMISSIONS.RECORD_AUDIO];
+    const r = await PermissionsAndroid.requestMultiple(wanted);
+    if (r[PermissionsAndroid.PERMISSIONS.RECORD_AUDIO] !== PermissionsAndroid.RESULTS.GRANTED) {
       const e: any = new Error("Microphone permission was not given");
       e.code = "MIC_DENIED";
       throw e;
     }
+    if (video && r[PermissionsAndroid.PERMISSIONS.CAMERA] !== PermissionsAndroid.RESULTS.GRANTED) {
+      // No camera permission: the call still goes ahead with voice only.
+      video = false;
+    }
   }
-  return mediaDevices.getUserMedia({ audio: true, video: false } as any);
+  try {
+    return await mediaDevices.getUserMedia({
+      audio: true,
+      video: video ? { facingMode: "user", width: { ideal: 640 }, height: { ideal: 480 } } : false,
+    } as any);
+  } catch (e) {
+    if (!video) throw e;
+    return mediaDevices.getUserMedia({ audio: true, video: false } as any);
+  }
 }
 
 // On phones the other person's voice plays by itself once the track arrives.

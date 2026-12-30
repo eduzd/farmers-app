@@ -99,7 +99,7 @@ function VoiceRoomView({ vr, session }: { vr: ReturnType<typeof useVoiceRoom>; s
   const shown = room?.stageShown ?? 8;
   const seatCount = Math.min(room?.stageLimit ?? shown, shown);
   const overflow = stage.length > shown;
-  const stageVisible = overflow ? stage.slice(0, shown - 1) : stage;
+  const stageVisible = overflow ? stage.slice(0, shown) : stage; // preview shows eight people, then See more
   const emptySeats = overflow ? 0 : Math.max(0, seatCount - stage.length);
 
   // Toasts from the room.

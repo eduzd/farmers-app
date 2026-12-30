@@ -8,10 +8,10 @@ import { apiDelete, apiGet, apiPost, apiPut } from "@/lib/api";
 import { Page, Card, SectionTitle, Chip, ChipRow, Btn, Field, Empty, Loading, ErrorBox, Text, Thumb, ToggleRow, Segmented, Pill, useL, useLoader, confirmAsk, fmtDate, st } from "./ui";
 
 type Feed = { name: string; url: string };
-type Agent = { id: string; name: string; communityId: string | null; topics: string[]; feeds: Feed[]; autoPublish: boolean; active: boolean; intervalHours: number; maxPerRun: number; lastRunAt: string | null; lastResult: string };
+type Agent = { id: string; name: string; communityId: string | null; authorId?: string; topics: string[]; feeds: Feed[]; autoPublish: boolean; active: boolean; intervalHours: number; maxPerRun: number; lastRunAt: string | null; lastResult: string };
 type Item = { id: string; agentName: string; url: string; source: string; title: string; image: string; content: string; status: string; note: string; createdAt: string | null; reviewedAt: string | null };
-type Info = { agents: Agent[]; defaultFeeds: Feed[]; defaultTopics: string[]; communities: { id: string; nameBn: string; nameEn: string }[]; counts: Record<string, number> };
-type Form = { id: string; name: string; communityId: string; topics: string; feeds: Feed[]; newFeed: string; autoPublish: boolean; active: boolean; intervalHours: string; maxPerRun: string };
+type Info = { agents: Agent[]; senders?: { id: string; nameBn: string; nameEn: string }[]; defaultFeeds: Feed[]; defaultTopics: string[]; communities: { id: string; nameBn: string; nameEn: string }[]; counts: Record<string, number> };
+type Form = { id: string; name: string; communityId: string; authorId: string; topics: string; feeds: Feed[]; newFeed: string; autoPublish: boolean; active: boolean; intervalHours: string; maxPerRun: string };
 
 export function NewsAgentsAdmin() {
   const { theme } = useTheme();
@@ -43,14 +43,14 @@ export function NewsAgentsAdmin() {
   };
 
   const newForm = (a?: Agent): Form => ({
-    id: a?.id || "", name: a?.name || L("Farming news", "কৃষি ও মৎস্য সংবাদ"), communityId: a?.communityId || d?.communities[0]?.id || "",
+    id: a?.id || "", name: a?.name || L("Farming news", "কৃষি ও মৎস্য সংবাদ"), communityId: a?.communityId || d?.communities[0]?.id || "", authorId: a?.authorId || d?.senders?.[0]?.id || "farmers-news",
     topics: (a?.topics || d?.defaultTopics || []).join(", "), feeds: a?.feeds || d?.defaultFeeds || [], newFeed: "",
     autoPublish: a?.autoPublish || false, active: a ? a.active : true, intervalHours: String(a?.intervalHours || 6), maxPerRun: String(a?.maxPerRun || 3),
   });
 
   const saveAgent = () => run("save", async () => {
     if (!form) return;
-    const body = { name: form.name, communityId: form.communityId, topics: form.topics.split(/[,،\n]/).map((t) => t.trim()).filter(Boolean), feeds: form.feeds, autoPublish: form.autoPublish, active: form.active, intervalHours: Number(form.intervalHours), maxPerRun: Number(form.maxPerRun) };
+    const body = { name: form.name, communityId: form.communityId, authorId: form.authorId, topics: form.topics.split(/[,،\n]/).map((t) => t.trim()).filter(Boolean), feeds: form.feeds, autoPublish: form.autoPublish, active: form.active, intervalHours: Number(form.intervalHours), maxPerRun: Number(form.maxPerRun) };
     if (form.id) await apiPut(`/api/admin/manage/news/agents/${form.id}`, body);
     else await apiPost("/api/admin/manage/news/agents", body);
     setForm(null);
@@ -103,6 +103,12 @@ export function NewsAgentsAdmin() {
           <ChipRow>
             {(d?.communities || []).map((c) => (
               <Chip key={c.id} testID={`agent-comm-${c.id}`} label={L(c.nameEn, c.nameBn)} on={form.communityId === c.id} onPress={() => setForm({ ...form, communityId: c.id })} />
+            ))}
+          </ChipRow>
+          <Text style={[st.label, { color: theme.textSecondary }]}>{L("Post as (sender)", "কার নামে পোস্ট হবে")}</Text>
+          <ChipRow>
+            {(d?.senders || [{ id: "farmers-news", nameBn: "কৃষি সংবাদ", nameEn: "Farming News" }]).map((x) => (
+              <Chip key={x.id} testID={`agent-sender-${x.id}`} label={L(x.nameEn, x.nameBn)} on={form.authorId === x.id} onPress={() => setForm({ ...form, authorId: x.id })} />
             ))}
           </ChipRow>
           <View style={{ height: 12 }} />

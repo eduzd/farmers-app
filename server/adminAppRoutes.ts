@@ -7,7 +7,7 @@ import { guestLabel } from "./guestOrders";
 import { decodeUpload, looksLikeImage, IMAGE_MIME, MAX_IMAGE_BYTES, VOICE_MIME, MAX_VOICE_BYTES, MAX_VOICE_MS } from "./dmRoutes";
 import { isUserPresent } from "./communityRoutes";
 import {
-  rows, J, iso, str, wrap, requireUser, requireAdmin, audit, storeOut, itemOut, slugify, productFields, sellComboError, storeFields, COMPANY_OWNER_PREFIX, isCompanyOwner, ensurePlatform, adminNextSteps,
+  rows, J, iso, str, wrap, requireUser, requireAdmin, requireStaff, audit, storeOut, itemOut, slugify, productFields, sellComboError, storeFields, COMPANY_OWNER_PREFIX, isCompanyOwner, ensurePlatform, adminNextSteps,
 } from "./platformRoutes";
 
 /**
@@ -608,12 +608,12 @@ export function registerAdminAppRoutes(app: Express) {
     res.end(buf);
   }));
 
-  app.get(`${A}/support/unread`, requireAdmin, w(async (_req, res) => {
+  app.get(`${A}/support/unread`, requireStaff, w(async (_req, res) => {
     const r = rows(await db.execute(sql`SELECT count(*)::int AS threads, coalesce(sum(admin_unread),0)::int AS messages FROM support_threads WHERE admin_unread > 0`))[0] || {};
     res.json({ threads: Number(r.threads || 0), messages: Number(r.messages || 0) });
   }));
 
-  app.get(`${A}/support/threads`, requireAdmin, w(async (req, res) => {
+  app.get(`${A}/support/threads`, requireStaff, w(async (req, res) => {
     const status = str(req.query.status, 20);
     const q = str(req.query.q, 100).toLowerCase();
     const like = `%${q}%`;
@@ -631,14 +631,14 @@ export function registerAdminAppRoutes(app: Express) {
     rows(await db.execute(sql`SELECT t.*, u.name AS user_name, u.username, u.email AS user_email, u.phone AS user_phone, u.avatar AS user_avatar
       FROM support_threads t LEFT JOIN users u ON u.id = t.user_id WHERE t.id = ${id} LIMIT 1`))[0] || null;
 
-  app.get(`${A}/support/threads/:id`, requireAdmin, w(async (req, res) => {
+  app.get(`${A}/support/threads/:id`, requireStaff, w(async (req, res) => {
     const t = await threadRow(req.params.id);
     if (!t) return res.status(404).json({ error: "Conversation not found" });
     if (Number(t.admin_unread) > 0) await db.execute(sql`UPDATE support_threads SET admin_unread = 0 WHERE id = ${t.id}`);
     res.json({ thread: { ...threadOut(t), adminUnread: 0, userOnline: isUserPresent(t.user_id) }, messages: await messages(t.id) });
   }));
 
-  app.post(`${A}/support/threads/:id/reply`, requireAdmin, w(async (req, res) => {
+  app.post(`${A}/support/threads/:id/reply`, requireStaff, w(async (req, res) => {
     const t = await threadRow(req.params.id);
     if (!t) return res.status(404).json({ error: "Conversation not found" });
     const body = str(req.body?.body, 2000);
@@ -706,10 +706,10 @@ export function registerAdminAppRoutes(app: Express) {
     const m = rows(await db.execute(sql`SELECT m.*, u.name AS sender_name FROM support_messages m LEFT JOIN users u ON u.id = m.sender_id WHERE m.id = ${mid}`))[0];
     res.status(201).json({ message: msgOut(m) });
   });
-  app.post(`${A}/support/threads/:id/photo`, requireAdmin, adminMedia("image"));
-  app.post(`${A}/support/threads/:id/voice`, requireAdmin, adminMedia("voice"));
+  app.post(`${A}/support/threads/:id/photo`, requireStaff, adminMedia("image"));
+  app.post(`${A}/support/threads/:id/voice`, requireStaff, adminMedia("voice"));
 
-  app.put(`${A}/support/threads/:id`, requireAdmin, w(async (req, res) => {
+  app.put(`${A}/support/threads/:id`, requireStaff, w(async (req, res) => {
     const t = await threadRow(req.params.id);
     if (!t) return res.status(404).json({ error: "Conversation not found" });
     const status = String(req.body?.status || "");

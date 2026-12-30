@@ -251,8 +251,8 @@ export default function UserProfileScreen() {
             : isMe
               ? { label: bn ? "প্রোফাইল এডিট" : "Edit profile", icon: "edit-2", solid: true, onPress: () => navigation.navigate("Settings", { openEditProfile: true }) }
               : isFollowing
-                ? { label: bn ? "ফলোয়িং" : "Following", icon: "user-check", solid: false, onPress: handleFollow, testID: "user-follow" }
-                : { label: bn ? "ফলো করুন" : "Follow", icon: "user-plus", solid: true, onPress: handleFollow, testID: "user-follow" }
+                ? { label: tr("Following"), icon: "user-check", solid: false, onPress: handleFollow, testID: "user-follow" }
+                : { label: tr("Follow"), icon: "user-plus", solid: true, onPress: handleFollow, testID: "user-follow" }
         }
         secondary={missing || isMe ? undefined : { label: bn ? "মেসেজ" : "Message", icon: "chat", onPress: handleMessage, testID: "user-message" }}
         footer={

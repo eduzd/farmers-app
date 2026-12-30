@@ -96,7 +96,7 @@ const styles = StyleSheet.create({
   row: { paddingHorizontal: Spacing.lg, paddingBottom: Spacing.md, gap: Spacing.xs },
   rowFill: { flexDirection: "row", paddingHorizontal: Spacing.sm, paddingBottom: Spacing.md, gap: Spacing.xs },
   pill: { flexDirection: "row", alignItems: "center", gap: 6, height: 36, paddingHorizontal: 14, borderRadius: 18 },
-  pillFill: { flexGrow: 1, flexShrink: 1, flexBasis: "auto", minWidth: 0, justifyContent: "center", paddingHorizontal: 10 },
+  pillFill: { flex: 1, minWidth: 0, justifyContent: "center", paddingHorizontal: 6 },
   pillCompact: { gap: 3, paddingHorizontal: 6 },
   label: { fontSize: 14, lineHeight: 20, fontFamily: FontFamily.medium },
   labelFill: { flexShrink: 1, minWidth: 0 },

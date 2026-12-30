@@ -55,7 +55,11 @@ interface Question {
   isMine?: boolean;
 }
 
-const CATEGORIES = ["সব", "ফসল", "মাছ", "পোল্ট্রি", "পশুপালন", "সার ও কীটনাশক", "যন্ত্রপাতি"];
+// Category values stay in Bangla (that's what's saved); labels follow the app language.
+const CATEGORIES: [string, string][] = [
+  ["সব", "All"], ["ফসল", "Crops"], ["মাছ", "Fish"], ["পোল্ট্রি", "Poultry"],
+  ["পশুপালন", "Livestock"], ["সার ও কীটনাশক", "Fertilizer & pesticide"], ["যন্ত্রপাতি", "Equipment"],
+];
 
 
 const LIVE_SESSIONS: any[] = [];
@@ -344,7 +348,7 @@ export default function ExpertQAScreen() {
         showsHorizontalScrollIndicator={false}
         contentContainerStyle={styles.categoriesContainer}
       >
-        {CATEGORIES.map((cat) => (
+        {CATEGORIES.map(([cat, catEn]) => (
           <Pressable
             key={cat}
             style={[
@@ -365,14 +369,14 @@ export default function ExpertQAScreen() {
                 { color: selectedCategory === cat ? theme.buttonText : theme.text },
               ]}
             >
-              {cat}
+              {language === "bn" ? cat : catEn}
             </ThemedText>
           </Pressable>
         ))}
       </ScrollView>
 
       <ThemedText style={[styles.sectionTitle, { color: theme.text }]}>
-        সাম্প্রতিক প্রশ্ন
+        {tr("Recent questions")}
       </ThemedText>
     </View>
   );
@@ -452,14 +456,14 @@ export default function ExpertQAScreen() {
               />
 
               <ThemedText style={[styles.inputLabel, { color: theme.text }]}>
-                ক্যাটাগরি
+                {tr("Category")}
               </ThemedText>
               <ScrollView
                 horizontal
                 showsHorizontalScrollIndicator={false}
                 contentContainerStyle={styles.categorySelectContainer}
               >
-                {CATEGORIES.filter((c) => c !== "সব").map((cat) => (
+                {CATEGORIES.filter(([c]) => c !== "সব").map(([cat, catEn]) => (
                   <Pressable
                     key={cat}
                     style={[
@@ -479,7 +483,7 @@ export default function ExpertQAScreen() {
                         { color: questionCategory === cat ? theme.buttonText : theme.text },
                       ]}
                     >
-                      {cat}
+                      {language === "bn" ? cat : catEn}
                     </ThemedText>
                   </Pressable>
                 ))}

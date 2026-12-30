@@ -62,7 +62,7 @@ const hits = new Map<string, { min: number[]; day: string; count: number }>();
 async function limit(req: Request, res: Response, cost = 1): Promise<boolean> {
   const c = await aiConfig();
   const uid = uidOf(req);
-  const ip = String(req.headers["x-forwarded-for"] || req.socket.remoteAddress || "").split(",")[0].trim();
+  const ip = req.ip || req.socket.remoteAddress || ""; // trust proxy=1: not spoofable via X-Forwarded-For
   const id = uid ? `u:${uid}` : `ip:${ip}`;
   const now = Date.now();
   const day = new Date().toISOString().slice(0, 10);

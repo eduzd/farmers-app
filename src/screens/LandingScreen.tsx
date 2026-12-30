@@ -33,7 +33,7 @@ const COPY = {
     support: "Support",
     shop: "Shop without an account",
     myOrders: "My orders",
-    trust: "Trusted by 50k+ farmers",
+    trust: "For farmers and fish farmers in Bangladesh",
   },
   bn: {
     brand: "কৃষক",
@@ -50,7 +50,7 @@ const COPY = {
     support: "সহায়তা",
     shop: "অ্যাকাউন্ট ছাড়াই কিনুন",
     myOrders: "আমার অর্ডার",
-    trust: "৫০ হাজারেরও বেশি কৃষকের আস্থা",
+    trust: "বাংলাদেশের কৃষক ও মাছচাষিদের জন্য",
   },
 } as const;
 

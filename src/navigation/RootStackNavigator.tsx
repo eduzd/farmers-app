@@ -194,6 +194,7 @@ interface Post {
   author: PostAuthor;
   content: string;
   image?: string;
+  tags?: string[];
   likes: number;
   comments: number;
   views: number;
@@ -431,7 +432,7 @@ export default function RootStackNavigator() {
             component={SupportScreen}
             options={{
               headerTitle: "",
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           {variant === "main" ? (
@@ -440,7 +441,7 @@ export default function RootStackNavigator() {
               <Stack.Screen name="ShopPage" component={ShopPageScreen} options={{ ...mayaHeader, headerShown: false }} />
               <Stack.Screen name="ProductLink" component={ProductLinkScreen} options={{ ...mayaHeader, headerShown: false }} />
               <Stack.Screen name="ProductDetail" component={ProductDetailScreen} options={{ ...mayaHeader, headerShown: false }} />
-              <Stack.Screen name="Cart" component={CartScreen} options={{ ...mayaHeader, headerTitle: auroraTitle(tr("My Cart")), headerBackTitle: "Back" }} />
+              <Stack.Screen name="Cart" component={CartScreen} options={{ ...mayaHeader, headerTitle: auroraTitle(tr("My Cart")), headerBackTitle: tr("Back") }} />
               <Stack.Screen name="Checkout" component={CheckoutScreen} options={{ ...mayaHeader, headerTitle: auroraTitle(tr("Checkout")), headerBackTitle: "Cart", headerTransparent: false }} />
               <Stack.Screen name="GuestOrder" component={GuestOrderScreen} options={{ ...mayaHeader, headerShown: false }} />
             </>
@@ -485,7 +486,7 @@ export default function RootStackNavigator() {
             component={PostDetailScreen}
             options={{
               headerTitle: auroraTitle(tr("Post")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -493,7 +494,7 @@ export default function RootStackNavigator() {
             component={ChatScreen}
             options={({ route }) => ({
               headerTitle: auroraTitle(route.params.userName),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
               headerTransparent: false,
             })}
           />
@@ -502,7 +503,7 @@ export default function RootStackNavigator() {
             component={RfqScreen}
             options={{
               headerTitle: auroraTitle(tr("RFQ")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -510,7 +511,7 @@ export default function RootStackNavigator() {
             component={ProfileOptionsScreen}
             options={{
               headerTitle: auroraTitle(tr("Profile")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -518,7 +519,7 @@ export default function RootStackNavigator() {
             component={EditProfileScreen}
             options={{
               headerTitle: auroraTitle(tr("Edit profile")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -526,7 +527,7 @@ export default function RootStackNavigator() {
             component={SettingsScreen}
             options={{
               headerTitle: auroraTitle(tr("Settings")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -541,7 +542,7 @@ export default function RootStackNavigator() {
             component={CartScreen}
             options={{ ...mayaHeader,
               headerTitle: auroraTitle(tr("My Cart")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -558,10 +559,10 @@ export default function RootStackNavigator() {
             component={OrdersScreen}
             options={{ ...mayaHeader,
               headerTitle: auroraTitle(tr("My Orders")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
-          <Stack.Screen name="NotificationOpen" component={NotificationOpenScreen} options={{ headerTitle: auroraTitle(tr("Notification")), headerBackTitle: "Back" }} />
+          <Stack.Screen name="NotificationOpen" component={NotificationOpenScreen} options={{ headerTitle: auroraTitle(tr("Notification")), headerBackTitle: tr("Back") }} />
           <Stack.Screen
             name="OrderDetail"
             component={OrderDetailScreen}
@@ -575,7 +576,7 @@ export default function RootStackNavigator() {
             component={ToolsScreen}
             options={{
               headerTitle: auroraTitle(tr("Tools")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -662,7 +663,7 @@ export default function RootStackNavigator() {
             component={ExpertsScreen}
             options={{
               headerTitle: auroraTitle(tr("Experts")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -670,7 +671,7 @@ export default function RootStackNavigator() {
             component={UserProfileScreen}
             options={({ route }) => ({
               headerTitle: auroraTitle(route.params.user.name),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             })}
           />
           <Stack.Screen
@@ -678,7 +679,7 @@ export default function RootStackNavigator() {
             component={LikesListScreen}
             options={{
               headerTitle: auroraTitle(tr("লাইক করেছেন")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -686,7 +687,7 @@ export default function RootStackNavigator() {
             component={FollowersScreen}
             options={{
               headerTitle: auroraTitle(tr("ফলোয়ার্স")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -694,7 +695,7 @@ export default function RootStackNavigator() {
             component={FollowingScreen}
             options={{
               headerTitle: auroraTitle(tr("ফলোয়িং")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -702,7 +703,7 @@ export default function RootStackNavigator() {
             component={CalculateHomeScreen}
             options={{
               headerTitle: auroraTitle(tr("ক্যালকুলেট")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -710,7 +711,7 @@ export default function RootStackNavigator() {
             component={BepariCalculatorScreen}
             options={{
               headerTitle: auroraTitle(tr("ব্যাপারী ক্যালকুলেটর")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -718,7 +719,7 @@ export default function RootStackNavigator() {
             component={AratCalculatorScreen}
             options={{
               headerTitle: auroraTitle(tr("আড়ত ক্যালকুলেটর")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -726,7 +727,7 @@ export default function RootStackNavigator() {
             component={FeedCalculatorScreen}
             options={{
               headerTitle: auroraTitle(tr("খাদ্য ক্যালকুলেটর")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -734,7 +735,7 @@ export default function RootStackNavigator() {
             component={FeedMixCalculatorScreen}
             options={{
               headerTitle: auroraTitle(tr("খাদ্য তৈরির ক্যালকুলেটর")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -742,7 +743,7 @@ export default function RootStackNavigator() {
             component={LedgerScreen}
             options={{
               headerTitle: auroraTitle(tr("খাতা")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -750,7 +751,7 @@ export default function RootStackNavigator() {
             component={LedgerEntryScreen}
             options={{
               headerTitle: auroraTitle(tr("হিসাব এন্ট্রি")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -758,7 +759,7 @@ export default function RootStackNavigator() {
             component={HistoryScreen}
             options={{
               headerTitle: auroraTitle(tr("ইতিহাস")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -766,7 +767,7 @@ export default function RootStackNavigator() {
             component={MonthlySummaryScreen}
             options={{
               headerTitle: auroraTitle(tr("মাসিক সারাংশ")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -774,7 +775,7 @@ export default function RootStackNavigator() {
             component={CalculateSettingsScreen}
             options={{
               headerTitle: auroraTitle(tr("সেটিংস")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -782,7 +783,7 @@ export default function RootStackNavigator() {
             component={RecordDetailScreen}
             options={{
               headerTitle: auroraTitle(tr("হিসাব বিবরণ")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -790,7 +791,7 @@ export default function RootStackNavigator() {
             component={CompanyTabNavigator}
             options={{
               headerTitle: auroraTitle(tr("ভেন্ডর ড্যাশবোর্ড")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -805,7 +806,7 @@ export default function RootStackNavigator() {
             component={SmartFarmingScreen}
             options={{
               headerTitle: auroraTitle(tr("স্মার্ট ফার্মিং")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -813,7 +814,7 @@ export default function RootStackNavigator() {
             component={WeatherForecastScreen}
             options={{
               headerTitle: auroraTitle(tr("আবহাওয়া পূর্বাভাস")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -821,7 +822,7 @@ export default function RootStackNavigator() {
             component={MarketPricesScreen}
             options={{
               headerTitle: auroraTitle(tr("বাজার দর")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -829,7 +830,7 @@ export default function RootStackNavigator() {
             component={FarmInventoryScreen}
             options={{
               headerTitle: auroraTitle(tr("ইনভেন্টরি")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -837,7 +838,7 @@ export default function RootStackNavigator() {
             component={LivestockTrackerScreen}
             options={{
               headerTitle: auroraTitle(tr("পশু ট্র্যাকার")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -845,7 +846,7 @@ export default function RootStackNavigator() {
             component={ProductTraceabilityScreen}
             options={{
               headerTitle: auroraTitle(tr("পণ্য ট্রেসেবিলিটি")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -869,7 +870,7 @@ export default function RootStackNavigator() {
             component={ShopsHomeScreen}
             options={{ ...mayaHeader,
               headerTitle: auroraTitle(tr("দোকান সমূহ")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -884,7 +885,7 @@ export default function RootStackNavigator() {
             component={AddressManagementScreen}
             options={{
               headerTitle: auroraTitle(tr("ঠিকানা ম্যানেজমেন্ট")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -892,7 +893,7 @@ export default function RootStackNavigator() {
             component={PollsScreen}
             options={{
               headerTitle: auroraTitle(tr("পোল ও সার্ভে")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -900,7 +901,7 @@ export default function RootStackNavigator() {
             component={GroupsScreen}
             options={{
               headerTitle: auroraTitle(tr("গ্রুপ ও ফোরাম")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -908,7 +909,7 @@ export default function RootStackNavigator() {
             component={GroupDetailScreen}
             options={({ route }) => ({
               headerTitle: auroraTitle(route.params.group).name,
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             })}
           />
           <Stack.Screen
@@ -916,7 +917,7 @@ export default function RootStackNavigator() {
             component={WishlistScreen}
             options={{ ...mayaHeader,
               headerTitle: auroraTitle(tr("উইশলিস্ট")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -924,7 +925,7 @@ export default function RootStackNavigator() {
             component={FlashSaleScreen}
             options={{
               headerTitle: auroraTitle(tr("ফ্ল্যাশ সেল")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -932,7 +933,7 @@ export default function RootStackNavigator() {
             component={BadgesScreen}
             options={{
               headerTitle: auroraTitle(tr("অ্যাচিভমেন্ট ব্যাজ")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -940,7 +941,7 @@ export default function RootStackNavigator() {
             component={ExpertQAScreen}
             options={{
               headerTitle: auroraTitle(tr("এক্সপার্ট Q&A")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -948,7 +949,7 @@ export default function RootStackNavigator() {
             component={WalletScreen}
             options={{
               headerTitle: auroraTitle(tr("ওয়ালেট")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -956,7 +957,7 @@ export default function RootStackNavigator() {
             component={MarketPriceScreen}
             options={{
               headerTitle: auroraTitle(tr("বাজার দর")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -964,7 +965,7 @@ export default function RootStackNavigator() {
             component={ProductCompareScreen}
             options={{
               headerTitle: auroraTitle(tr("পণ্য তুলনা")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -972,7 +973,7 @@ export default function RootStackNavigator() {
             component={AuctionScreen}
             options={{
               headerTitle: auroraTitle(tr("নিলাম")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -980,7 +981,7 @@ export default function RootStackNavigator() {
             component={BulkOrderScreen}
             options={{ ...mayaHeader,
               headerTitle: auroraTitle(tr("বাল্ক অর্ডার")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -988,7 +989,7 @@ export default function RootStackNavigator() {
             component={DailyTipsScreen}
             options={{
               headerTitle: auroraTitle(tr("দৈনিক টিপস")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -996,7 +997,7 @@ export default function RootStackNavigator() {
             component={NearbyFarmersScreen}
             options={{
               headerTitle: auroraTitle(tr("কাছের কৃষক ও দোকান")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -1004,7 +1005,7 @@ export default function RootStackNavigator() {
             component={DeliveryTrackingScreen}
             options={{
               headerTitle: auroraTitle(tr("ডেলিভারি ট্র্যাকিং")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -1012,7 +1013,7 @@ export default function RootStackNavigator() {
             component={VideoCoursesScreen}
             options={{
               headerTitle: auroraTitle(tr("ভিডিও কোর্স")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -1020,7 +1021,7 @@ export default function RootStackNavigator() {
             component={CertificationScreen}
             options={{
               headerTitle: auroraTitle(tr("সার্টিফিকেশন")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -1028,7 +1029,7 @@ export default function RootStackNavigator() {
             component={InventoryScreen}
             options={{
               headerTitle: auroraTitle(tr("ইনভেন্টরি ম্যানেজমেন্ট")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -1036,7 +1037,7 @@ export default function RootStackNavigator() {
             component={LoanCalculatorScreen}
             options={{
               headerTitle: auroraTitle(tr("ঋণ ক্যালকুলেটর")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -1044,7 +1045,7 @@ export default function RootStackNavigator() {
             component={EquipmentRentalScreen}
             options={{
               headerTitle: auroraTitle(tr("যন্ত্রপাতি ভাড়া")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -1052,7 +1053,7 @@ export default function RootStackNavigator() {
             component={GovernmentSchemesScreen}
             options={{
               headerTitle: auroraTitle(tr("সরকারি প্রকল্প")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -1060,7 +1061,7 @@ export default function RootStackNavigator() {
             component={SuccessStoriesScreen}
             options={{
               headerTitle: auroraTitle(tr("সফলতার গল্প")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -1068,7 +1069,7 @@ export default function RootStackNavigator() {
             component={PodcastsScreen}
             options={{
               headerTitle: auroraTitle(tr("পডকাস্ট")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -1076,7 +1077,7 @@ export default function RootStackNavigator() {
             component={EventsCalendarScreen}
             options={{
               headerTitle: auroraTitle(tr("ইভেন্ট ক্যালেন্ডার")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -1084,7 +1085,7 @@ export default function RootStackNavigator() {
             component={SoilTestingScreen}
             options={{
               headerTitle: auroraTitle(tr("মাটি পরীক্ষা")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -1092,7 +1093,7 @@ export default function RootStackNavigator() {
             component={TransportScreen}
             options={{
               headerTitle: auroraTitle(tr("পরিবহন সেবা")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -1100,7 +1101,7 @@ export default function RootStackNavigator() {
             component={EmergencyServicesScreen}
             options={{
               headerTitle: auroraTitle(tr("জরুরি সেবা")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -1108,7 +1109,7 @@ export default function RootStackNavigator() {
             component={InsuranceCalculatorScreen}
             options={{
               headerTitle: auroraTitle(tr("বীমা ক্যালকুলেটর")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -1116,7 +1117,7 @@ export default function RootStackNavigator() {
             component={LaborHiringScreen}
             options={{
               headerTitle: auroraTitle(tr("শ্রমিক নিয়োগ")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -1124,7 +1125,7 @@ export default function RootStackNavigator() {
             component={ColdStorageScreen}
             options={{
               headerTitle: auroraTitle(tr("হিমাগার")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -1139,7 +1140,7 @@ export default function RootStackNavigator() {
             component={WelfareAssociationScreen}
             options={{
               headerTitle: auroraTitle(tr("মৎস্য কল্যাণ সমিতি")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -1147,7 +1148,7 @@ export default function RootStackNavigator() {
             component={InternationalFishSummitScreen}
             options={{
               headerTitle: auroraTitle(tr("ইন্টারন্যাশনাল মৎস্য সামিট")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -1155,7 +1156,7 @@ export default function RootStackNavigator() {
             component={ApplicationsListScreen}
             options={{
               headerTitle: auroraTitle(tr("আবেদনসমূহ")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -1170,7 +1171,7 @@ export default function RootStackNavigator() {
             component={SeedFinderScreen}
             options={{
               headerTitle: auroraTitle(tr("বীজ খুঁজুন")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -1178,7 +1179,7 @@ export default function RootStackNavigator() {
             component={FarmDiaryScreen}
             options={{
               headerTitle: auroraTitle(tr("খামার ডায়েরি")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -1186,7 +1187,7 @@ export default function RootStackNavigator() {
             component={VoiceRoomsScreen}
             options={{
               headerTitle: auroraTitle(tr("ভয়েস রুম")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -1202,7 +1203,7 @@ export default function RootStackNavigator() {
             component={VoiceRoomCreateScreen}
             options={{
               headerTitle: auroraTitle(tr("New Room")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -1210,7 +1211,7 @@ export default function RootStackNavigator() {
             component={StoriesScreen}
             options={{
               headerTitle: auroraTitle(tr("স্টোরি")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -1218,7 +1219,7 @@ export default function RootStackNavigator() {
             component={NotificationsScreen}
             options={{
               headerTitle: auroraTitle(tr("নোটিফিকেশন")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -1226,7 +1227,7 @@ export default function RootStackNavigator() {
             component={LeaderboardScreen}
             options={{
               headerTitle: auroraTitle(tr("লিডারবোর্ড")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -1234,7 +1235,7 @@ export default function RootStackNavigator() {
             component={UserSearchScreen}
             options={{
               headerTitle: auroraTitle(tr("ব্যবহারকারী খুঁজুন")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -1242,7 +1243,7 @@ export default function RootStackNavigator() {
             component={AnnouncementsScreen}
             options={{
               headerTitle: auroraTitle(tr("ঘোষণা")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -1250,7 +1251,7 @@ export default function RootStackNavigator() {
             component={RewardsScreen}
             options={{
               headerTitle: auroraTitle(tr("রিওয়ার্ড")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -1258,7 +1259,7 @@ export default function RootStackNavigator() {
             component={LiveStreamScreen}
             options={{
               headerTitle: auroraTitle(tr("লাইভ স্ট্রিম")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -1266,7 +1267,7 @@ export default function RootStackNavigator() {
             component={TrendingScreen}
             options={{
               headerTitle: auroraTitle(tr("ট্রেন্ডিং")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -1274,7 +1275,7 @@ export default function RootStackNavigator() {
             component={ChallengesScreen}
             options={{
               headerTitle: auroraTitle(tr("চ্যালেঞ্জ")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -1282,7 +1283,7 @@ export default function RootStackNavigator() {
             component={SavedPostsScreen}
             options={{
               headerTitle: auroraTitle(tr("সেভ করা")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -1290,7 +1291,7 @@ export default function RootStackNavigator() {
             component={MyPostsScreen}
             options={{
               headerTitle: auroraTitle(tr("আমার পোস্ট")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -1298,7 +1299,7 @@ export default function RootStackNavigator() {
             component={FeaturedFarmersScreen}
             options={{
               headerTitle: auroraTitle(tr("ফিচার্ড কৃষক")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -1306,7 +1307,7 @@ export default function RootStackNavigator() {
             component={KnowledgeWikiScreen}
             options={{
               headerTitle: auroraTitle(tr("জ্ঞানভাণ্ডার")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -1314,7 +1315,7 @@ export default function RootStackNavigator() {
             component={MentorshipScreen}
             options={{
               headerTitle: auroraTitle(tr("মেন্টরশিপ")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -1322,7 +1323,7 @@ export default function RootStackNavigator() {
             component={CommunityStatsScreen}
             options={{
               headerTitle: auroraTitle(tr("কমিউনিটি স্ট্যাটস")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -1330,7 +1331,7 @@ export default function RootStackNavigator() {
             component={DailyCheckInScreen}
             options={{
               headerTitle: auroraTitle(tr("দৈনিক চেক-ইন")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -1338,7 +1339,7 @@ export default function RootStackNavigator() {
             component={FarmToursScreen}
             options={{
               headerTitle: auroraTitle(tr("ফার্ম ট্যুর")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -1346,7 +1347,7 @@ export default function RootStackNavigator() {
             component={SkillExchangeScreen}
             options={{
               headerTitle: auroraTitle(tr("দক্ষতা বিনিময়")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -1354,7 +1355,7 @@ export default function RootStackNavigator() {
             component={HelpCenterScreen}
             options={{
               headerTitle: auroraTitle(tr("সাহায্য কেন্দ্র")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -1362,7 +1363,7 @@ export default function RootStackNavigator() {
             component={CropEncyclopediaScreen}
             options={{
               headerTitle: auroraTitle(tr("ফসল বিশ্বকোষ")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -1370,7 +1371,7 @@ export default function RootStackNavigator() {
             component={ActivityFeedScreen}
             options={{
               headerTitle: auroraTitle(tr("অ্যাক্টিভিটি")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -1378,7 +1379,7 @@ export default function RootStackNavigator() {
             component={ServicesScreen}
             options={{
               headerTitle: auroraTitle(tr("সেবা সমূহ")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -1386,7 +1387,7 @@ export default function RootStackNavigator() {
             component={QRScannerScreen}
             options={{
               headerTitle: auroraTitle(tr("QR স্ক্যানার")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -1394,7 +1395,7 @@ export default function RootStackNavigator() {
             component={FarmAnalyticsScreen}
             options={{
               headerTitle: auroraTitle(tr("ফার্ম অ্যানালিটিক্স")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -1402,7 +1403,7 @@ export default function RootStackNavigator() {
             component={VeterinaryScreen}
             options={{
               headerTitle: auroraTitle(tr("পশু চিকিৎসা")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -1410,7 +1411,7 @@ export default function RootStackNavigator() {
             component={ContractFarmingScreen}
             options={{
               headerTitle: auroraTitle(tr("চুক্তিভিত্তিক চাষ")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -1418,7 +1419,7 @@ export default function RootStackNavigator() {
             component={AgriNewsScreen}
             options={{
               headerTitle: auroraTitle(tr("কৃষি সংবাদ")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -1426,7 +1427,7 @@ export default function RootStackNavigator() {
             component={PriceAlertScreen}
             options={{
               headerTitle: auroraTitle(tr("মূল্য সতর্কতা")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -1434,7 +1435,7 @@ export default function RootStackNavigator() {
             component={RecipeFinderScreen}
             options={{
               headerTitle: auroraTitle(tr("রেসিপি খুঁজুন")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -1442,7 +1443,7 @@ export default function RootStackNavigator() {
             component={WarehouseScreen}
             options={{
               headerTitle: auroraTitle(tr("গুদাম খুঁজুন")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -1450,7 +1451,7 @@ export default function RootStackNavigator() {
             component={QualityTestingScreen}
             options={{
               headerTitle: auroraTitle(tr("গুণমান পরীক্ষা")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -1458,7 +1459,7 @@ export default function RootStackNavigator() {
             component={MedicalServicesScreen}
             options={{
               headerTitle: auroraTitle(tr("স্বাস্থ্য সেবা")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -1466,7 +1467,7 @@ export default function RootStackNavigator() {
             component={LandServicesScreen}
             options={{
               headerTitle: auroraTitle(tr("ভূমি সেবা")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -1474,7 +1475,7 @@ export default function RootStackNavigator() {
             component={WasteManagementScreen}
             options={{
               headerTitle: auroraTitle(tr("বর্জ্য ব্যবস্থাপনা")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -1482,7 +1483,7 @@ export default function RootStackNavigator() {
             component={WaterServicesScreen}
             options={{
               headerTitle: auroraTitle(tr("পানি সেবা")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -1490,7 +1491,7 @@ export default function RootStackNavigator() {
             component={ElectricityServicesScreen}
             options={{
               headerTitle: auroraTitle(tr("বিদ্যুৎ সেবা")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -1498,7 +1499,7 @@ export default function RootStackNavigator() {
             component={FishEncyclopediaScreen}
             options={{
               headerTitle: auroraTitle(tr("মাছ চাষ")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
           <Stack.Screen
@@ -1506,7 +1507,7 @@ export default function RootStackNavigator() {
             component={FishDetailScreen}
             options={{
               headerTitle: auroraTitle(tr("মাছের বিবরণ")),
-              headerBackTitle: "Back",
+              headerBackTitle: tr("Back"),
             }}
           />
         </>

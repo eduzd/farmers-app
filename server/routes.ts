@@ -467,10 +467,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
   const BKASH_CONFIG = {
     sandbox: {
       baseUrl: "https://tokenized.sandbox.bka.sh/v1.2.0-beta/tokenized",
-      username: process.env.BKASH_USERNAME || "sandboxTokenizedUser02",
-      password: process.env.BKASH_PASSWORD || "sandboxTokenizedUser02@12345",
-      appKey: process.env.BKASH_APP_KEY || "4f6o0cjiki2rfm34kfdadl1eqq",
-      appSecret: process.env.BKASH_APP_SECRET || "2is7hdktrekvrbljjh44ll3d9l1dtjo4pasmjvs5vl5qr3fug4b",
+      username: process.env.BKASH_USERNAME || "",
+      password: process.env.BKASH_PASSWORD || "",
+      appKey: process.env.BKASH_APP_KEY || "",
+      appSecret: process.env.BKASH_APP_SECRET || "",
     },
     production: {
       baseUrl: "https://tokenized.pay.bka.sh/v1.2.0-beta/tokenized",
@@ -483,6 +483,25 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
   const isSandbox = process.env.BKASH_SANDBOX !== "false";
   const bkashConfig = isSandbox ? BKASH_CONFIG.sandbox : BKASH_CONFIG.production;
+  const bkashReady = !!(bkashConfig.username && bkashConfig.password && bkashConfig.appKey && bkashConfig.appSecret);
+  // Fixed server-side prices: the client never chooses the amount.
+  const BKASH_PRICES: Record<string, number> = { welfare: 500, summit: 2500 };
+  function bkashUser(req: any, res: any): string | null {
+    const h = req.headers.authorization;
+    if (h && h.startsWith("Bearer ")) {
+      try {
+        const uid = (jwt.verify(h.slice(7), config.jwtSecret) as any)?.userId;
+        if (typeof uid === "string" && uid) return uid;
+      } catch {}
+    }
+    res.status(401).json({ success: false, error: "Please sign in first" });
+    return null;
+  }
+  function bkashUnavailable(res: any): boolean {
+    if (bkashReady) return false;
+    res.status(503).json({ success: false, error: "bKash is not set up yet. Please use another payment method." });
+    return true;
+  }
 
   let bkashToken: { idToken: string; refreshToken: string; expiresAt: number } | null = null;
 
@@ -561,10 +580,13 @@ h1{color:${color};font-size:22px;margin:0 0 12px}p{color:#4A5568;line-height:1.5
   // bKash Create Payment
   app.post("/api/bkash/create-payment", async (req, res) => {
     try {
-      const { amount, paymentType, userId, callbackUrl } = req.body;
-      
-      if (!amount || !paymentType || !userId) {
-        return res.status(400).json({ error: "Missing required fields" });
+      const userId = bkashUser(req, res);
+      if (!userId) return;
+      if (bkashUnavailable(res)) return;
+      const { paymentType } = req.body || {};
+      const amount = BKASH_PRICES[String(paymentType || "")];
+      if (!amount) {
+        return res.status(400).json({ success: false, error: "Unknown payment type" });
       }
 
       const idToken = await getBkashToken();
@@ -580,7 +602,7 @@ h1{color:${color};font-size:22px;margin:0 0 12px}p{color:#4A5568;line-height:1.5
         body: JSON.stringify({
           mode: "0011",
           payerReference: userId,
-          callbackURL: callbackUrl || `${publicBaseUrl(req)}/api/bkash/callback`,
+          callbackURL: `${publicBaseUrl(req)}/api/bkash/callback`,
           amount: amount.toString(),
           currency: "BDT",
           intent: "sale",
@@ -621,10 +643,16 @@ h1{color:${color};font-size:22px;margin:0 0 12px}p{color:#4A5568;line-height:1.5
   // bKash Execute Payment
   app.post("/api/bkash/execute-payment", async (req, res) => {
     try {
-      const { paymentID } = req.body;
-      
+      const userId = bkashUser(req, res);
+      if (!userId) return;
+      if (bkashUnavailable(res)) return;
+      const { paymentID } = req.body || {};
       if (!paymentID) {
-        return res.status(400).json({ error: "Payment ID is required" });
+        return res.status(400).json({ success: false, error: "Payment ID is required" });
+      }
+      const owned = pendingPayments.get(String(paymentID));
+      if (!owned || owned.userId !== userId) {
+        return res.status(404).json({ success: false, error: "Payment not found" });
       }
 
       const idToken = await getBkashToken();
@@ -641,7 +669,7 @@ h1{color:${color};font-size:22px;margin:0 0 12px}p{color:#4A5568;line-height:1.5
 
       const data = await response.json();
       
-      if (data.transactionStatus === "Completed") {
+      if (data.transactionStatus === "Completed" && Number(data.amount) === Number(owned.amount)) {
         const pendingPayment = pendingPayments.get(paymentID);
         if (pendingPayment) {
           pendingPayments.delete(paymentID);
@@ -672,7 +700,7 @@ h1{color:${color};font-size:22px;margin:0 0 12px}p{color:#4A5568;line-height:1.5
   app.get("/api/bkash/callback", async (req, res) => {
     const { paymentID, status } = req.query;
     
-    if (status === "success" && paymentID) {
+    if (status === "success" && paymentID && pendingPayments.has(String(paymentID)) && bkashReady) {
       try {
         const idToken = await getBkashToken();
 
@@ -689,7 +717,7 @@ h1{color:${color};font-size:22px;margin:0 0 12px}p{color:#4A5568;line-height:1.5
         const data = await response.json();
         const pendingPayment = pendingPayments.get(paymentID as string);
         
-        if (data.transactionStatus === "Completed") {
+        if (data.transactionStatus === "Completed" && pendingPayment && Number(data.amount) === Number(pendingPayment.amount)) {
           pendingPayments.delete(paymentID as string);
           res.redirect(`/payment-success?trxId=${data.trxID}&amount=${data.amount}&type=${pendingPayment?.paymentType || ""}`);
         } else {
@@ -709,7 +737,12 @@ h1{color:${color};font-size:22px;margin:0 0 12px}p{color:#4A5568;line-height:1.5
   // bKash Query Payment Status
   app.get("/api/bkash/payment-status/:paymentID", async (req, res) => {
     try {
+      const userId = bkashUser(req, res);
+      if (!userId) return;
+      if (bkashUnavailable(res)) return;
       const { paymentID } = req.params;
+      const owned = pendingPayments.get(String(paymentID));
+      if (!owned || owned.userId !== userId) return res.status(404).json({ success: false, error: "Payment not found" });
       const idToken = await getBkashToken();
 
       const response = await fetch(`${bkashConfig.baseUrl}/checkout/payment/status?paymentID=${paymentID}`, {
@@ -829,6 +862,20 @@ h1{color:${color};font-size:22px;margin:0 0 12px}p{color:#4A5568;line-height:1.5
     const pathname = request.url?.split("?")[0];
     
     if (pathname === "/ws/live-audio") {
+      // Signed-in users only: this socket spends AI quota, so it needs the same
+      // sign-in token as /ws/chat (sent as ?token= because browsers can't set
+      // headers on a WebSocket). No token, no session.
+      let uid: string | null = null;
+      try {
+        const token = new URL(request.url || "", "http://localhost").searchParams.get("token") || "";
+        const decoded = jwt.verify(token, config.jwtSecret) as any;
+        uid = decoded?.userId ? String(decoded.userId) : null;
+      } catch { uid = null; }
+      if (!uid) {
+        socket.write("HTTP/1.1 401 Unauthorized\r\n\r\n");
+        socket.destroy();
+        return;
+      }
       liveAudioWss.handleUpgrade(request, socket, head, (ws) => {
         liveAudioWss.emit("connection", ws, request);
       });

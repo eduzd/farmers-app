@@ -32,6 +32,8 @@ import { PostActionsSheet } from "@/components/PostActionsSheet";
 import { PostPollCard, pollLetter } from "@/components/PostPollCard";
 import { VoiceRoomPostCard, VOICE_POST_RE, isVoiceRoomPostText } from "@/components/VoiceRoomPostCard";
 import { PostPhoto } from "@/components/PhotoViewer";
+import { PostTagChips, TagPickerPage } from "@/components/PostTags";
+import { uploadImage } from "@/lib/api";
 import { CountBadge } from "@/components/CountBadge";
 import { useUnreadCounts } from "@/lib/liveStatus";
 import { useI18n } from "@/lib/i18n";
@@ -105,6 +107,8 @@ export default function CommunityScreen() {
   const [pollMode, setPollMode] = useState(false);
   const [pollQuestion, setPollQuestion] = useState("");
   const [pollOptions, setPollOptions] = useState<string[]>(["", ""]);
+  const [selectedTags, setSelectedTags] = useState<string[]>([]);
+  const [showTagPage, setShowTagPage] = useState(false);
   const [slide, setSlide] = useState(0);
   const carouselRef = useRef<ScrollView>(null);
   const slideRef = useRef(0);
@@ -239,6 +243,19 @@ export default function CommunityScreen() {
     setPollMode(false);
     setPollQuestion("");
     setPollOptions(["", ""]);
+    setSelectedTags([]);
+  };
+
+  // Photos are uploaded as files first, so the post itself only carries the
+  // file's address — never megabytes of inline image inside the database.
+  const mediaForPost = async (): Promise<string[]> => {
+    if (!selectedImage) return [];
+    if (!selectedImage.startsWith("data:")) return [selectedImage];
+    try {
+      return [await uploadImage(selectedImage)];
+    } catch {
+      return [selectedImage]; // server still caps inline images
+    }
   };
 
   const filledPollOptions = pollOptions.map((o) => o.trim()).filter(Boolean);
@@ -267,10 +284,10 @@ export default function CommunityScreen() {
     try {
       const id = serverCommunityId ?? (await resolveServerCommunityId(activeCommunity));
       if (!id) throw new Error(isBn ? "সার্ভারে পৌঁছানো যাচ্ছে না।" : "Can't reach the server.");
-      await createServerPost(token, id, newPostContent.trim(), selectedImage ? [selectedImage] : [], {
+      await createServerPost(token, id, newPostContent.trim(), await mediaForPost(), {
         question: pollQuestion.trim(),
         options: filledPollOptions,
-      });
+      }, selectedTags);
       await loadFeed();
       resetComposer();
       setShowCreatePost(false);
@@ -294,6 +311,7 @@ export default function CommunityScreen() {
       author: { id: user?.id, name, avatar: user?.avatar || "", initials: initialsOf(name) },
       content,
       image: selectedImage || undefined,
+      tags: selectedTags,
       likes: 0,
       comments: 0,
       views: 0,
@@ -306,7 +324,7 @@ export default function CommunityScreen() {
     setPosting(true);
     try {
       if (!token || !serverCommunityId) throw new Error("offline");
-      await createServerPost(token, serverCommunityId, content, selectedImage ? [selectedImage] : []);
+      await createServerPost(token, serverCommunityId, content, await mediaForPost(), null, selectedTags);
       await loadFeed();
     } catch {
       // No server or not signed in: keep the post on this device.
@@ -688,6 +706,12 @@ export default function CommunityScreen() {
         </ThemedText>
       ) : null}
 
+      {item.tags?.length ? (
+        <View style={{ paddingHorizontal: Spacing.lg, marginTop: Spacing.sm }}>
+          <PostTagChips tags={item.tags} />
+        </View>
+      ) : null}
+
       {item.voiceRoom || isVoiceRoomPostText(item.content) ? (
         <VoiceRoomPostCard room={item.voiceRoom} fallbackTitle={item.content.match(VOICE_POST_RE)?.[2]} />
       ) : null}
@@ -935,6 +959,11 @@ export default function CommunityScreen() {
                 </ThemedText>
               </View>
             ) : null}
+            {selectedTags.length ? (
+              <View style={{ marginTop: Spacing.md }}>
+                <PostTagChips tags={selectedTags} onPressTag={() => setShowTagPage(true)} />
+              </View>
+            ) : null}
             {selectedImage ? (
               <View style={styles.selectedImageWrap}>
                 <Image source={{ uri: selectedImage }} style={styles.selectedImage} contentFit="cover" />
@@ -946,6 +975,14 @@ export default function CommunityScreen() {
           </ScrollView>
           <Animated.View style={[styles.modalToolbar, { borderTopColor: theme.divider }, toolbarPadding]}>
             <Button title={isBn ? "ছবি যোগ করুন" : "Add photo"} icon="image" variant="secondary" size="sm" onPress={pickImage} />
+            <Button
+              title={selectedTags.length ? (isBn ? `ট্যাগ (${toBnDigits(selectedTags.length)})` : `Tags (${selectedTags.length})`) : isBn ? "ট্যাগ" : "Tags"}
+              icon="tag"
+              variant="secondary"
+              size="sm"
+              onPress={() => setShowTagPage(true)}
+              testID="add-tags-button"
+            />
             {!pollMode ? (
               <Button
                 title={isBn ? "জরিপ তৈরি করুন" : "Create poll"}
@@ -962,6 +999,7 @@ export default function CommunityScreen() {
           </Animated.View>
         </KeyboardAvoidingView>
       </Modal>
+      <TagPickerPage visible={showTagPage} bn={isBn} value={selectedTags} onChange={setSelectedTags} onClose={() => setShowTagPage(false)} />
       <PostActionsSheet
         visible={!!menuPost}
         post={menuPost}

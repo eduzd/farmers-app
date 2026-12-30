@@ -1,4 +1,5 @@
 import { getApiUrl } from "@/lib/query-client";
+import { mediaUrl } from "@/lib/api";
 import type { VoiceRoomCard } from "@/lib/voiceRoomApi";
 
 export interface PostPollOption {
@@ -35,6 +36,8 @@ export interface FeedPost {
   };
   content: string;
   image?: string;
+  /** Up to three tags the author picked. */
+  tags?: string[];
   likes: number;
   comments: number;
   views: number;
@@ -90,6 +93,7 @@ interface ServerPostRow {
   id: string;
   content: string | null;
   media: string[] | null;
+  tags?: string[] | null;
   createdAt: string;
   commentCount?: number | string | null;
   likeCount?: number | string | null;
@@ -128,7 +132,8 @@ function postFromRow(r: ServerPostRow, bn: boolean): FeedPost {
     id: r.id,
     author: { id: r.author?.id, name, avatar: r.author?.avatar || "", initials: initialsOf(name), badge },
     content: r.content || "",
-    image: r.media?.[0],
+    image: r.media?.[0] ? mediaUrl(r.media[0]) : undefined,
+    tags: Array.isArray(r.tags) ? r.tags.filter((t) => typeof t === "string").slice(0, 3) : [],
     likes: Number(r.likeCount || 0),
     comments: Number(r.commentCount || 0),
     views: 0,
@@ -274,11 +279,12 @@ export async function createServerPost(
   content: string,
   media: string[],
   poll?: { question: string; options: string[] } | null,
+  tags?: string[],
 ) {
   const res = await fetch(`${getApiUrl()}/api/posts`, {
     method: "POST",
     headers: { "Content-Type": "application/json", Authorization: `Bearer ${token}` },
-    body: JSON.stringify(poll ? { communityId, content, media, poll } : { communityId, content, media }),
+    body: JSON.stringify({ communityId, content, media, tags: (tags || []).slice(0, 3), ...(poll ? { poll } : {}) }),
   });
   if (!res.ok) {
     const err: any = new Error(await errorText(res, `create post ${res.status}`));

@@ -61,6 +61,7 @@ export function ensureNews() {
         status text NOT NULL DEFAULT 'pending', post_id text, note text, article_at timestamp,
         reviewed_by text, reviewed_at timestamp, created_at timestamp DEFAULT now(), UNIQUE (agent_id, url))`);
       await db.execute(sql`CREATE INDEX IF NOT EXISTS news_items_status_idx ON news_items (status, created_at DESC)`);
+      await db.execute(sql`ALTER TABLE news_agents ADD COLUMN IF NOT EXISTS author_id text NOT NULL DEFAULT 'farmers-news'`);
       // The account the posts come from.
       await db.execute(sql`INSERT INTO users (id, username, password, name, verified, role)
         VALUES (${NEWS_AUTHOR_ID}, 'farmers_news', ${"!" + crypto.randomBytes(24).toString("hex")}, ${NEWS_AUTHOR_NAME}, true, 'user')
@@ -100,15 +101,29 @@ export function safeUrl(u: string): string | null {
 }
 
 async function fetchText(u: string, ms = 15000): Promise<string> {
-  const url = safeUrl(u);
+  let url: string | null = safeUrl(u);
   if (!url) throw new Error("Not a public web address");
   const ctl = new AbortController();
   const t = setTimeout(() => ctl.abort(), ms);
   try {
-    const r = await fetch(url, { headers: { "User-Agent": UA, Accept: "text/html,application/xml,application/rss+xml,*/*" }, signal: ctl.signal, redirect: "follow" });
-    if (!r.ok) throw new Error(`HTTP ${r.status}`);
-    const text = await r.text();
-    return text.slice(0, 1_500_000);
+    // Redirects are followed by hand so every hop is re-checked against safeUrl
+    // (a public feed must not bounce the server onto its own network).
+    for (let hop = 0; hop <= 5; hop++) {
+      const r: any = await fetch(url as string, { headers: { "User-Agent": UA, Accept: "text/html,application/xml,application/rss+xml,*/*" }, signal: ctl.signal, redirect: "manual" });
+      if (r.status >= 300 && r.status < 400) {
+        const loc: string | null = r.headers.get("location");
+        const next: string | null = loc ? safeUrl(new URL(loc, url as string).toString()) : null;
+        if (!next) throw new Error("Redirect to a non-public address");
+        url = next;
+        continue;
+      }
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      const len = Number(r.headers.get("content-length") || 0);
+      if (len > 3_000_000) throw new Error("Response too large");
+      const text = await r.text();
+      return text.slice(0, 1_500_000);
+    }
+    throw new Error("Too many redirects");
   } finally {
     clearTimeout(t);
   }
@@ -189,7 +204,7 @@ async function writePost(it: FeedItem, article: { text: string; description: str
 // ------------------------------------------------------------------ running an agent
 const agentOut = (a: any) => ({
   id: a.id, name: a.name, communityId: a.community_id || null, topics: arr(a.topics), feeds: arr(a.feeds),
-  autoPublish: !!a.auto_publish, active: a.active !== false, intervalHours: Number(a.interval_hours) || 6, maxPerRun: Number(a.max_per_run) || 3,
+  authorId: a.author_id || NEWS_AUTHOR_ID, autoPublish: !!a.auto_publish, active: a.active !== false, intervalHours: Number(a.interval_hours) || 6, maxPerRun: Number(a.max_per_run) || 3,
   lastRunAt: iso(a.last_run_at), lastResult: a.last_result || "",
 });
 const itemOut = (r: any) => ({
@@ -207,15 +222,40 @@ async function defaultCommunity(): Promise<string | null> {
   return r ? String(r.id) : null;
 }
 
+/** The sender the admin chose: the news account, or an official account (kept as a verified shadow user). */
+async function resolveAuthor(authorId: string | null | undefined): Promise<string> {
+  const wanted = String(authorId || NEWS_AUTHOR_ID);
+  if (wanted.startsWith("official:")) {
+    const oid = wanted.slice("official:".length).slice(0, 60);
+    try {
+      const acc = rows(await db.execute(sql`SELECT id, name_en, name_bn FROM official_accounts WHERE id = ${oid} AND active = true LIMIT 1`))[0];
+      if (acc) {
+        const uid = `official-${oid}`.slice(0, 64);
+        const username = `official_${oid.replace(/[^a-z0-9_]/gi, "_").toLowerCase()}`.slice(0, 30);
+        await db.execute(sql`INSERT INTO users (id, username, password, name, verified, role)
+          VALUES (${uid}, ${username}, ${"!" + crypto.randomBytes(24).toString("hex")}, ${acc.name_bn || acc.name_en}, true, 'user')
+          ON CONFLICT (id) DO UPDATE SET name = EXCLUDED.name, verified = true`);
+        return uid;
+      }
+    } catch {}
+    return NEWS_AUTHOR_ID;
+  }
+  if (wanted !== NEWS_AUTHOR_ID) {
+    const u = rows(await db.execute(sql`SELECT id FROM users WHERE id = ${wanted} AND deleted_at IS NULL LIMIT 1`))[0];
+    if (u) return String(u.id);
+  }
+  return NEWS_AUTHOR_ID;
+}
+
 export async function publishItem(id: string, by: string | null) {
-  const it = rows(await db.execute(sql`SELECT i.*, a.community_id FROM news_items i LEFT JOIN news_agents a ON a.id = i.agent_id WHERE i.id = ${id} LIMIT 1`))[0];
+  const it = rows(await db.execute(sql`SELECT i.*, a.community_id, a.author_id FROM news_items i LEFT JOIN news_agents a ON a.id = i.agent_id WHERE i.id = ${id} LIMIT 1`))[0];
   if (!it) throw new Error("This news item was removed");
   if (it.status === "published" && it.post_id) return String(it.post_id);
   const community = (it.community_id && rows(await db.execute(sql`SELECT id FROM communities WHERE id = ${it.community_id} LIMIT 1`))[0]?.id) || (await defaultCommunity());
   if (!community) throw new Error("There is no community to post to");
   const media = it.image ? [String(it.image)] : [];
   const p = rows(await db.execute(sql`INSERT INTO posts (community_id, author_id, content, media)
-    VALUES (${community}, ${NEWS_AUTHOR_ID}, ${String(it.content || "")}, ${JSON.stringify(media)}::jsonb) RETURNING id`))[0];
+    VALUES (${community}, ${await resolveAuthor(it.author_id)}, ${String(it.content || "")}, ${JSON.stringify(media)}::jsonb) RETURNING id`))[0];
   await db.execute(sql`UPDATE news_items SET status = 'published', post_id = ${p.id}, reviewed_by = ${by}, reviewed_at = now() WHERE id = ${id}`);
   return String(p.id);
 }
@@ -329,7 +369,7 @@ function parseAgent(b: any): [any, string | null] {
   if (!feeds.length) return [null, "Choose at least one news source"];
   const intervalHours = Math.min(48, Math.max(1, Math.round(Number(b?.intervalHours) || 6)));
   const maxPerRun = Math.min(10, Math.max(1, Math.round(Number(b?.maxPerRun) || 3)));
-  return [{ name, communityId: str(b?.communityId, 80) || null, topics, feeds: feeds.slice(0, 20), autoPublish: !!b?.autoPublish, active: b?.active !== false, intervalHours, maxPerRun }, null];
+  return [{ name, communityId: str(b?.communityId, 80) || null, authorId: str(b?.authorId, 80) || NEWS_AUTHOR_ID, topics, feeds: feeds.slice(0, 20), autoPublish: !!b?.autoPublish, active: b?.active !== false, intervalHours, maxPerRun }, null];
 }
 
 export function registerNewsAgentRoutes(app: Express) {
@@ -341,15 +381,20 @@ export function registerNewsAgentRoutes(app: Express) {
     const counts = rows(await db.execute(sql`SELECT status, count(*)::int AS n FROM news_items GROUP BY status`));
     const communities = rows(await db.execute(sql`SELECT id, name_bn, name_en FROM communities WHERE coalesce(status, 'active') = 'active' ORDER BY slug`))
       .map((c: any) => ({ id: c.id, nameBn: c.name_bn || c.name_en, nameEn: c.name_en || c.name_bn }));
-    res.json({ agents, defaultFeeds: DEFAULT_FEEDS, defaultTopics: DEFAULT_TOPICS, communities, counts: Object.fromEntries(counts.map((c: any) => [c.status, Number(c.n)])) });
+    let senders: any[] = [{ id: NEWS_AUTHOR_ID, nameBn: NEWS_AUTHOR_NAME, nameEn: "Farming News" }];
+    try {
+      const off = rows(await db.execute(sql`SELECT id, name_en, name_bn FROM official_accounts WHERE active = true ORDER BY is_default DESC, created_at`));
+      senders = [...senders, ...off.map((o: any) => ({ id: `official:${o.id}`, nameBn: o.name_bn || o.name_en, nameEn: o.name_en || o.name_bn }))];
+    } catch {}
+    res.json({ agents, senders, defaultFeeds: DEFAULT_FEEDS, defaultTopics: DEFAULT_TOPICS, communities, counts: Object.fromEntries(counts.map((c: any) => [c.status, Number(c.n)])) });
   }));
 
   app.post(`${base}/agents`, requireAdmin, w(async (req, res) => {
     const [f, err] = parseAgent(req.body);
     if (err) return res.status(400).json({ error: err });
     const id = crypto.randomUUID();
-    await db.execute(sql`INSERT INTO news_agents (id, name, community_id, topics, feeds, auto_publish, active, interval_hours, max_per_run)
-      VALUES (${id}, ${f.name}, ${f.communityId}, ${JSON.stringify(f.topics)}::jsonb, ${JSON.stringify(f.feeds)}::jsonb, ${f.autoPublish}, ${f.active}, ${f.intervalHours}, ${f.maxPerRun})`);
+    await db.execute(sql`INSERT INTO news_agents (id, name, community_id, author_id, topics, feeds, auto_publish, active, interval_hours, max_per_run)
+      VALUES (${id}, ${f.name}, ${f.communityId}, ${f.authorId}, ${JSON.stringify(f.topics)}::jsonb, ${JSON.stringify(f.feeds)}::jsonb, ${f.autoPublish}, ${f.active}, ${f.intervalHours}, ${f.maxPerRun})`);
     await audit(req, "news_agent_create", "news_agent", id, { name: f.name, autoPublish: f.autoPublish });
     res.status(201).json(agentOut(rows(await db.execute(sql`SELECT * FROM news_agents WHERE id = ${id}`))[0]));
   }));
@@ -357,7 +402,7 @@ export function registerNewsAgentRoutes(app: Express) {
   app.put(`${base}/agents/:id`, requireAdmin, w(async (req, res) => {
     const [f, err] = parseAgent(req.body);
     if (err) return res.status(400).json({ error: err });
-    const r = rows(await db.execute(sql`UPDATE news_agents SET name = ${f.name}, community_id = ${f.communityId}, topics = ${JSON.stringify(f.topics)}::jsonb,
+    const r = rows(await db.execute(sql`UPDATE news_agents SET name = ${f.name}, community_id = ${f.communityId}, author_id = ${f.authorId}, topics = ${JSON.stringify(f.topics)}::jsonb,
       feeds = ${JSON.stringify(f.feeds)}::jsonb, auto_publish = ${f.autoPublish}, active = ${f.active}, interval_hours = ${f.intervalHours}, max_per_run = ${f.maxPerRun}
       WHERE id = ${req.params.id} RETURNING *`));
     if (!r[0]) return res.status(404).json({ error: "Agent not found" });

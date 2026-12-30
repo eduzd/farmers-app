@@ -22,6 +22,7 @@ function useColors() {
 }
 import { getSetting, setSetting, getSettings } from '@/offline/db/database';
 import { shareBackup } from '@/offline/db/backup';
+import { isCalcBackupOn, setCalcBackup } from '@/offline/db/syncService';
 import { defaultStepRuleSettings } from '@/offline/utils/calculations/bepari';
 import { t, Language } from '@/offline/i18n/translations';
 
@@ -40,6 +41,7 @@ export function SettingsScreen() {
   const [stepPriceChange, setStepPriceChange] = useState(defaultStepRuleSettings.step_price_change.toString());
   const [commissionPercent, setCommissionPercent] = useState('5');
   const [enablePermanentDelete, setEnablePermanentDelete] = useState(false);
+  const [calcBackup, setCalcBackupState] = useState(false);
 
   useEffect(() => {
     loadSettings();
@@ -54,6 +56,7 @@ export function SettingsScreen() {
     if (settings.stepPriceChange) setStepPriceChange(settings.stepPriceChange);
     if (settings.commissionPercent) setCommissionPercent(settings.commissionPercent);
     if (settings.enablePermanentDelete) setEnablePermanentDelete(settings.enablePermanentDelete === 'true');
+    setCalcBackupState(await isCalcBackupOn());
   };
 
   const saveSetting = async (key: string, value: string) => {
@@ -239,6 +242,22 @@ export function SettingsScreen() {
             value={enablePermanentDelete}
             onValueChange={togglePermanentDelete}
             trackColor={{ false: colors.border, true: colors.error }}
+            thumbColor="#FFFFFF"
+          />
+        </View>
+
+        <View style={[styles.settingRow, { backgroundColor: colors.card }]}>
+          <View style={styles.settingInfo}>
+            <ThemedText style={styles.settingTitle}>{tr("Back up records to my account")}</ThemedText>
+            <ThemedText style={[styles.settingSubtitle, { color: colors.textSecondary }]}>
+              {tr("Off: calculator records stay encrypted on this phone only. On: they also sync to your signed-in account.")}
+            </ThemedText>
+          </View>
+          <Switch
+            testID="calc-backup-toggle"
+            value={calcBackup}
+            onValueChange={async (v) => { setCalcBackupState(v); await setCalcBackup(v); }}
+            trackColor={{ false: colors.border, true: colors.primary }}
             thumbColor="#FFFFFF"
           />
         </View>

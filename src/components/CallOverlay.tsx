@@ -11,6 +11,7 @@ import { resolveAvatarUri } from "@/lib/avatarUri";
 import type { CallUi } from "@/contexts/VoiceCallContext";
 
 import { AppIcon } from "@/components/icons/AppIcon";
+import { CallVideoView } from "@/components/CallVideoView";
 interface Props {
   call: CallUi | null;
   onAccept: () => void;
@@ -18,6 +19,7 @@ interface Props {
   onHangup: () => void;
   onToggleMute: () => void;
   onToggleSpeaker: () => void;
+  onToggleCamera?: () => void;
 }
 
 const GREEN = "#12B886";
@@ -27,30 +29,30 @@ const BG = "#171A2B";
 function endText(reason?: string): string {
   switch (reason) {
     case "declined":
-      return tr("কল ধরেননি") + " · Declined";
+      return tr("কল ধরেননি");
     case "busy":
-      return tr("অন্য কলে আছেন") + " · Busy";
+      return tr("অন্য কলে আছেন");
     case "no_answer":
-      return tr("কেউ ধরেনি") + " · No answer";
+      return tr("কেউ ধরেনি");
     case "invalid_user":
-      return tr("এই ব্যক্তিকে কল করা যাবে না") + " · Can't call this person";
+      return tr("এই ব্যক্তিকে কল করা যাবে না");
     case "rate_limited":
-      return tr("একটু পরে আবার চেষ্টা করুন") + " · Too many calls, try again soon";
+      return tr("একটু পরে আবার চেষ্টা করুন");
     case "mic_denied":
-      return tr("মাইক্রোফোনের অনুমতি দিন") + " · Allow the microphone to call";
+      return tr("মাইক্রোফোনের অনুমতি দিন");
     case "mic_error":
-      return tr("মাইক্রোফোন চালু হয়নি") + " · Microphone didn't start";
+      return tr("মাইক্রোফোন চালু হয়নি");
     case "offline_self":
-      return tr("ইন্টারনেট সংযোগ নেই") + " · No connection";
+      return tr("ইন্টারনেট সংযোগ নেই");
     case "connection_failed":
-      return tr("সংযোগ হয়নি") + " · Couldn't connect the call";
+      return tr("সংযোগ হয়নি");
     case "connection_lost":
     case "peer_disconnected":
-      return tr("সংযোগ বিচ্ছিন্ন") + " · Connection lost";
+      return tr("সংযোগ বিচ্ছিন্ন");
     case "cancelled":
     case "hangup":
     default:
-      return tr("কল শেষ") + " · Call ended";
+      return tr("কল শেষ");
   }
 }
 
@@ -84,7 +86,7 @@ function RoundButton({ icon, label, color, onPress, active, testID }: { icon: an
   );
 }
 
-export function CallOverlay({ call, onAccept, onReject, onHangup, onToggleMute, onToggleSpeaker }: Props) {
+export function CallOverlay({ call, onAccept, onReject, onHangup, onToggleMute, onToggleSpeaker, onToggleCamera }: Props) {
   const insets = useSafeAreaInsets();
   const [now, setNow] = useState(Date.now());
   const visible = !!call && call.phase !== "idle";
@@ -101,16 +103,16 @@ export function CallOverlay({ call, onAccept, onReject, onHangup, onToggleMute, 
   let status = "";
   switch (call.phase) {
     case "incoming":
-      status = tr("ইনকামিং ভয়েস কল") + " · Incoming voice call";
+      status = call.video ? tr("ইনকামিং ভিডিও কল") : tr("ইনকামিং ভয়েস কল");
       break;
     case "outgoing":
-      status = tr("কল করা হচ্ছে…") + " · Calling…";
+      status = tr("কল করা হচ্ছে…");
       break;
     case "ringing":
-      status = call.peerOnline === false ? tr("রিং হচ্ছে… (ফোনে নোটিফিকেশন গেছে)") + " · Ringing…" : tr("রিং হচ্ছে…") + " · Ringing…";
+      status = call.peerOnline === false ? tr("রিং হচ্ছে… (ফোনে নোটিফিকেশন গেছে)") : tr("রিং হচ্ছে…");
       break;
     case "connecting":
-      status = tr("সংযোগ হচ্ছে…") + " · Connecting…";
+      status = tr("সংযোগ হচ্ছে…");
       break;
     case "connected":
       status = clock(now - (call.connectedAt || now));
@@ -124,9 +126,16 @@ export function CallOverlay({ call, onAccept, onReject, onHangup, onToggleMute, 
     <Modal visible animationType="fade" transparent={false} statusBarTranslucent onRequestClose={() => {}}>
       {Platform.OS !== "web" ? <StatusBar barStyle="light-content" backgroundColor={BG} /> : null}
       <View style={[styles.root, { paddingTop: insets.top + 32, paddingBottom: insets.bottom + 32 }]} testID="call-overlay">
+        {call.video && call.remoteStream ? (
+          <CallVideoView stream={call.remoteStream} style={styles.remoteVideo} />
+        ) : null}
+        {call.video && call.localStream && call.cameraOn ? (
+          <CallVideoView stream={call.localStream} mirror style={[styles.localVideo, { top: insets.top + 16 }]} />
+        ) : null}
         <View style={styles.top}>
-          <ThemedText style={styles.appLabel}>{tr("ফার্মার্স ভয়েস কল")} · Farmers voice call</ThemedText>
-          <View style={styles.avatar}>
+          <ThemedText style={styles.appLabel}>{call.video ? tr("ফার্মার্স ভিডিও কল") : tr("ফার্মার্স ভয়েস কল")}</ThemedText>
+          {call.video && call.remoteStream ? <View style={{ height: 60 }} /> : null}
+          <View style={[styles.avatar, call.video && call.remoteStream ? { display: "none" } : null]}>
             {avatar ? (
               <Image source={{ uri: avatar }} style={styles.avatarImg} contentFit="cover" />
             ) : (
@@ -161,6 +170,16 @@ export function CallOverlay({ call, onAccept, onReject, onHangup, onToggleMute, 
                 active={call.muted}
                 onPress={onToggleMute}
               />
+              {call.video ? (
+                <RoundButton
+                  testID="call-camera"
+                  icon={call.cameraOn ? "video" : "video-off"}
+                  label={call.cameraOn ? tr("ক্যামেরা") : tr("ক্যামেরা বন্ধ")}
+                  color="rgba(255,255,255,0.14)"
+                  active={!call.cameraOn}
+                  onPress={() => onToggleCamera?.()}
+                />
+              ) : null}
               {Platform.OS !== "web" ? (
                 <RoundButton
                   testID="call-speaker"
@@ -184,6 +203,8 @@ export function CallOverlay({ call, onAccept, onReject, onHangup, onToggleMute, 
 
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: BG, justifyContent: "space-between", paddingHorizontal: 24 },
+  remoteVideo: { position: "absolute", top: 0, left: 0, right: 0, bottom: 0, width: "100%", height: "100%" },
+  localVideo: { position: "absolute", right: 16, width: 104, height: 148, borderRadius: 16, overflow: "hidden", zIndex: 5, backgroundColor: "#253247" },
   top: { alignItems: "center" },
   appLabel: { color: "rgba(255,255,255,0.6)", fontSize: 13, marginBottom: 36 },
   avatar: {

@@ -12,8 +12,20 @@ const JWT_SECRET = config.jwtSecret;
 
 const router = Router();
 
+// Salted scrypt for legacy-panel admin passwords. Old unsalted SHA-256 hashes
+// still verify once and are upgraded on that login (see /login).
 const hashPassword = (password: string): string => {
-  return crypto.createHash("sha256").update(password).digest("hex");
+  const salt = crypto.randomBytes(16).toString("hex");
+  return `scrypt:${salt}:${crypto.scryptSync(password, salt, 64).toString("hex")}`;
+};
+const verifyPassword = (password: string, stored: string): boolean => {
+  if (stored.startsWith("scrypt:")) {
+    const [, salt, hex] = stored.split(":");
+    const calc = crypto.scryptSync(password, salt, 64);
+    const want = Buffer.from(hex, "hex");
+    return calc.length === want.length && crypto.timingSafeEqual(calc, want);
+  }
+  return crypto.createHash("sha256").update(password).digest("hex") === stored;
 };
 
 const generateToken = (): string => {
@@ -74,20 +86,20 @@ router.post("/login", async (req, res) => {
       return res.status(400).json({ error: "Username and password required" });
     }
 
-    const hashedPassword = hashPassword(password);
-    
     const admin = await db
       .select()
       .from(admins)
       .where(and(
         eq(admins.username, username),
-        eq(admins.password, hashedPassword),
         eq(admins.isActive, true)
       ))
       .limit(1);
 
-    if (admin.length === 0) {
+    if (admin.length === 0 || !verifyPassword(String(password), String(admin[0].password || ""))) {
       return res.status(401).json({ error: "Invalid credentials" });
+    }
+    if (!String(admin[0].password).startsWith("scrypt:")) {
+      await db.update(admins).set({ password: hashPassword(String(password)) }).where(eq(admins.id, admin[0].id));
     }
 
     const token = generateToken();
@@ -452,8 +464,11 @@ router.get("/settings", adminAuth, async (req, res) => {
     
     const settingsMap: Record<string, any> = {};
     settings.forEach((s: any) => {
+      // Never hand secret values back to the browser, even for a signed-in
+      // legacy admin: keys, tokens and passwords are write-only here.
+      const secret = /secret|password|token|api[_-]?key|credential/i.test(s.key);
       settingsMap[s.key] = {
-        value: s.value,
+        value: secret && s.value ? "••••••••" : s.value,
         category: s.category,
         description: s.description,
       };
@@ -470,6 +485,7 @@ router.put("/settings/:key", adminAuth, async (req, res) => {
   try {
     const { key } = req.params;
     const { value, category, description } = req.body;
+    if (value === "••••••••") return res.status(400).json({ error: "That value is hidden; type a new one to change it" });
     const admin = (req as any).admin;
 
     const existing = await db
@@ -544,16 +560,26 @@ router.get("/logs", adminAuth, async (req, res) => {
 
 router.post("/setup", async (req, res) => {
   try {
+    // First-admin setup is gated on a secret only the server owner knows
+    // (ADMIN_SETUP_TOKEN, or ADMIN_PASSWORD). Without it configured, setup is
+    // closed: an open setup endpoint lets the first visitor take over a fresh
+    // deployment. The in-app Farmers Admin (super-admin role) needs no setup.
+    const setupSecret = process.env.ADMIN_SETUP_TOKEN || config.adminPassword;
+    const given = String(req.headers["x-admin-setup-token"] || req.body?.setupToken || "");
+    if (!setupSecret || given.length !== setupSecret.length ||
+        !crypto.timingSafeEqual(Buffer.from(given), Buffer.from(setupSecret))) {
+      return res.status(403).json({ error: "Admin setup is closed. Set ADMIN_SETUP_TOKEN on the server and send it as the x-admin-setup-token header." });
+    }
     const existingAdmins = await db.select().from(admins).limit(1);
-    
+
     if (existingAdmins.length > 0) {
       return res.status(400).json({ error: "Admin already exists" });
     }
 
     const { username, password, name, email } = req.body;
 
-    if (!username || !password) {
-      return res.status(400).json({ error: "Username and password required" });
+    if (!username || !password || String(password).length < 10) {
+      return res.status(400).json({ error: "Username and a password of at least 10 characters are required" });
     }
 
     const hashedPassword = hashPassword(password);
@@ -608,13 +634,31 @@ const requireSuperAdmin = async (req: Request, res: Response, next: NextFunction
     const decoded = jwt.verify(token, JWT_SECRET) as any;
     const user = await db.select().from(users).where(eq(users.id, decoded.userId)).limit(1);
     
-    if (!user[0] || !user[0].isSuperAdmin) {
+    if (!user[0] || !user[0].isSuperAdmin || (user[0] as any).banned || (user[0] as any).deletedAt) {
       return res.status(403).json({ error: "Super admin access required" });
     }
     
     (req as any).adminUser = user[0];
     next();
   } catch (error) {
+    return res.status(401).json({ error: "Invalid token" });
+  }
+};
+
+/** Moderators/admins (role) as well as super admins: reports and removing reported posts. */
+const requireStaff = async (req: Request, res: Response, next: NextFunction) => {
+  const authHeader = req.headers.authorization;
+  if (!authHeader || !authHeader.startsWith("Bearer ")) return res.status(401).json({ error: "Unauthorized" });
+  try {
+    const decoded = jwt.verify(authHeader.split(" ")[1], JWT_SECRET) as any;
+    const user = await db.select().from(users).where(eq(users.id, decoded.userId)).limit(1);
+    const u: any = user[0];
+    if (!u || u.banned || u.deletedAt || !(u.isSuperAdmin || ["moderator", "admin"].includes(String(u.role || "")))) {
+      return res.status(403).json({ error: "Moderator access required" });
+    }
+    (req as any).adminUser = u;
+    next();
+  } catch {
     return res.status(401).json({ error: "Invalid token" });
   }
 };
@@ -692,7 +736,7 @@ router.get("/posts", requireSuperAdmin, async (_req, res) => {
   }
 });
 
-router.delete("/posts/:postId", requireSuperAdmin, async (req, res) => {
+router.delete("/posts/:postId", requireStaff, async (req, res) => {
   try {
     const { postId } = req.params;
     const adminUser = (req as any).adminUser;
@@ -706,7 +750,7 @@ router.delete("/posts/:postId", requireSuperAdmin, async (req, res) => {
 });
 
 // Post reports from users (newest first) and resolving them.
-router.get("/reports", requireSuperAdmin, async (_req, res) => {
+router.get("/reports", requireStaff, async (_req, res) => {
   try {
     await ensurePostReports();
     const r: any = await db.execute(sql`SELECT r.id, r.post_id, r.reason, r.details, r.status, r.created_at, r.post_excerpt,
@@ -721,7 +765,7 @@ router.get("/reports", requireSuperAdmin, async (_req, res) => {
   }
 });
 
-router.post("/reports/:id/resolve", requireSuperAdmin, async (req, res) => {
+router.post("/reports/:id/resolve", requireStaff, async (req, res) => {
   try {
     await ensurePostReports();
     const status = req.body?.status === "dismissed" ? "dismissed" : "resolved";

@@ -5,7 +5,7 @@ import { sql } from "drizzle-orm";
 import { db } from "./db";
 import { notify } from "./featureRoutes";
 import {
-  rows, J, iso, str, wrap, requireUser, requireAdmin, audit, ensurePlatform, activeRestrictions, cleanRestrictions, RESTRICTION_KEYS,
+  rows, J, iso, str, wrap, requireUser, requireAdmin, requireStaff, audit, ensurePlatform, activeRestrictions, cleanRestrictions, RESTRICTION_KEYS,
 } from "./platformRoutes";
 import { registerOfficialRoutes } from "./officialRoutes";
 
@@ -114,6 +114,10 @@ async function target(req: Request, res: Response) {
     res.status(400).json({ error: "Remove admin rights from this account first" });
     return null;
   }
+  if (!me.is_super_admin && ["moderator", "admin"].includes(String(t.role || ""))) {
+    res.status(400).json({ error: "Only a super admin can moderate another staff account" });
+    return null;
+  }
   return t;
 }
 
@@ -199,7 +203,7 @@ export function registerModerationRoutes(app: Express) {
   const A = "/api/admin/manage";
 
   // ================= MODERATION =================
-  app.get(`${A}/users/:id/moderation`, requireAdmin, w(async (req, res) => {
+  app.get(`${A}/users/:id/moderation`, requireStaff, w(async (req, res) => {
     const t = rows(await db.execute(sql`SELECT * FROM users WHERE id = ${String(req.params.id)} LIMIT 1`))[0];
     if (!t || t.deleted_at) return res.status(404).json({ error: "User not found" });
     const id = t.id;
@@ -229,7 +233,7 @@ export function registerModerationRoutes(app: Express) {
     });
   }));
 
-  app.put(`${A}/users/:id/restrictions`, requireAdmin, w(async (req, res) => {
+  app.put(`${A}/users/:id/restrictions`, requireStaff, w(async (req, res) => {
     const t = await target(req, res);
     if (!t) return;
     const r = cleanRestrictions(req.body || {});
@@ -269,7 +273,7 @@ export function registerModerationRoutes(app: Express) {
     res.json({ success: true, ...moderationOut(fresh) });
   }));
 
-  app.post(`${A}/users/:id/warn`, requireAdmin, w(async (req, res) => {
+  app.post(`${A}/users/:id/warn`, requireStaff, w(async (req, res) => {
     const t = await target(req, res);
     if (!t) return;
     const reason = str(req.body?.reason, 500);
@@ -283,7 +287,7 @@ export function registerModerationRoutes(app: Express) {
     res.status(201).json({ success: true, id, warnings: n });
   }));
 
-  app.delete(`${A}/users/:id/warnings/:wid`, requireAdmin, w(async (req, res) => {
+  app.delete(`${A}/users/:id/warnings/:wid`, requireStaff, w(async (req, res) => {
     const x = rows(await db.execute(sql`SELECT * FROM user_warnings WHERE id = ${String(req.params.wid)} AND user_id = ${String(req.params.id)} LIMIT 1`))[0];
     if (!x) return res.status(404).json({ error: "Warning not found" });
     await db.execute(sql`UPDATE user_warnings SET withdrawn_at = now() WHERE id = ${x.id}`);
@@ -311,7 +315,7 @@ export function registerModerationRoutes(app: Express) {
     res.json({ success: true, ...moderationOut(fresh) });
   }));
 
-  app.post(`${A}/users/:id/remove-content`, requireAdmin, w(async (req, res) => {
+  app.post(`${A}/users/:id/remove-content`, requireStaff, w(async (req, res) => {
     const t = await target(req, res);
     if (!t) return;
     const b = req.body || {};

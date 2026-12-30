@@ -14,6 +14,8 @@ import { VoiceRoomSettings } from "./voicerooms";
 import { MarketPricesAdmin } from "./marketprices";
 import { NewsAgentsAdmin } from "./newsagents";
 import { CleanupAdmin } from "./cleanup";
+import { ReportsAdmin } from "./reports";
+import { UnitsAdmin } from "./units";
 import {
   useAdminNav, useL, useLoader, useDebounced, Page, Card, SectionTitle, Pill, Chip, ChipRow, SearchBox, Btn, Field, KV, Empty, Loading, ErrorBox, Thumb, Stat,
   taka, STATUS_COLOR, ORDER_STATUSES, statusLabel, fmtDate, st, confirmAsk,
@@ -375,15 +377,15 @@ export function MoreTab({ onLogout, adminName }: { onLogout: () => void; adminNa
   const nav = useAdminNav();
   const { theme } = useTheme();
   const L = useL();
-  const [panel, setPanel] = useState<null | "moderation" | "notify" | "delivery" | "payments" | "voicerooms" | "prices" | "ai" | "news" | "cleanup">(null);
-  if (panel === "delivery" || panel === "payments" || panel === "voicerooms" || panel === "prices" || panel === "ai" || panel === "news" || panel === "cleanup") {
+  const [panel, setPanel] = useState<null | "moderation" | "notify" | "delivery" | "payments" | "voicerooms" | "prices" | "ai" | "news" | "cleanup" | "reports" | "units">(null);
+  if (panel === "delivery" || panel === "payments" || panel === "voicerooms" || panel === "prices" || panel === "ai" || panel === "news" || panel === "cleanup" || panel === "reports" || panel === "units") {
     return (
       <View style={{ flex: 1 }}>
         <Pressable onPress={() => setPanel(null)} style={[st.row, { padding: 12, gap: 8 }]} testID="more-back">
           <Feather name="arrow-left" size={18} color={theme.primary} />
           <Text style={{ color: theme.primary, fontWeight: "700" }}>{L("More", "আরও")}</Text>
         </Pressable>
-        {panel === "ai" ? <AiSettings /> : panel === "payments" ? <PaymentSettings /> : panel === "voicerooms" ? <VoiceRoomSettings /> : panel === "prices" ? <MarketPricesAdmin /> : panel === "news" ? <NewsAgentsAdmin /> : panel === "cleanup" ? <CleanupAdmin /> : <DeliverySettings />}
+        {panel === "ai" ? <AiSettings /> : panel === "payments" ? <PaymentSettings /> : panel === "voicerooms" ? <VoiceRoomSettings /> : panel === "prices" ? <MarketPricesAdmin /> : panel === "news" ? <NewsAgentsAdmin /> : panel === "cleanup" ? <CleanupAdmin /> : panel === "reports" ? <ReportsAdmin /> : panel === "units" ? <UnitsAdmin /> : <DeliverySettings />}
       </View>
     );
   }
@@ -409,9 +411,10 @@ export function MoreTab({ onLogout, adminName }: { onLogout: () => void; adminNa
     ["ai", L("AI settings", "এআই সেটিং"), L("Omni route API keys, models and AI voice calling", "Omni route API কী, মডেল ও এআই ভয়েস কল"), "zap", () => setPanel("ai")],
     ["news", L("AI news agents", "এআই সংবাদ এজেন্ট"), L("Bangla farming news for the feed, with review", "ফিডের জন্য বাংলা কৃষি খবর, রিভিউসহ"), "rss", () => setPanel("news")],
     ["payments", L("Payment settings", "পেমেন্ট সেটিং"), L("Rocket and cash on delivery for every purchase", "সব কেনাকাটায় রকেট ও ক্যাশ অন ডেলিভারি"), "credit-card", () => setPanel("payments")],
+    ["units", L("Selling units", "বিক্রির একক"), L("Built-in units plus your own extra units for products", "বিল্ট-ইন একক ও পণ্যের জন্য নিজের বাড়তি একক"), "package", () => setPanel("units")],
     ["prices", L("Market prices", "বাজার দর"), L("Daily prices by district, price alerts", "জেলাভিত্তিক দৈনিক দর, দামের অ্যালার্ট"), "bar-chart-2", () => setPanel("prices")],
     ["voicerooms", L("Voice rooms", "ভয়েস রুম"), L("Who can start rooms, live rooms", "কারা রুম শুরু করতে পারবেন, লাইভ রুম"), "mic", () => setPanel("voicerooms")],
-    ["posts", L("Posts & reports", "পোস্ট ও রিপোর্ট"), L("Community posts and user reports", "কমিউনিটি পোস্ট ও রিপোর্ট"), "flag", () => nav.openClassic("reports")],
+    ["posts", L("Post reports", "পোস্টের রিপোর্ট"), L("Reports from users: remove, handle or dismiss", "ব্যবহারকারীদের রিপোর্ট: সরান, সমাধান বা খারিজ"), "flag", () => setPanel("reports")],
     ["content", L("Content & announcements", "কন্টেন্ট ও ঘোষণা"), L("Banners, tips, announcements", "ব্যানার, টিপস, ঘোষণা"), "layout", () => nav.openClassic("content")],
     ["analytics", L("Analytics", "অ্যানালিটিক্স"), L("Growth and activity", "বৃদ্ধি ও কার্যকলাপ"), "bar-chart-2", () => nav.openClassic("analytics")],
     ["settings", L("App settings", "অ্যাপ সেটিংস"), L("Features, maintenance, limits", "ফিচার, মেইনটেনেন্স, সীমা"), "sliders", () => nav.openClassic("settings")],

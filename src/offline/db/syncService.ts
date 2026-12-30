@@ -1,4 +1,4 @@
-import { getDatabase } from './database';
+import { getDatabase, getSetting, setSetting } from './database';
 import { getApiUrl } from '@/lib/query-client';
 import { Platform } from 'react-native';
 import * as Network from 'expo-network';
@@ -40,6 +40,19 @@ interface ServerCalcRecord {
 }
 
 let isSyncing = false;
+
+/**
+ * Calculator records are private business records: they stay on this phone
+ * (encrypted database) unless the user explicitly turns on account backup.
+ * Default OFF, per spec. The choice itself is stored only on this phone.
+ */
+export const CALC_BACKUP_SETTING = 'calc_account_backup_v1';
+export async function isCalcBackupOn(): Promise<boolean> {
+  try { return (await getSetting(CALC_BACKUP_SETTING)) === 'on'; } catch { return false; }
+}
+export async function setCalcBackup(on: boolean): Promise<void> {
+  await setSetting(CALC_BACKUP_SETTING, on ? 'on' : 'off');
+}
 let syncListeners: ((status: 'idle' | 'syncing' | 'success' | 'error') => void)[] = [];
 
 export function addSyncListener(callback: (status: 'idle' | 'syncing' | 'success' | 'error') => void) {
@@ -79,6 +92,7 @@ export async function getPendingRecordsCount(): Promise<number> {
   if (!database) return 0;
   const session = currentSession();
   if (!session) return 0;
+  if (!(await isCalcBackupOn())) return 0;
   const result = await database.getFirstAsync<{ count: number }>(
     // Deleted ones waiting for their server copy to go count too, so a sync is started for them.
     "SELECT COUNT(*) as count FROM calc_records WHERE (sync_status = 'pending' OR archived = 2) AND (owner_user_id IS NULL OR owner_user_id = ?)",
@@ -169,6 +183,9 @@ export async function syncRecordsToServer(_userId?: string): Promise<{ success: 
   if (!session) {
     return { success: false, synced: 0, errors: 0 };
   }
+  if (!(await isCalcBackupOn())) {
+    return { success: true, synced: 0, errors: 0 };
+  }
   const isOnline = await isNetworkAvailable();
   if (!isOnline) {
     return { success: false, synced: 0, errors: 0 };
@@ -253,6 +270,7 @@ export async function syncRecordsToServer(_userId?: string): Promise<{ success: 
 export async function fetchRecordsFromServer(_userId?: string): Promise<ServerCalcRecord[]> {
   const session = currentSession();
   if (!session) return [];
+  if (!(await isCalcBackupOn())) return [];
   const isOnline = await isNetworkAvailable();
   if (!isOnline) return [];
   try {

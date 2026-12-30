@@ -71,7 +71,11 @@ try {
   admin.token = (await login(admin)) || admin.token;
   buyer.token = (await login(buyer)) || buyer.token;
   const A = "/api/admin/manage";
-  const order = (n, body) => call("POST", "/api/shop-orders", buyer.token, { id: `ORD-PAYCHK-${stamp}-${n}`, total: 450, itemCount: 1, items: [], ...body });
+  // A real product: the server prices orders itself and refuses empty/client-priced carts.
+  const shop = await call("POST", `${A}/stores`, admin.token, { name: `Pay Check Shop ${stamp}` });
+  const prod = await call("POST", `${A}/products`, admin.token, { storeId: shop.data.id, category: "other", name: "Feed bag", price: 450, quantity: 100, unit: "piece", sellAs: "piece" });
+  if (prod.status !== 201) throw new Error("product setup failed " + JSON.stringify(prod));
+  const order = (n, body) => call("POST", "/api/shop-orders", buyer.token, { id: `ORD-PAYCHK-${stamp}-${n}`, total: 450, itemCount: 1, items: [{ productId: prod.data.id, quantity: 1 }], ...body });
 
   // ---- defaults: cash on delivery only
   let r = await call("GET", "/api/checkout/payment-methods");

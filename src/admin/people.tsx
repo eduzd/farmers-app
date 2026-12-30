@@ -279,7 +279,7 @@ function SafetyPanel({ id, d, mod, warnings, onChanged }: { id: string; d: any; 
   );
 }
 
-const ROLES = ["user", "farmer", "buyer", "seller", "expert", "company"];
+const ROLES = ["user", "farmer", "buyer", "seller", "expert", "specialist", "company", "moderator", "admin"];
 
 function AccountPanel({ id, d, onChanged }: { id: string; d: any; onChanged: () => Promise<void> }) {
   const { theme } = useTheme();
@@ -307,6 +307,7 @@ function AccountPanel({ id, d, onChanged }: { id: string; d: any; onChanged: () 
         <KV icon="mail" k={L("Email (sign-in, can't be changed here)", "ইমেইল (সাইন-ইন, এখানে বদলানো যায় না)")} v={d.email} />
         <Text style={{ color: theme.textSecondary, fontSize: 12.5, marginTop: 10, marginBottom: 6 }}>{L("Role", "ভূমিকা")}</Text>
         <ChipRow>{roles.map((r) => <Chip key={r} label={r} on={f.role === r} onPress={() => setF({ ...f, role: r })} />)}</ChipRow>
+        <Text style={{ color: theme.textSecondary, fontSize: 12, marginTop: 6 }}>{L("Moderator/admin: can handle reports, warnings, limits and support replies. Only the Admin rights switch below gives full dashboard control.", "মডারেটর/অ্যাডমিন: রিপোর্ট, সতর্কবার্তা, সীমা ও সাপোর্ট উত্তর সামলাতে পারবেন। পূর্ণ ড্যাশবোর্ড নিয়ন্ত্রণ শুধু নিচের অ্যাডমিন অধিকার সুইচে।")}</Text>
         <ToggleRow testID="edit-verified" icon="check-circle" label={L("Verified badge", "যাচাইকৃত ব্যাজ")} value={verified} onChange={setVerified} />
         <Btn testID="edit-save" icon="save" label={L("Save details", "তথ্য সংরক্ষণ")} busy={busy === "save"} disabled={!!userErr || !f.name.trim()}
           onPress={() => run("save", () => apiPut(`/api/admin/manage/users/${id}`, { name: f.name.trim(), username: f.username.trim(), phone: f.phone.trim(), role: f.role, verified }), L("Details saved", "তথ্য সংরক্ষিত"))} />

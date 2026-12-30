@@ -296,6 +296,7 @@ export const posts = pgTable("posts", {
   authorId: varchar("author_id").references(() => users.id, { onDelete: "cascade" }).notNull(),
   content: text("content"),
   media: jsonb("media").$type<string[]>().default([]),
+  tags: jsonb("tags").$type<string[]>().default([]),
   createdAt: timestamp("created_at").defaultNow(),
 });
 

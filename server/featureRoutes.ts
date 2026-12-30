@@ -9,6 +9,7 @@ import { db, dbReady } from "./db";
 import { config } from "./config";
 import { sendPush } from "./push";
 import { MARKET_TYPES, marketPredicate, parseScope, scopeCondition } from "./notificationScope";
+import { objectStorageReady, putObject } from "./objectStorage";
 
 /**
  * Pass 4 features (all stored in the same database as the rest of the app):
@@ -267,6 +268,11 @@ export function registerFeatureRoutes(app: Express) {
     if (buf.length > 8 * 1024 * 1024) return res.status(413).json({ error: "Image is larger than 8 MB" });
     const ext = m[2] === "jpeg" ? "jpg" : m[2];
     const name = `${crypto.randomUUID()}.${ext}`;
+    if (objectStorageReady) {
+      // S3-compatible storage (R2/S3/...): survives restarts, keeps the database small.
+      const url = await putObject(`uploads/${name}`, buf, m[1]);
+      return res.status(201).json({ url, size: buf.length });
+    }
     fs.writeFileSync(path.join(uploadDir, name), buf);
     res.status(201).json({ url: `/uploads/${name}`, size: buf.length });
   }));

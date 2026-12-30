@@ -62,8 +62,13 @@ export function ensurePlatform() {
         status_reason text,
         created_at timestamp NOT NULL DEFAULT now(),
         updated_at timestamp NOT NULL DEFAULT now())`);
+      await q(sql`CREATE TABLE IF NOT EXISTS shop_follows (
+        follower_id varchar NOT NULL, store_id varchar NOT NULL,
+        created_at timestamp NOT NULL DEFAULT now(),
+        PRIMARY KEY (follower_id, store_id))`);
       await q(sql`ALTER TABLE shop_orders ADD COLUMN IF NOT EXISTS admin_note text`);
       await q(sql`ALTER TABLE shop_orders ADD COLUMN IF NOT EXISTS admin_notes jsonb`);
+      await loadCustomUnits();
     })();
     ready.catch(() => (ready = null));
   }
@@ -82,7 +87,7 @@ function tokenUid(req: Request): string | null {
 
 async function account(uid: string | null) {
   if (!uid) return null;
-  const r = rows(await db.execute(sql`SELECT id, email, name, username, is_super_admin, banned, banned_until, restrictions, deleted_at FROM users WHERE id = ${uid} LIMIT 1`));
+  const r = rows(await db.execute(sql`SELECT id, email, name, username, role, is_super_admin, banned, banned_until, restrictions, deleted_at FROM users WHERE id = ${uid} LIMIT 1`));
   const u = r[0] || null;
   // A time-limited ban ends by itself.
   if (u?.banned && u.banned_until && new Date(iso(u.banned_until) as string).getTime() <= Date.now()) {
@@ -166,6 +171,26 @@ export function requireAdmin(req: Request, res: Response, next: NextFunction) {
     .then(() => account(uid))
     .then((u) => {
       if (!u || !u.is_super_admin || u.banned) return res.status(403).json({ error: "Admin access required" });
+      (req as any).uid = uid;
+      (req as any).admin = u;
+      next();
+    })
+    .catch(() => res.status(500).json({ error: "Authentication failed" }));
+}
+
+/** Staff roles below super admin: moderators/admins can moderate content and answer support,
+ *  but cannot change settings, keys, roles, bans or delete accounts (those stay super-admin). */
+export const STAFF_ROLES = ["moderator", "admin"] as const;
+export function isStaff(u: any): boolean {
+  return !!u && !u.banned && (!!u.is_super_admin || (STAFF_ROLES as readonly string[]).includes(String(u.role || "")));
+}
+export function requireStaff(req: Request, res: Response, next: NextFunction) {
+  const uid = tokenUid(req);
+  if (!uid) return res.status(401).json({ error: "Please log in first" });
+  ensurePlatform()
+    .then(() => account(uid))
+    .then((u) => {
+      if (!isStaff(u)) return res.status(403).json({ error: "Moderator access required" });
       (req as any).uid = uid;
       (req as any).admin = u;
       next();
@@ -266,6 +291,11 @@ export function platformGuard(req: Request, res: Response, next: NextFunction) {
     next();
   })().catch((e) => {
     console.error("[guard]", e?.message);
+    // Fail closed for writes: if we can't check bans/restrictions/maintenance,
+    // don't let the write through. Reads still pass so the app stays usable.
+    if (req.method !== "GET" && req.method !== "HEAD" && req.method !== "OPTIONS") {
+      return res.status(503).json({ error: "Please try again in a moment" });
+    }
     next();
   });
 }
@@ -383,13 +413,50 @@ export function productFields(body: any, partial: boolean) {
  * so the shop can always offer a valid amount: steps below 1 only for kg, maund and litre,
  * and the minimum, maximum and quick amounts all on a step.
  */
+/** Admin-defined extra selling units (Admin > More > Selling units), kept in app_settings.
+ *  Cached in memory so the synchronous product checks can use them; refreshed on save. */
+export type CustomUnit = { id: string; labelEn: string; labelBn: string; sellAs: string; part: boolean };
+let customUnitsCache: CustomUnit[] = [];
+export const customUnits = () => customUnitsCache;
+export function cleanCustomUnits(v: any): CustomUnit[] | { error: string } {
+  if (!Array.isArray(v)) return { error: "Units must be a list" };
+  const out: CustomUnit[] = [];
+  const seen = new Set<string>();
+  for (const u of v.slice(0, 60)) {
+    const id = String(u?.id || "").trim().toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 24);
+    const labelEn = str(u?.labelEn, 40);
+    const labelBn = str(u?.labelBn, 40);
+    const sellAs = String(u?.sellAs || "");
+    if (!id || !labelEn || !SELL_AS.includes(sellAs)) return { error: "Each unit needs an id, an English name and how it is sold" };
+    if (Object.values(SELL_UNITS).flat().includes(id)) return { error: `"${id}" is already a built-in unit` };
+    if (seen.has(id)) return { error: `Unit "${id}" is listed twice` };
+    seen.add(id);
+    out.push({ id, labelEn, labelBn: labelBn || labelEn, sellAs, part: !!u?.part });
+  }
+  return out;
+}
+export async function loadCustomUnits() {
+  try {
+    await db.execute(sql`CREATE TABLE IF NOT EXISTS app_settings (key varchar PRIMARY KEY, value text)`);
+    const r = rows(await db.execute(sql`SELECT value FROM app_settings WHERE key = 'unit_registry' LIMIT 1`));
+    const v = J(r[0]?.value);
+    const cleaned = cleanCustomUnits(Array.isArray(v) ? v : []);
+    customUnitsCache = Array.isArray(cleaned) ? cleaned : [];
+  } catch { /* keep previous cache */ }
+  return customUnitsCache;
+}
+const isPartUnit = (unit: string) => PART_UNITS.includes(unit) || customUnitsCache.some((u) => u.id === unit && u.part);
+const unitAllowed = (sellAs: string, unit: string) =>
+  (SELL_UNITS[sellAs as keyof typeof SELL_UNITS] || []).includes(unit) ||
+  customUnitsCache.some((u) => u.id === unit && u.sellAs === sellAs);
+
 export function sellComboError(d: any): string | null {
   const unit = String(d?.unit || "").toLowerCase();
-  if (d?.sellAs && SELL_UNITS[d.sellAs as keyof typeof SELL_UNITS] && unit && !SELL_UNITS[d.sellAs as keyof typeof SELL_UNITS].includes(unit))
+  if (d?.sellAs && SELL_UNITS[d.sellAs as keyof typeof SELL_UNITS] && unit && !unitAllowed(d.sellAs, unit))
     return `Unit "${d.unit}" doesn't match how the product is sold`;
   const step = Number(d?.step) > 0 ? Number(d.step) : 1;
   const whole = (n: number) => Math.abs(n - Math.round(n)) < 1e-9;
-  if (!PART_UNITS.includes(unit)) {
+  if (!isPartUnit(unit)) {
     for (const [label, v] of [["Step", d?.step], ["Minimum order", d?.minOrder], ["Maximum order", d?.maxOrder]] as const)
       if (v !== undefined && v !== null && v !== "" && !whole(Number(v))) return `${label} must be a whole number for ${d?.unit || "this unit"}`;
     for (const v of d?.presets || []) if (!whole(Number(v))) return `Quick amounts must be whole numbers for ${d?.unit || "this unit"}`;
@@ -547,7 +614,35 @@ export function registerPlatformRoutes(app: Express) {
     const items = rows(await db.execute(sql`SELECT * FROM catalog_items WHERE kind = 'listings' AND owner_id = ${s.owner_id} ORDER BY created_at DESC`))
       .map(itemOut)
       .filter((i: any) => !i.hidden && i.active !== false);
-    res.json({ store: storeOut(s), products: items });
+    const uid = tokenUid(req);
+    const fc = rows(await db.execute(sql`SELECT count(*)::int AS n FROM shop_follows WHERE store_id = ${s.id}`))[0];
+    const mine = uid ? rows(await db.execute(sql`SELECT 1 FROM shop_follows WHERE store_id = ${s.id} AND follower_id = ${uid}`)) : [];
+    res.json({ store: { ...storeOut(s), followerCount: Number(fc?.n) || 0, isFollowing: mine.length > 0 }, products: items });
+  }));
+
+  // Follow / unfollow a shop (seller or company). Signed-in only; the shop owner is notified.
+  app.post("/api/stores/:slug/follow", wrap(async (req, res) => {
+    const uid = tokenUid(req);
+    if (!uid) return res.status(401).json({ error: "Please log in first" });
+    const me = await account(uid);
+    if (!me || me.banned) return res.status(403).json({ error: "This account can't do that" });
+    const s = rows(await db.execute(sql`SELECT * FROM stores WHERE slug = ${req.params.slug} OR id = ${req.params.slug} LIMIT 1`))[0];
+    if (!s || s.status !== "active") return res.status(404).json({ error: "Store not found" });
+    if (s.owner_id === uid) return res.status(400).json({ error: "This is your own shop" });
+    const ex = rows(await db.execute(sql`SELECT 1 FROM shop_follows WHERE follower_id = ${uid} AND store_id = ${s.id}`));
+    let following: boolean;
+    if (ex.length) {
+      await db.execute(sql`DELETE FROM shop_follows WHERE follower_id = ${uid} AND store_id = ${s.id}`);
+      following = false;
+    } else {
+      await db.execute(sql`INSERT INTO shop_follows (follower_id, store_id) VALUES (${uid}, ${s.id}) ON CONFLICT DO NOTHING`);
+      following = true;
+      if (!isCompanyOwner(s.owner_id)) {
+        await notify(s.owner_id, "store", "New shop follower", `${me.name || "Someone"} started following ${s.name}`, { market: true, storeSlug: s.slug, storeName: s.name });
+      }
+    }
+    const fc = rows(await db.execute(sql`SELECT count(*)::int AS n FROM shop_follows WHERE store_id = ${s.id}`))[0];
+    res.json({ following, followerCount: Number(fc?.n) || 0 });
   }));
 
   // ================= ADMIN =================
@@ -613,6 +708,27 @@ export function registerPlatformRoutes(app: Express) {
 
   const A = "/api/admin/manage";
 
+  // Selling units: built-ins plus the admin's own (public list for product forms).
+  app.get("/api/market/units", wrap(async (_req, res) => {
+    await loadCustomUnits();
+    res.json({ builtIn: SELL_UNITS, custom: customUnitsCache });
+  }));
+  app.get(`${A}/units`, requireAdmin, wrap(async (_req, res) => {
+    await loadCustomUnits();
+    res.json({ builtIn: SELL_UNITS, custom: customUnitsCache });
+  }));
+  app.put(`${A}/units`, requireAdmin, wrap(async (req, res) => {
+    const cleaned = cleanCustomUnits(req.body?.custom);
+    if (!Array.isArray(cleaned)) return res.status(400).json(cleaned);
+    await db.execute(sql`CREATE TABLE IF NOT EXISTS app_settings (key varchar PRIMARY KEY, value text)`);
+    await db.execute(sql`INSERT INTO app_settings (key, value) VALUES ('unit_registry', ${JSON.stringify(cleaned)})
+      ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value`);
+    customUnitsCache = cleaned;
+    await audit(req, "UPDATE_UNITS", "settings", "unit_registry", { count: cleaned.length, ids: cleaned.map((u) => u.id) });
+    res.json({ builtIn: SELL_UNITS, custom: cleaned });
+  }));
+
+
   app.get(`${A}/summary`, requireAdmin, wrap(async (_req, res) => {
     const one = async (q: any) => Number(rows(await db.execute(q))[0]?.n || 0);
     const ord = rows(await db.execute(sql`SELECT status, count(*)::int AS n, coalesce(sum(total),0)::float AS v FROM shop_orders GROUP BY status`));
@@ -666,7 +782,9 @@ export function registerPlatformRoutes(app: Express) {
     const isSuperAdmin = b.isSuperAdmin !== undefined ? !!b.isSuperAdmin : !!t.is_super_admin;
     const banned = b.banned !== undefined ? !!b.banned : !!t.banned;
     if (banned && isSuperAdmin) return res.status(400).json({ error: "Remove admin rights before banning this account" });
-    const role = b.role !== undefined ? str(b.role, 30) || "user" : t.role;
+    const ALLOWED_ROLES = ["user", "farmer", "buyer", "seller", "expert", "specialist", "company", "moderator", "admin"];
+    const role = b.role !== undefined ? str(b.role, 30).toLowerCase() || "user" : t.role;
+    if (!ALLOWED_ROLES.includes(role)) return res.status(400).json({ error: "Unknown role" });
     if (banned && !t.banned && !b.skipWarning) {
       let warned = 0;
       try {

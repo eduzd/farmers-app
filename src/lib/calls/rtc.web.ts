@@ -7,9 +7,17 @@ export function createPeer(config: { iceServers: any[] }): any {
   return new (window as any).RTCPeerConnection(config);
 }
 
-export async function getMicrophone(): Promise<any> {
+export async function getMicrophone(video = false): Promise<any> {
   try {
-    return await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+    try {
+      return await navigator.mediaDevices.getUserMedia({
+        audio: true,
+        video: video ? { facingMode: "user", width: { ideal: 640 }, height: { ideal: 480 } } : false,
+      });
+    } catch (e) {
+      if (!video) throw e;
+      return await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
+    }
   } catch (err: any) {
     const e: any = new Error("Microphone permission was not given");
     e.code = err?.name === "NotAllowedError" ? "MIC_DENIED" : "MIC_ERROR";

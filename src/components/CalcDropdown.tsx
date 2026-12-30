@@ -37,6 +37,7 @@ const CUSTOM_H = 56;
 export function CalcDropdown({
   value, options, onSelect, colors, placeholder, testID = 'arat-fish-trigger', menuTestID = 'arat-fish-menu',
   optionTestID, menuWidth = CALC_MENU_W, textLines = 1, customPlaceholder, customAddLabel, customTestID, accessibilityLabel, containerStyle,
+  searchable = false, searchPlaceholder,
 }: {
   value: string;
   options: CalcDropdownOption[];
@@ -57,6 +58,9 @@ export function CalcDropdown({
   accessibilityLabel?: string;
   /** Width share in the row (Arat uses flex 1). */
   containerStyle?: any;
+  /** Search box at the top of the menu; typing filters the list (Feed Making Calculator). */
+  searchable?: boolean;
+  searchPlaceholder?: string;
 }) {
   const [visible, setVisible] = useState(false);
   const [typed, setTyped] = useState('');
@@ -101,7 +105,11 @@ export function CalcDropdown({
   const boxW = frame?.w ?? winW;
   const boxH = frame?.h ?? winH;
   const width = Math.min(menuWidth, boxW - Spacing.sm * 2);
-  const fullH = options.length * CALC_ITEM_H + (customPlaceholder ? CUSTOM_H : 0) + 2;
+  const query = searchable ? typed.trim().toLowerCase() : '';
+  const visibleOptions = query
+    ? options.filter((o) => o.value.toLowerCase().includes(query) || (o.label || '').toLowerCase().includes(query))
+    : options;
+  const fullH = visibleOptions.length * CALC_ITEM_H + (customPlaceholder ? CUSTOM_H : 0) + (searchable ? CUSTOM_H : 0) + 2;
   // Short lists show whole (as in Arat); long ones scroll inside the menu.
   let menuH = Math.min(fullH, Math.max(CALC_ITEM_H * 3, Math.round(boxH * 0.55)));
   let menuPos: { left: number; top: number } = { left: Spacing.md, top: Math.max(Spacing.md, (boxH - menuH) / 2) };
@@ -140,8 +148,36 @@ export function CalcDropdown({
         <View ref={fillRef} onLayout={measureFrame} pointerEvents="none" style={StyleSheet.absoluteFill} />
         <Pressable style={styles.dropdownOverlay} onPress={close} accessibilityLabel={tr('বন্ধ')} />
         <View testID={menuTestID} style={[styles.dropdownMenu, { width, maxHeight: menuH, backgroundColor: colors.card, borderColor: colors.border, left: menuPos.left, top: menuPos.top }]}>
+          {searchable ? (
+            <View style={[styles.customRow, { borderTopWidth: 0, borderBottomWidth: 1, borderBottomColor: colors.border }]}>
+              <Feather name="search" size={16} color={colors.textSecondary} />
+              <TextInput
+                testID={customTestID ? `${customTestID}-search` : undefined}
+                style={[styles.customInput, { color: colors.text, borderColor: colors.border }]}
+                value={typed}
+                onChangeText={setTyped}
+                placeholder={searchPlaceholder || customPlaceholder}
+                placeholderTextColor={colors.textTertiary}
+                returnKeyType="done"
+                onSubmitEditing={useCustom}
+                maxLength={60}
+                autoFocus
+              />
+              {typed.trim() ? (
+                <Pressable
+                  testID={customTestID}
+                  accessibilityRole="button"
+                  accessibilityLabel={customAddLabel}
+                  onPress={useCustom}
+                  style={[styles.customAdd, { backgroundColor: colors.primary }]}
+                >
+                  <Feather name="check" size={18} color="#FFFFFF" />
+                </Pressable>
+              ) : null}
+            </View>
+          ) : null}
           <ScrollView bounces={false} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={fullH > menuH}>
-            {options.map((o) => (
+            {visibleOptions.map((o) => (
               <Pressable
                 key={o.value}
                 testID={optionTestID}
@@ -156,7 +192,14 @@ export function CalcDropdown({
                 {value === o.value ? <Feather name="check" size={16} color={colors.primary} /> : null}
               </Pressable>
             ))}
-            {customPlaceholder ? (
+            {searchable && query && visibleOptions.length === 0 ? (
+              <View style={styles.dropdownItem}>
+                <Text style={[styles.dropdownItemText, { color: colors.textSecondary }]} numberOfLines={2}>
+                  {tr('Not in the list — tap ✓ to add it with this name')}
+                </Text>
+              </View>
+            ) : null}
+            {customPlaceholder && !searchable ? (
               <View style={[styles.customRow, { borderTopColor: colors.border }]}>
                 <TextInput
                   testID={customTestID ? `${customTestID}-input` : undefined}

@@ -170,6 +170,30 @@ export function registerCatalogRoutes(app: Express) {
       await ensure();
       const id = `${kind}-${crypto.randomUUID()}`;
       const uid = (req as any).uid;
+      // Role gates: listings come from an active seller store (never bypassing
+      // suspension), experts from specialist/verified accounts, events from staff.
+      const me = rows(await db.execute(sql`SELECT role, verified, is_super_admin, banned FROM users WHERE id = ${uid} LIMIT 1`))[0];
+      if (!me || me.banned) return res.status(403).json({ error: "This account can't add listings" });
+      const isAdmin = !!me.is_super_admin;
+      if (kind === "listings" && !isAdmin) {
+        const store = rows(await db.execute(sql`SELECT id, name, slug, status FROM stores WHERE owner_id = ${uid} LIMIT 1`))[0];
+        if (!store) return res.status(403).json({ error: "Create your store first", code: "NO_STORE" });
+        if (store.status !== "active") return res.status(403).json({ error: "Your store is suspended by the admin", code: "STORE_SUSPENDED" });
+        data.seller = store.name;
+        data.storeId = store.id;
+        data.storeSlug = store.slug;
+      }
+      if (kind === "experts" && !isAdmin && !me.verified && !["expert", "specialist"].includes(String(me.role || "")))
+        return res.status(403).json({ error: "Only specialists can add an expert profile. Ask the admin to set your role." });
+      if (kind === "events" && !isAdmin && !["moderator", "admin"].includes(String(me.role || "")))
+        return res.status(403).json({ error: "Only Farmers staff can add events" });
+      if (!isAdmin) {
+        // Fields only the admin/store system may set.
+        delete data.hidden;
+        delete data.rating;
+        delete data.reviews;
+        if (kind !== "listings") { delete data.storeId; delete data.storeSlug; }
+      }
       await db.execute(sql`INSERT INTO catalog_items (id, kind, data, owner_id) VALUES (${id}, ${kind}, ${JSON.stringify(data)}::jsonb, ${uid})`);
       const r = rows(await db.execute(sql`SELECT * FROM catalog_items WHERE id = ${id}`));
       res.status(201).json(out(r[0]));
@@ -195,7 +219,16 @@ export function registerCatalogRoutes(app: Express) {
       const row = await canEdit(req, res);
       if (!row) return;
       const prev = typeof row.data === "string" ? JSON.parse(row.data) : row.data;
-      const data = { ...prev, ...clean(req.body) };
+      const patch = clean(req.body);
+      if (!(await isSuperAdmin((req as any).uid))) {
+        delete patch.hidden;
+        delete patch.rating;
+        delete patch.reviews;
+        delete patch.storeId;
+        delete patch.storeSlug;
+        delete patch.seller;
+      }
+      const data = { ...prev, ...patch };
       await db.execute(sql`UPDATE catalog_items SET data = ${JSON.stringify(data)}::jsonb, updated_at = now() WHERE id = ${row.id}`);
       const r = rows(await db.execute(sql`SELECT * FROM catalog_items WHERE id = ${row.id}`));
       res.json(out(r[0]));
@@ -264,6 +297,19 @@ export function registerCatalogRoutes(app: Express) {
           deliveryDate: s(b.checkout.deliveryDate, 20), timeSlot: s(b.checkout.timeSlot, 40), notes: s(b.checkout.notes, 500),
           subtotal: q.subtotal, deliveryFee: q.deliveryFee, discount: q.discount, coupon: q.coupon?.code || null, total: q.total,
         };
+      } else {
+        // No checkout details (older app): still never trust the client's total.
+        // The server prices the items itself; unknown items are refused.
+        const q = await quoteOrder({ items: b.items, deliveryMethod: "pickup" });
+        if (!q.lines.length) return res.status(400).json({ error: "Your cart is empty" });
+        if (q.itemErrors.length) return res.status(400).json({ error: q.itemErrors[0].error, itemErrors: q.itemErrors });
+        total = q.subtotal;
+        if (Array.isArray(b.items))
+          b.items = b.items.map((it: any, i: number) => ({
+            ...it, price: q.lines[i]?.price ?? it.price, name: q.lines[i]?.name || it.name, quantity: q.lines[i]?.quantity ?? it.quantity,
+            ...(q.lines[i] ? { unit: q.lines[i].unit, sellAs: q.lines[i].sellAs, lineTotal: q.lines[i].lineTotal } : {}),
+          }));
+        b.itemCount = q.lines.reduce((n: number, l: any) => n + (Number.isInteger(l.quantity) ? l.quantity : 1), 0);
       }
       const itemCount = Math.max(0, parseInt(b.itemCount, 10) || 0);
       // Payment settings (admin > Payment settings): only methods that are on; Rocket needs sender number + TrxID.

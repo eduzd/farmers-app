@@ -45,8 +45,7 @@ export function ensureGuestOrders() {
 /** Small per-address limit so a script can't flood shops with fake guest orders. */
 const hits = new Map<string, number[]>();
 export function guestOrderAllowed(req: Request, max = 8, windowMs = 60 * 60 * 1000) {
-  const fwd = String(req.headers["x-forwarded-for"] || "").split(",")[0].trim();
-  const ip = fwd || req.socket?.remoteAddress || "?";
+  const ip = req.ip || req.socket?.remoteAddress || "?"; // trust proxy=1: not spoofable via X-Forwarded-For
   const now = Date.now();
   const list = (hits.get(ip) || []).filter((t) => now - t < windowMs);
   if (list.length >= max) {

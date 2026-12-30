@@ -28,6 +28,9 @@ import authRoutes from "./authRoutes";
 import { initDatabase } from "./db";
 
 const app = express();
+// One proxy hop (Render) in front: req.ip then is the real visitor address and
+// can't be spoofed by sending a fake X-Forwarded-For header.
+app.set("trust proxy", 1);
 const log = (...args: unknown[]) => console.log(new Date().toLocaleTimeString(), ...args);
 
 declare module "http" {
@@ -63,6 +66,31 @@ function setupCors(app: express.Application) {
       res.header("Vary", "Origin");
     }
     if (req.method === "OPTIONS") return res.sendStatus(204);
+    next();
+  });
+}
+
+/** Basic security headers + a brake on password guessing at the login doors. */
+function setupSecurity(app: express.Application) {
+  app.disable("x-powered-by");
+  app.use((_req, res, next) => {
+    res.header("X-Content-Type-Options", "nosniff");
+    res.header("X-Frame-Options", "SAMEORIGIN");
+    res.header("Referrer-Policy", "strict-origin-when-cross-origin");
+    next();
+  });
+  const attempts = new Map<string, number[]>();
+  app.use((req, res, next) => {
+    if (req.method !== "POST" || !/^\/api\/(auth\/login|auth\/signup|admin\/login|community\/login)/.test(req.path)) return next();
+    const key = `${req.ip || "?"}:${String((req.body as any)?.email || (req.body as any)?.username || "").toLowerCase()}`;
+    const now = Date.now();
+    const list = (attempts.get(key) || []).filter((t) => now - t < 15 * 60 * 1000);
+    if (list.length >= 20) {
+      return res.status(429).json({ error: "Too many tries. Please wait a few minutes and try again." });
+    }
+    list.push(now);
+    attempts.set(key, list);
+    if (attempts.size > 5000) for (const [k, v] of attempts) if (!v.some((t) => now - t < 15 * 60 * 1000)) attempts.delete(k);
     next();
   });
 }
@@ -131,6 +159,7 @@ function setupErrorHandler(app: express.Application) {
 
   setupCors(app);
   setupBodyParsing(app);
+  setupSecurity(app);
   setupRequestLogging(app);
   app.use(platformGuard);
 

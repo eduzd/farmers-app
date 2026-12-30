@@ -202,9 +202,14 @@ router.post("/signup", async (req, res) => {
         requiresVerification: true,
         email,
         emailSent,
-        message: emailSent 
-          ? "Verification code sent to your email" 
-          : "Verification required. Code: " + otp, // For testing when email not configured
+        // The code itself is only ever shown on a developer's own machine.
+        // In production, returning it would let anyone verify any email
+        // (including the admin's) when email sending isn't configured.
+        message: emailSent
+          ? "Verification code sent to your email"
+          : config.isProd
+            ? "Verification email could not be sent. Please try again later."
+            : "Verification required. Code: " + otp,
       });
     }
 
@@ -406,9 +411,11 @@ router.post("/resend-otp", async (req, res) => {
     res.json({
       success: true,
       emailSent,
-      message: emailSent 
-        ? "New verification code sent" 
-        : "Code: " + otp,
+      message: emailSent
+        ? "New verification code sent"
+        : config.isProd
+          ? "Verification email could not be sent. Please try again later."
+          : "Code: " + otp,
     });
   } catch (error: any) {
     console.error("Resend OTP error:", error);

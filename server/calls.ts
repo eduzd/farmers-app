@@ -32,6 +32,7 @@ interface Call {
   callerAvatar: string | null;
   calleeName: string;
   status: "ringing" | "connected";
+  video: boolean;
   createdAt: number;
   answeredAt?: number;
   acked: boolean;
@@ -57,12 +58,12 @@ export function initCalls(deps: { sendToUser: SendToUser; userOnline: (userId: s
 
 const rowsOf = (r: any): any[] => (Array.isArray(r) ? r : r?.rows || []);
 
-async function lookupUser(id: string): Promise<{ id: string; name: string; avatar: string | null; admin: boolean } | null> {
+async function lookupUser(id: string): Promise<{ id: string; name: string; avatar: string | null; admin: boolean; banned: boolean } | null> {
   if (!db) return null;
   try {
     const r = rowsOf(await db.execute(sql`SELECT id, name, username, avatar, is_super_admin, banned FROM users WHERE id::text = ${id} LIMIT 1`))[0];
     if (!r) return null;
-    return { id: String(r.id), name: String(r.name || r.username || "Member").slice(0, 80), avatar: r.avatar || null, admin: !!r.is_super_admin && !r.banned };
+    return { id: String(r.id), name: String(r.name || r.username || "Member").slice(0, 80), avatar: r.avatar || null, admin: !!r.is_super_admin && !r.banned, banned: !!r.banned };
   } catch {
     return null;
   }
@@ -93,7 +94,7 @@ function finish(call: Call, reason: string, opts: { notifyCaller?: any; notifyCa
   send(call.callerId, opts.notifyCaller ?? { type: "call_ended", ...base }, opts.except);
   send(call.calleeId, opts.notifyCallee ?? { type: "call_ended", ...base }, opts.except);
   if (call.status === "ringing" && reason !== "declined") {
-    void sendPush(call.calleeId, "Missed voice call", `${call.callerName} called you`, {
+    void sendPush(call.calleeId, call.video ? "Missed video call" : "Missed voice call", `${call.callerName} called you`, {
       type: "missed_call",
       callerId: call.callerId,
     }).catch(() => {});
@@ -108,6 +109,7 @@ function incomingPayload(call: Call) {
     callerName: call.callerName,
     callerAvatar: call.callerAvatar,
     expiresInMs: Math.max(0, RING_TIMEOUT_MS - (Date.now() - call.createdAt)),
+    video: call.video,
   };
 }
 
@@ -174,10 +176,19 @@ export async function handleCallMessage(
         finish(mine, "replaced");
       }
       const [caller, callee] = await Promise.all([lookupUser(uid), lookupUser(calleeId)]);
-      if (!caller || !callee) {
+      if (!caller || !callee || caller.banned || callee.banned) {
         reply({ type: "call_failed", reason: "invalid_user", clientRef });
         return true;
       }
+      // A block either way stops calls too, not just messages.
+      try {
+        const blocked = rowsOf(await db.execute(sql`SELECT 1 FROM user_relations
+          WHERE kind = 'block' AND ((user_id = ${uid} AND target_id = ${calleeId}) OR (user_id = ${calleeId} AND target_id = ${uid})) LIMIT 1`));
+        if (blocked.length) {
+          reply({ type: "call_failed", reason: "invalid_user", clientRef });
+          return true;
+        }
+      } catch {}
       if (callOf(calleeId)) {
         reply({ type: "call_failed", reason: "busy", clientRef });
         return true;
@@ -204,6 +215,7 @@ export async function handleCallMessage(
         callerAvatar,
         calleeName,
         status: "ringing",
+        video: message.video === true,
         createdAt: now,
         acked: false,
         goneTimers: new Map(),
@@ -217,7 +229,7 @@ export async function handleCallMessage(
       call.pushTimer = setTimeout(
         () => {
           if (calls.get(call.callId) !== call || call.acked || call.status !== "ringing") return;
-          void sendPush(calleeId, "Incoming voice call", `${call.callerName} is calling you. Open Farmers to answer.`, {
+          void sendPush(calleeId, call.video ? "Incoming video call" : "Incoming voice call", `${call.callerName} is calling you. Open Farmers to answer.`, {
             type: "incoming_call",
             callId: call.callId,
             callerId: uid,

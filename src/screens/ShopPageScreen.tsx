@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import { AppIcon } from "@/components/icons/AppIcon";
-import { View, StyleSheet, Pressable, FlatList, ActivityIndicator, RefreshControl, Share, Platform } from "react-native";
+import { View, StyleSheet, Pressable, FlatList, ActivityIndicator, RefreshControl, Share, Platform, Alert } from "react-native";
 import { TextInput } from "@/components/MayaText";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useNavigation, useRoute, RouteProp } from "@react-navigation/native";
@@ -12,7 +12,7 @@ import { ThemedText } from "@/components/ThemedText";
 import { useTheme } from "@/hooks/useTheme";
 import { useI18n } from "@/lib/i18n";
 import { mayaPageTitleFont } from "@/constants/mayaTheme";
-import { apiGet } from "@/lib/api";
+import { apiGet, apiPost, isLoggedIn, currentUserId } from "@/lib/api";
 import { sellRule, perUnitText } from "@shared/selling";
 import { RootStackParamList } from "@/navigation/RootStackNavigator";
 import { BuyerPreviewBar, readPreview, BuyerPreviewInfo } from "@/components/BuyerPreview";
@@ -57,6 +57,7 @@ export default function ShopPageScreen() {
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [q, setQ] = useState("");
+  const [followBusy, setFollowBusy] = useState(false);
 
   const load = useCallback(async () => {
     setError(null);
@@ -101,6 +102,43 @@ export default function ShopPageScreen() {
       else if (Platform.OS === "web" && typeof navigator !== "undefined" && navigator.clipboard) { await navigator.clipboard.writeText(url); }
       else await Share.share({ message, url });
     } catch {}
+  };
+  const askLogin = (whatBn: string, whatEn: string) => {
+    Alert.alert(
+      bn ? `${whatBn} লগ ইন করুন` : `Log in to ${whatEn}`,
+      bn ? "অ্যাকাউন্ট ছাড়াই কেনা যায়। এর জন্য লগ ইন করুন।" : "You can buy without an account. For this, please log in.",
+      [
+        { text: bn ? "বাতিল" : "Cancel", style: "cancel" },
+        { text: bn ? "লগ ইন" : "Log in", onPress: () => navigation.navigate("Login" as any) },
+      ],
+    );
+  };
+  const toggleFollow = async () => {
+    if (!slug || followBusy) return;
+    if (!isLoggedIn()) return askLogin("দোকান ফলো করতে", "follow this shop");
+    setFollowBusy(true);
+    try {
+      const r: any = await apiPost(`/api/stores/${encodeURIComponent(slug)}/follow`, {});
+      setShop((prev: any) => (prev ? { ...prev, store: { ...prev.store, isFollowing: !!r.following, followerCount: Number(r.followerCount) || 0 } } : prev));
+    } catch (e: any) {
+      Alert.alert(bn ? "হয়নি" : "Couldn't do that", e?.message || (bn ? "আবার চেষ্টা করুন" : "Please try again"));
+    } finally {
+      setFollowBusy(false);
+    }
+  };
+  const messageShop = () => {
+    const st = shop?.store || {};
+    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
+    if (st.companyShop) {
+      navigation.navigate("Support" as any);
+      return;
+    }
+    if (!isLoggedIn()) return askLogin("দোকানে মেসেজ পাঠাতে", "message this shop");
+    navigation.navigate("Chat", {
+      conversationId: st.ownerId,
+      userName: st.name || "",
+      userInitials: (st.name || "?").substring(0, 2).toUpperCase(),
+    });
   };
   const header = (title: string) => (
     <>
@@ -232,6 +270,34 @@ export default function ShopPageScreen() {
                 <Meta icon="package" text={bn ? `${shop?.products?.length || 0}টি পণ্য` : `${shop?.products?.length || 0} products`} />
               </View>
               {st.description ? <ThemedText style={{ color: theme.text, marginTop: 10, lineHeight: 20 }}>{st.description}</ThemedText> : null}
+              {!preview && st.ownerId !== currentUserId() ? (
+                <View style={styles.shopActions}>
+                  <Pressable
+                    testID="shop-follow"
+                    accessibilityRole="button"
+                    disabled={followBusy}
+                    onPress={toggleFollow}
+                    style={[styles.shopActionBtn, st.isFollowing
+                      ? { backgroundColor: theme.backgroundSecondary, borderWidth: 1, borderColor: theme.cardBorder }
+                      : { backgroundColor: theme.primary }]}
+                  >
+                    <AppIcon name={st.isFollowing ? "user-check" : "user-plus"} size={16} color={st.isFollowing ? theme.text : "#fff"} />
+                    <ThemedText style={{ color: st.isFollowing ? theme.text : "#fff", fontWeight: "700", fontSize: 13.5 }}>
+                      {st.isFollowing ? (bn ? "ফলোয়িং" : "Following") : (bn ? "ফলো করুন" : "Follow")}
+                      {Number(st.followerCount) > 0 ? ` · ${st.followerCount}` : ""}
+                    </ThemedText>
+                  </Pressable>
+                  <Pressable
+                    testID="shop-message"
+                    accessibilityRole="button"
+                    onPress={messageShop}
+                    style={[styles.shopActionBtn, { backgroundColor: theme.backgroundSecondary, borderWidth: 1, borderColor: theme.cardBorder }]}
+                  >
+                    <AppIcon name="message-circle" size={16} color={theme.text} />
+                    <ThemedText style={{ color: theme.text, fontWeight: "700", fontSize: 13.5 }}>{bn ? "মেসেজ" : "Message"}</ThemedText>
+                  </Pressable>
+                </View>
+              ) : null}
             </View>
             <View style={{ paddingHorizontal: 16, marginBottom: 4 }}>{search}</View>
           </View>
@@ -289,6 +355,8 @@ const styles = StyleSheet.create({
   banner: { height: 120, overflow: "hidden" },
   shopHead: { alignItems: "center", paddingHorizontal: 16, marginTop: -36, marginBottom: 14 },
   logoRing: { borderWidth: 4, borderRadius: 44 },
+  shopActions: { flexDirection: "row", gap: 10, marginTop: 14 },
+  shopActionBtn: { flexDirection: "row", alignItems: "center", gap: 7, borderRadius: 999, paddingHorizontal: 18, paddingVertical: 10 },
   metaRow: { flexDirection: "row", flexWrap: "wrap", justifyContent: "center", gap: 12, marginTop: 8 },
   meta: { flexDirection: "row", alignItems: "center", gap: 4 },
   card: { flex: 1, maxWidth: "48.5%", borderRadius: 14, borderWidth: 1, overflow: "hidden" },

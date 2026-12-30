@@ -478,6 +478,7 @@ function postSelect(uid: string | null) {
     id: posts.id,
     content: posts.content,
     media: posts.media,
+    tags: posts.tags,
     createdAt: posts.createdAt,
     commentCount: sql<number>`(SELECT count(*)::int FROM post_comments pc WHERE pc.post_id = ${posts.id})`,
     likeCount: sql<number>`(SELECT count(*)::int FROM post_likes pl WHERE pl.post_id = ${posts.id})`,
@@ -515,6 +516,7 @@ function ensurePolls() {
         options jsonb NOT NULL,
         created_at timestamp NOT NULL DEFAULT now()
       )`);
+      await db.execute(sql`ALTER TABLE posts ADD COLUMN IF NOT EXISTS tags jsonb NOT NULL DEFAULT '[]'::jsonb`);
       await db.execute(sql`CREATE TABLE IF NOT EXISTS post_poll_votes (
         post_id varchar NOT NULL REFERENCES posts(id) ON DELETE CASCADE,
         user_id varchar NOT NULL,
@@ -600,6 +602,7 @@ router.get("/posts", async (req: Request, res: Response) => {
       return res.status(400).json({ error: "communityId required" });
     }
     await ensureProfileColumns();
+    await ensurePolls();
     const uid = optionalUserId(req);
     if (uid) await Promise.all([ensureRelations(), ensureSaves()]);
     // Signed in: leave out people you muted or blocked, and people who blocked you.
@@ -716,12 +719,49 @@ async function notifyFollowersOfPost(authorId: string, post: any) {
   }
 }
 
+/** Up to three short tags per post; "#" and repeats are dropped. */
+export function cleanTags(raw: any): string[] {
+  if (!Array.isArray(raw)) return [];
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const t of raw) {
+    const tag = String(t ?? "").replace(/^#+/, "").replace(/\s+/g, " ").trim().slice(0, 30);
+    if (!tag || seen.has(tag.toLowerCase())) continue;
+    seen.add(tag.toLowerCase());
+    out.push(tag);
+    if (out.length === 3) break;
+  }
+  return out;
+}
+
+/**
+ * Post media: at most 4 items, each an uploaded-file path, an http(s) URL, or a
+ * small inline image (older app versions). Anything else — and anything huge —
+ * is dropped so a post can't stuff megabytes into the database.
+ */
+export function cleanMedia(raw: any): string[] {
+  if (!Array.isArray(raw)) return [];
+  const out: string[] = [];
+  let inlineBytes = 0;
+  for (const m of raw) {
+    if (typeof m !== "string" || !m) continue;
+    if (/^\/uploads\/[\w.-]+$/.test(m) || /^https?:\/\/\S{1,500}$/.test(m)) out.push(m);
+    else if (/^data:image\/(png|jpe?g|webp|gif);base64,[A-Za-z0-9+/=]+$/.test(m) && m.length <= 1_500_000 && inlineBytes + m.length <= 2_000_000) {
+      out.push(m);
+      inlineBytes += m.length;
+    }
+    if (out.length === 4) break;
+  }
+  return out;
+}
+
 router.post("/posts", requireAuth, async (req: Request, res: Response) => {
   if (!db) return res.status(500).json({ error: "Database not available" });
 
   try {
     const { communityId, content, media } = req.body;
     const userId = req.user!.userId;
+    await ensurePolls(); // also adds the tags column on older databases
 
     // Optional poll: checked before anything is saved.
     let poll: { question: string; options: PollOption[] } | null = null;
@@ -738,7 +778,8 @@ router.post("/posts", requireAuth, async (req: Request, res: Response) => {
         communityId,
         authorId: userId,
         content: typeof content === "string" ? content.slice(0, 5000) : content,
-        media: media || [],
+        media: cleanMedia(media),
+        tags: cleanTags(req.body?.tags),
       })
       .returning();
 
@@ -1028,7 +1069,7 @@ router.get("/me/saved-posts", requireAuth, async (req: Request, res: Response) =
   if (!db) return res.status(500).json({ error: "Database not available" });
   try {
     const uid = req.user!.userId;
-    await Promise.all([ensureProfileColumns(), ensureSaves(), ensureRelations()]);
+    await Promise.all([ensureProfileColumns(), ensureSaves(), ensureRelations(), ensurePolls()]);
     const ids = rowsOf(await db.execute(sql`SELECT post_id FROM post_saves WHERE user_id = ${uid} ORDER BY created_at DESC LIMIT 200`)).map((r) => String(r.post_id));
     if (!ids.length) return res.json([]);
     const result = await db
