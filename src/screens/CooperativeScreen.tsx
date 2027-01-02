@@ -83,7 +83,7 @@ export default function CooperativeScreen() {
           <ThemedText style={[styles.benefitsLabel, { color: theme.text }]}>সদস্য সুবিধা:</ThemedText>
           {item.benefits.map((benefit, i) => (
             <View key={i} style={styles.benefitItem}>
-              <Feather name="check-circle" size={14} color="#5145CD" />
+              <Feather name="check-circle" size={14} color="#009CFF" />
               <ThemedText style={[styles.benefitText, { color: theme.textSecondary }]}>{benefit}</ThemedText>
             </View>
           ))}

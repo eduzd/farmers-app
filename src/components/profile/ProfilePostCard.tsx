@@ -32,7 +32,7 @@ interface Props {
 export function ProfilePostCard({ post, author, onPress, onLike, onComments }: Props) {
   const { theme } = useTheme();
   const liked = post.isLiked;
-  const heart = theme.accent || "#F472B6";
+  const heart = theme.accent || "#FF4BB7";
   return (
     <Pressable
       testID={`user-post-${post.id}`}

@@ -29,9 +29,9 @@ const PROFESSIONALS: any[] = [];
 const DISCUSSIONS: any[] = [];
 
 const QUICK_SERVICES = [
-  { id: "1", title: "জমির খতিয়ান", icon: "file", color: "#5145CD" },
-  { id: "2", title: "মৌজা ম্যাপ", icon: "map", color: "#12B886" },
-  { id: "3", title: "দলিল যাচাই", icon: "check-circle", color: "#5145CD" },
+  { id: "1", title: "জমির খতিয়ান", icon: "file", color: "#009CFF" },
+  { id: "2", title: "মৌজা ম্যাপ", icon: "map", color: "#00BB77" },
+  { id: "3", title: "দলিল যাচাই", icon: "check-circle", color: "#009CFF" },
   { id: "4", title: "মূল্যায়ন", icon: "dollar-sign", color: "#B25E09" },
 ];
 
@@ -51,7 +51,7 @@ export default function LandServicesScreen() {
   return (
     <View style={[styles.container, { backgroundColor: theme.backgroundRoot }]}>
       <LinearGradient
-        colors={isDark ? ["#064e3b", "#171A2B"] : ["#D8FFF2", "#ffffff"]}
+        colors={isDark ? ["#064e3b", "#202936"] : ["#DEF6ED", "#ffffff"]}
         style={styles.headerGradient}
       >
         <ThemedText style={[styles.headerTitle, { color: theme.text }]}>দ্রুত সেবা</ThemedText>
@@ -148,19 +148,19 @@ export default function LandServicesScreen() {
               <Animated.View key={pro.id} entering={FadeInUp.delay(index * 80).duration(400)}>
                 <View style={[styles.proCard, { backgroundColor: theme.card, borderColor: theme.cardBorder }]}>
                   <View style={styles.proHeader}>
-                    <View style={[styles.proAvatar, { backgroundColor: "#12B886" }]}>
+                    <View style={[styles.proAvatar, { backgroundColor: "#00BB77" }]}>
                       <ThemedText style={styles.proInitials}>{pro.name.split(" ")[1]?.charAt(0) || "U"}</ThemedText>
                     </View>
                     <View style={styles.proInfo}>
                       <View style={styles.proNameRow}>
                         <ThemedText style={[styles.proName, { color: theme.text }]}>{pro.name}</ThemedText>
                         {pro.available ? (
-                          <View style={[styles.availableBadge, { backgroundColor: "#12B88620" }]}>
-                            <ThemedText style={[styles.availableText, { color: "#12B886" }]}>উপলব্ধ</ThemedText>
+                          <View style={[styles.availableBadge, { backgroundColor: "#00BB7720" }]}>
+                            <ThemedText style={[styles.availableText, { color: "#00BB77" }]}>উপলব্ধ</ThemedText>
                           </View>
                         ) : (
-                          <View style={[styles.availableBadge, { backgroundColor: "#E5485D20" }]}>
-                            <ThemedText style={[styles.availableText, { color: "#E5485D" }]}>ব্যস্ত</ThemedText>
+                          <View style={[styles.availableBadge, { backgroundColor: "#DA2F2F20" }]}>
+                            <ThemedText style={[styles.availableText, { color: "#DA2F2F" }]}>ব্যস্ত</ThemedText>
                           </View>
                         )}
                       </View>
@@ -227,9 +227,9 @@ export default function LandServicesScreen() {
                       <ThemedText style={[styles.postTime, { color: theme.textSecondary }]}>{discussion.time}</ThemedText>
                     </View>
                     {discussion.solved ? (
-                      <View style={[styles.solvedBadge, { backgroundColor: "#12B88620" }]}>
-                        <Feather name="check-circle" size={14} color="#12B886" />
-                        <ThemedText style={[styles.solvedText, { color: "#12B886" }]}>সমাধান হয়েছে</ThemedText>
+                      <View style={[styles.solvedBadge, { backgroundColor: "#00BB7720" }]}>
+                        <Feather name="check-circle" size={14} color="#00BB77" />
+                        <ThemedText style={[styles.solvedText, { color: "#00BB77" }]}>সমাধান হয়েছে</ThemedText>
                       </View>
                     ) : null}
                   </View>

@@ -104,9 +104,9 @@ const CROPS: Crop[] = [
 
 const getDifficultyConfig = (difficulty: string) => {
   const configs: Record<string, { color: string; label: string }> = {
-    easy: { color: "#5145CD", label: "সহজ" },
+    easy: { color: "#009CFF", label: "সহজ" },
     medium: { color: "#B25E09", label: "মাঝারি" },
-    hard: { color: "#E5485D", label: "কঠিন" },
+    hard: { color: "#DA2F2F", label: "কঠিন" },
   };
   return configs[difficulty] || configs.easy;
 };

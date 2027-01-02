@@ -87,7 +87,11 @@ export function Chip({
   icon?: IconName;
   style?: StyleProp<ViewStyle>;
 }) {
-  const { theme } = useTheme();
+  const { theme, isDark } = useTheme();
+  // Sky & Ink chip: unselected on surfaceContainerHigh with no border; selected is Ink with white
+  // text in light theme and Sky with #00121F text in dark theme.
+  const selBg = isDark ? "#37B1FF" : "#202936";
+  const selFg = isDark ? "#00121F" : "#FFFFFF";
   return (
     <Pressable
       accessibilityRole="button"
@@ -99,20 +103,20 @@ export function Chip({
       style={({ pressed }) => [
         styles.chip,
         {
-          backgroundColor: selected ? theme.primary : theme.backgroundDefault,
-          borderColor: selected ? theme.primary : theme.cardBorder,
-          opacity: pressed ? 0.8 : 1,
+          backgroundColor: selected ? selBg : theme.backgroundSecondary,
+          borderColor: "transparent",
+          opacity: pressed ? 0.85 : 1,
         },
         style,
       ]}
     >
-      {icon ? <AppIcon name={icon} size={14} color={selected ? "#FFFFFF" : theme.textSecondary} /> : null}
+      {icon ? <AppIcon name={icon} size={17} color={selected ? selFg : theme.text} /> : null}
       <ThemedText
         style={{
-          fontSize: 13,
-          lineHeight: 18,
-          fontFamily: FontFamily.semibold,
-          color: selected ? "#FFFFFF" : theme.text,
+          fontSize: 14,
+          lineHeight: 19,
+          fontFamily: FontFamily.medium,
+          color: selected ? selFg : theme.text,
         }}
       >
         {label}
@@ -208,12 +212,12 @@ export function ListRow({
       style={({ pressed }) => [styles.listRow, { backgroundColor: pressed ? theme.backgroundSecondary : "transparent" }, style]}
     >
       {icon ? (
-        <View style={[styles.listIcon, { backgroundColor: tint + "1A" }]}>
-          <AppIcon name={icon} size={18} color={tint} />
+        <View style={[styles.listIcon, { backgroundColor: tint + "21" }]}>
+          <AppIcon name={icon} size={22} color={tint} />
         </View>
       ) : null}
       <View style={{ flex: 1 }}>
-        <ThemedText style={{ fontFamily: FontFamily.semibold, fontSize: 15, color: destructive ? theme.error : theme.text }}>
+        <ThemedText style={{ fontFamily: FontFamily.semibold, fontSize: 16, color: destructive ? theme.error : theme.text }}>
           {title}
         </ThemedText>
         {subtitle ? (
@@ -312,10 +316,10 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 6,
-    height: 34,
-    paddingHorizontal: Spacing.md,
+    height: 40,
+    paddingHorizontal: 16,
     borderRadius: BorderRadius.full,
-    borderWidth: 1,
+    borderWidth: 0,
     // Uniform tab size: never squeezed by its neighbours or its label length.
     flexShrink: 0,
     minWidth: 84,
@@ -336,14 +340,14 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: Spacing.md,
-    paddingVertical: Spacing.md,
-    paddingHorizontal: Spacing.lg,
+    paddingVertical: 13,
+    paddingHorizontal: 16,
     minHeight: 56,
   },
   listIcon: {
-    width: 36,
-    height: 36,
-    borderRadius: BorderRadius.sm,
+    width: 40,
+    height: 40,
+    borderRadius: 12,
     alignItems: "center",
     justifyContent: "center",
   },

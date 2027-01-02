@@ -25,7 +25,8 @@ export function Card({ children, onPress, style, padded = true, elevated = false
     padded && styles.padded,
     // Maya cards are flat: a 1px hairline and 12px corners, a shadow only when lifted.
     maya ? { borderWidth: 1, borderRadius: MayaRadius.lg } : null,
-    maya ? (elevated ? Shadows.small : null) : elevated ? Shadows.medium : Shadows.small,
+    // Sky & Ink cards are flat: the 1px border does the work, no shadow.
+    maya ? null : elevated ? Shadows.medium : Shadows.small,
   ];
 
   if (!onPress) {

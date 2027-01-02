@@ -6,20 +6,20 @@
 const LIGHT = {
   bg: "#F5F7FA",
   surface: "#FFFFFF",
-  sidebar: "#171A2B",
+  sidebar: "#202936",
   sidebarText: "#CBD5E1",
-  sidebarActive: "#171A2B",
+  sidebarActive: "#202936",
   border: "#E2E8F0",
-  text: "#171A2B",
-  muted: "#7A8CA3",
-  faint: "#7A8CA3",
-  primary: "#5145CD",
+  text: "#202936",
+  muted: "#545454",
+  faint: "#545454",
+  primary: "#009CFF",
   primarySoft: "#EFF6FF",
-  success: "#00875A",
-  successSoft: "#D8FFF2",
+  success: "#00BB77",
+  successSoft: "#DEF6ED",
   warning: "#B25E09",
   warningSoft: "#FFFBEB",
-  danger: "#E5485D",
+  danger: "#DA2F2F",
   dangerSoft: "#FEF2F2",
   dangerBorder: "#FECACA",
   thead: "#F8FAFC",
@@ -40,9 +40,9 @@ const DARK: SellerPalette = {
   faint: "#8095AD",
   primary: "#2186DF",
   primarySoft: "#132A40",
-  success: "#22D193",
+  success: "#00BB77",
   successSoft: "#0E3026",
-  warning: "#F2A23A",
+  warning: "#F29A2E",
   warningSoft: "#382810",
   danger: "#F26464",
   dangerSoft: "#3A1618",
@@ -52,19 +52,19 @@ const DARK: SellerPalette = {
 };
 
 const STATUS_LIGHT: Record<string, { fg: string; bg: string }> = {
-  pending: { fg: "#B25E09", bg: "#FFF1DE" },
-  confirmed: { fg: "#5145CD", bg: "#ECEBFF" },
-  processing: { fg: "#5145CD", bg: "#EDE9FE" },
-  shipped: { fg: "#1F86DB", bg: "#CFFAFE" },
-  delivered: { fg: "#00875A", bg: "#D8FFF2" },
-  cancelled: { fg: "#E5485D", bg: "#FEE2E2" },
+  pending: { fg: "#B25E09", bg: "#FDF2E4" },
+  confirmed: { fg: "#009CFF", bg: "#E3F4FF" },
+  processing: { fg: "#009CFF", bg: "#E3F4FF" },
+  shipped: { fg: "#009CFF", bg: "#CFFAFE" },
+  delivered: { fg: "#00BB77", bg: "#DEF6ED" },
+  cancelled: { fg: "#DA2F2F", bg: "#FAE4E4" },
 };
 const STATUS_DARK: Record<string, { fg: string; bg: string }> = {
-  pending: { fg: "#F2A23A", bg: "#382810" },
-  confirmed: { fg: "#A29EFF", bg: "#211F4A" },
-  processing: { fg: "#A29EFF", bg: "#211F4A" },
+  pending: { fg: "#F29A2E", bg: "#382810" },
+  confirmed: { fg: "#37B1FF", bg: "#211F4A" },
+  processing: { fg: "#37B1FF", bg: "#211F4A" },
   shipped: { fg: "#6CC6FF", bg: "#132A40" },
-  delivered: { fg: "#22D193", bg: "#0E3026" },
+  delivered: { fg: "#00BB77", bg: "#0E3026" },
   cancelled: { fg: "#FF7B7B", bg: "#3A1618" },
 };
 
@@ -99,5 +99,5 @@ export const NEXT_STATUS: Record<string, string[]> = {
   cancelled: [],
 };
 
-export const THEME_SWATCHES = ["#5145CD", "#5145CD", "#00875A", "#5145CD", "#F472B6", "#B25E09", "#B25E09", "#171A2B"];
+export const THEME_SWATCHES = ["#009CFF", "#009CFF", "#00BB77", "#009CFF", "#FF4BB7", "#B25E09", "#B25E09", "#202936"];
 export const CATEGORIES = ["vegetables", "fruits", "grains", "fish", "livestock", "dairy", "seeds", "fertilizer", "equipment", "other"];

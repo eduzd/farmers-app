@@ -27,9 +27,9 @@ const CATS: { id: string; en: string; bn: string; icon: any }[] = [
   { id: "livestock", en: "Livestock", bn: "গবাদি পশু", icon: "heart" },
 ];
 const SEV: Record<string, { c: string; en: string; bn: string }> = {
-  low: { c: "#00875A", en: "Mild", bn: "হালকা" },
+  low: { c: "#00BB77", en: "Mild", bn: "হালকা" },
   medium: { c: "#B25E09", en: "Moderate", bn: "মাঝারি" },
-  high: { c: "#E5485D", en: "Serious", bn: "গুরুতর" },
+  high: { c: "#DA2F2F", en: "Serious", bn: "গুরুতর" },
 };
 
 export default function DiseaseDetectorScreen() {
@@ -177,7 +177,7 @@ function ResultCard({ r, bn, onExpert, onAsk }: { r: Diagnosis; bn: boolean; onE
   // Section colours one step lighter in dark mode so the numbers and icons stay readable.
   const sc = (light: string, dark: string) => (isDark ? dark : light);
   const sev = SEV[r.severity] || SEV.medium;
-  const tone = r.healthy ? "#00875A" : sev.c;
+  const tone = r.healthy ? "#00BB77" : sev.c;
   const conf = Math.max(0, Math.min(100, Math.round(r.confidence)));
   const card = { backgroundColor: theme.backgroundDefault, borderColor: theme.border };
   const Section = ({ icon, title, items, color }: { icon: any; title: string; items: string[]; color: string }) =>
@@ -219,7 +219,7 @@ function ResultCard({ r, bn, onExpert, onAsk }: { r: Diagnosis; bn: boolean; onE
       {r.notClear ? <AiNotice tone="warn" style={{ marginTop: 10 }} text={T("The photo wasn't clear enough to be sure. A closer photo in daylight will help.", "ছবিটি যথেষ্ট পরিষ্কার নয়। দিনের আলোয় কাছ থেকে তোলা ছবি দিলে ভালো হবে।")} /> : null}
       <Section icon="eye" title={T("Signs", "লক্ষণ")} items={r.symptoms} color={sc("#1C3F94", "#8FB0FF")} />
       <Section icon="help-circle" title={T("Likely causes", "সম্ভাব্য কারণ")} items={r.causes} color={sc("#6C4CF1", "#B3A2FF")} />
-      <Section icon="activity" title={T("What to do now", "এখন কী করবেন")} items={r.treatment} color={sc("#00875A", "#3DD39A")} />
+      <Section icon="activity" title={T("What to do now", "এখন কী করবেন")} items={r.treatment} color={sc("#00BB77", "#3DD39A")} />
       <Section icon="shield" title={T("Prevent it next time", "পরের বার প্রতিরোধ")} items={r.prevention} color={sc("#B25E09", "#F2A54A")} />
       {r.otherPossibilities?.length ? (
         <View style={[styles.section, card]}>

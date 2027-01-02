@@ -113,9 +113,9 @@ function ProductRow({ p, cats, onPress, onPreview, previewBusy }: { p: any; cats
           </Text>
           <View style={{ flexDirection: "row", gap: 6, flexWrap: "wrap" }}>
             <Text style={{ color: theme.text, fontWeight: "800", fontSize: 13 }}>{taka(p.price)}/{p.unit || "kg"}</Text>
-            <Pill label={p.quantity > 0 ? `${L("Stock", "স্টক")} ${p.quantity}` : L("Out of stock", "স্টক শেষ")} color={p.quantity > 0 ? "#00875A" : "#E5485D"} />
+            <Pill label={p.quantity > 0 ? `${L("Stock", "স্টক")} ${p.quantity}` : L("Out of stock", "স্টক শেষ")} color={p.quantity > 0 ? "#00BB77" : "#DA2F2F"} />
             {p.hidden ? <Pill label={L("Hidden", "লুকানো")} color="#B25E09" /> : null}
-            {p.orders ? <Pill label={`${p.orders} ${L("orders", "অর্ডার")}`} color="#5145CD" /> : null}
+            {p.orders ? <Pill label={`${p.orders} ${L("orders", "অর্ডার")}`} color="#009CFF" /> : null}
           </View>
         </View>
         {onPreview ? <PreviewIconBtn testID={`product-preview-${p.id}`} onPress={onPreview} busy={previewBusy} label={L("View as buyer", "ক্রেতার চোখে দেখুন")} /> : null}
@@ -161,7 +161,7 @@ function ProductsList() {
       {pv.error ? <ErrorBox text={pv.error} /> : null}
       {list.loading && !list.data ? <Loading /> : null}
       {list.data && !list.data.length ? <Empty icon="package" text={dq || cat || status ? L("No products match", "কোনো পণ্য মিলেনি") : L("No products yet", "এখনও কোনো পণ্য নেই")} /> : null}
-      {list.data?.length ? <Text style={{ color: "#7A8CA3", fontSize: 12, marginBottom: 8 }}>{list.data.length} {L("products", "টি পণ্য")}</Text> : null}
+      {list.data?.length ? <Text style={{ color: "#545454", fontSize: 12, marginBottom: 8 }}>{list.data.length} {L("products", "টি পণ্য")}</Text> : null}
       {(list.data || []).map((p) => (
         <ProductRow key={p.id} p={p} cats={cats.data} onPress={() => nav.push({ name: "product", id: p.id })} onPreview={() => pv.openProduct(p.id)} previewBusy={pv.busy === `p-${p.id}`} />
       ))}
@@ -205,9 +205,9 @@ function ShopsList() {
               <Text style={{ color: theme.text, fontWeight: "700", fontSize: 14.5 }} numberOfLines={1}>{s.name}</Text>
               <Text style={{ color: theme.textSecondary, fontSize: 12.5 }} numberOfLines={1}>{s.companyShop ? L("Company shop", "কোম্পানির দোকান") : s.ownerName || s.ownerEmail}{s.location ? ` · ${s.location}` : ""}</Text>
               <View style={{ flexDirection: "row", gap: 6, flexWrap: "wrap" }}>
-                <Pill label={statusLabel(s.status, L)} color={STATUS_COLOR[s.status] || "#7A8CA3"} />
-                <Pill label={`${s.products} ${L("products", "পণ্য")}`} color="#1F86DB" />
-                <Pill label={`${s.orders} ${L("orders", "অর্ডার")}`} color="#5145CD" />
+                <Pill label={statusLabel(s.status, L)} color={STATUS_COLOR[s.status] || "#545454"} />
+                <Pill label={`${s.products} ${L("products", "পণ্য")}`} color="#009CFF" />
+                <Pill label={`${s.orders} ${L("orders", "অর্ডার")}`} color="#009CFF" />
               </View>
             </View>
             <View style={{ alignItems: "flex-end", gap: 6 }}>
@@ -264,7 +264,7 @@ function CategoriesList() {
             <Pressable style={{ flex: 1, gap: 2 }} onPress={() => nav.push({ name: "categoryForm", id: c.id })}>
               <Text style={{ color: theme.text, fontWeight: "700", fontSize: 14.5 }} numberOfLines={1}>{c.nameEn} · {c.nameBn}</Text>
               <View style={{ flexDirection: "row", gap: 6 }}>
-                <Pill label={`${c.productCount ?? 0} ${L("products", "পণ্য")}`} color="#1F86DB" />
+                <Pill label={`${c.productCount ?? 0} ${L("products", "পণ্য")}`} color="#009CFF" />
                 {!c.active ? <Pill label={L("Hidden", "লুকানো")} color="#B25E09" /> : null}
               </View>
             </Pressable>
@@ -285,7 +285,7 @@ function CategoriesList() {
 }
 
 const ICONS = ["grid", "feather", "sun", "layers", "droplet", "tool", "package", "heart", "zap", "coffee", "anchor", "github", "truck", "shopping-bag", "box", "activity", "thermometer", "umbrella", "wind", "star"];
-const COLORS = ["#12B886", "#5145CD", "#12B886", "#B25E09", "#B25E09", "#E5485D", "#F472B6", "#5145CD", "#5145CD", "#6C63FF", "#1F86DB", "#B25E09", "#4A5568"];
+const COLORS = ["#00BB77", "#009CFF", "#00BB77", "#B25E09", "#B25E09", "#DA2F2F", "#FF4BB7", "#009CFF", "#009CFF", "#37B1FF", "#009CFF", "#B25E09", "#545454"];
 
 export function CategoryForm({ id }: { id?: string }) {
   const nav = useAdminNav();
@@ -293,7 +293,7 @@ export function CategoryForm({ id }: { id?: string }) {
   const L = useL();
   const cats = useCategories();
   const cur = cats.data?.find((c) => c.id === id);
-  const [f, setF] = useState({ nameEn: "", nameBn: "", icon: "grid", color: "#12B886", active: true });
+  const [f, setF] = useState({ nameEn: "", nameBn: "", icon: "grid", color: "#00BB77", active: true });
   const [moveTo, setMoveTo] = useState("");
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<string | null>(null);
@@ -398,9 +398,9 @@ export function ProductDetail({ id }: { id: string }) {
             <Text style={{ color: theme.text, fontWeight: "800", fontSize: 17 }}>{d.name}</Text>
             <Text style={{ color: theme.text, fontWeight: "700" }}>{taka(d.price)} / {d.unit || "kg"}</Text>
             <View style={{ flexDirection: "row", gap: 6, flexWrap: "wrap" }}>
-              <Pill label={d.hidden ? L("Hidden", "লুকানো") : L("Visible", "দেখা যাচ্ছে")} color={d.hidden ? "#B25E09" : "#00875A"} />
-              <Pill label={catName(cats.data, d.category, L)} color="#1F86DB" />
-              {d.featured ? <Pill label={L("Featured", "ফিচার্ড")} color="#5145CD" /> : null}
+              <Pill label={d.hidden ? L("Hidden", "লুকানো") : L("Visible", "দেখা যাচ্ছে")} color={d.hidden ? "#B25E09" : "#00BB77"} />
+              <Pill label={catName(cats.data, d.category, L)} color="#009CFF" />
+              {d.featured ? <Pill label={L("Featured", "ফিচার্ড")} color="#009CFF" /> : null}
             </View>
           </View>
         </View>
@@ -411,8 +411,8 @@ export function ProductDetail({ id }: { id: string }) {
         )}
       </Card>
       <View style={[st.grid, { marginBottom: 10 }]}>
-        <Stat label={L("In stock", "স্টকে")} value={d.quantity} icon="box" color={d.quantity > 0 ? "#00875A" : "#E5485D"} />
-        <Stat label={L("Sold", "বিক্রি")} value={d.sold || 0} icon="trending-up" color="#5145CD" />
+        <Stat label={L("In stock", "স্টকে")} value={d.quantity} icon="box" color={d.quantity > 0 ? "#00BB77" : "#DA2F2F"} />
+        <Stat label={L("Sold", "বিক্রি")} value={d.sold || 0} icon="trending-up" color="#009CFF" />
       </View>
       <Card>
         <KV k={L("Shop", "দোকান")} v={d.storeName || L("No shop", "দোকান নেই")} testID="product-open-shop" onPress={d.storeId ? () => nav.push({ name: "store", id: d.storeId }) : undefined} />
@@ -463,7 +463,7 @@ export function OrderRow({ o, productId }: { o: any; productId?: string }) {
         </View>
         <View style={{ alignItems: "flex-end", gap: 4 }}>
           <Text style={{ color: theme.text, fontWeight: "800" }}>{taka(o.total)}</Text>
-          <Pill label={statusLabel(o.status, L)} color={STATUS_COLOR[o.status] || "#7A8CA3"} />
+          <Pill label={statusLabel(o.status, L)} color={STATUS_COLOR[o.status] || "#545454"} />
         </View>
       </View>
     </Card>
@@ -527,7 +527,7 @@ export function StoreDetail({ id }: { id: string }) {
           <View style={{ flex: 1, gap: 4 }}>
             <Text style={{ color: theme.text, fontWeight: "800", fontSize: 17 }}>{d.name}</Text>
             {d.tagline ? <Text style={{ color: theme.textSecondary, fontSize: 13 }}>{d.tagline}</Text> : null}
-            <Pill label={statusLabel(d.status, L)} color={STATUS_COLOR[d.status] || "#7A8CA3"} />
+            <Pill label={statusLabel(d.status, L)} color={STATUS_COLOR[d.status] || "#545454"} />
           </View>
         </View>
         <View style={{ marginTop: 8 }}>
@@ -549,10 +549,10 @@ export function StoreDetail({ id }: { id: string }) {
         </View>
       </Card>
       <View style={[st.grid, { marginBottom: 10 }]}>
-        <Stat label={L("Products", "পণ্য")} value={d.products.length} icon="package" color="#1F86DB" onPress={() => setTab("products")} />
-        <Stat label={L("Orders", "অর্ডার")} value={d.orders.length} icon="shopping-bag" color="#5145CD" onPress={() => setTab("orders")} />
-        <Stat label={L("Customers", "ক্রেতা")} value={d.customers.length} icon="users" color="#5145CD" onPress={() => setTab("customers")} />
-        <Stat label={L("Revenue", "আয়")} value={taka(d.revenue)} icon="dollar-sign" color="#00875A" />
+        <Stat label={L("Products", "পণ্য")} value={d.products.length} icon="package" color="#009CFF" onPress={() => setTab("products")} />
+        <Stat label={L("Orders", "অর্ডার")} value={d.orders.length} icon="shopping-bag" color="#009CFF" onPress={() => setTab("orders")} />
+        <Stat label={L("Customers", "ক্রেতা")} value={d.customers.length} icon="users" color="#009CFF" onPress={() => setTab("customers")} />
+        <Stat label={L("Revenue", "আয়")} value={taka(d.revenue)} icon="dollar-sign" color="#00BB77" />
       </View>
       <ChipRow>
         <Chip testID="store-tab-products" label={`${L("Products", "পণ্য")} (${d.products.length})`} on={tab === "products"} onPress={() => setTab("products")} />

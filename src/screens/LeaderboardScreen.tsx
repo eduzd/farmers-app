@@ -41,7 +41,7 @@ const TABS = [
 const MOCK_LEADERBOARD: LeaderboardUser[] = [];
 
 const getRankBadge = (rank: number) => {
-  if (rank === 1) return { color: "#F5B700", icon: "award" as const };
+  if (rank === 1) return { color: "#F29A2E", icon: "award" as const };
   if (rank === 2) return { color: "#C0C0C0", icon: "award" as const };
   if (rank === 3) return { color: "#CD7F32", icon: "award" as const };
   return null;
@@ -127,7 +127,7 @@ export default function LeaderboardScreen() {
             {item.points.toLocaleString()}
           </ThemedText>
           <View style={styles.userBadges}>
-            <Feather name="award" size={12} color="#F5B700" />
+            <Feather name="award" size={12} color="#F29A2E" />
             <ThemedText style={[styles.userBadgeCount, { color: theme.textSecondary }]}>
               {item.badges}
             </ThemedText>
@@ -232,7 +232,7 @@ const styles = StyleSheet.create({
   topAvatarContainer: { position: "relative", marginBottom: Spacing.xs },
   topAvatarContainerFirst: { marginBottom: Spacing.sm },
   topAvatar: { width: 60, height: 60, borderRadius: 30, borderWidth: 3, borderColor: "#C0C0C0" },
-  topAvatarFirst: { width: 80, height: 80, borderRadius: 40, borderWidth: 4, borderColor: "#F5B700" },
+  topAvatarFirst: { width: 80, height: 80, borderRadius: 40, borderWidth: 4, borderColor: "#F29A2E" },
   rankBadge: {
     position: "absolute",
     bottom: -8,

@@ -78,7 +78,7 @@ export function VoiceRoomConnectCard() {
         <View style={{ flex: 1, minWidth: 0 }}>
           <ThemedText style={styles.title}>{bn ? "ভয়েস রুম" : "Voice rooms"}</ThemedText>
           <View style={styles.statusRow}>
-            {live ? <View style={[styles.dot, { backgroundColor: "#E5484D" }]} /> : null}
+            {live ? <View style={[styles.dot, { backgroundColor: "#DA2F2F" }]} /> : null}
             <ThemedText style={[styles.sub, { color: theme.textSecondary }]} numberOfLines={1}>
               {status}
             </ThemedText>

@@ -66,11 +66,11 @@ export function ReportsAdmin() {
       ) : rows.map((r) => (
         <Card key={r.id} testID={`report-${r.id}`}>
           <View style={[st.row, { gap: 8, flexWrap: "wrap" }]}>
-            <Pill icon="flag" label={r.reason || L("Report", "রিপোর্ট")} color="#E5485D" />
+            <Pill icon="flag" label={r.reason || L("Report", "রিপোর্ট")} color="#DA2F2F" />
             {Number(r.report_count) > 1 ? <Pill label={L(`${r.report_count} reports on this post`, `এই পোস্টে ${r.report_count}টি রিপোর্ট`)} color="#B25E09" /> : null}
             <Pill
               label={r.status === "open" ? L("Open", "খোলা") : r.status === "dismissed" ? L("Dismissed", "খারিজ") : L("Handled", "সমাধান হয়েছে")}
-              color={r.status === "open" ? "#E5485D" : "#12B886"}
+              color={r.status === "open" ? "#DA2F2F" : "#00BB77"}
             />
           </View>
           {r.post_excerpt ? (

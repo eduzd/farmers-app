@@ -11,7 +11,7 @@ import { CountBadge } from "@/components/CountBadge";
 import { HeadsetIcon } from "@/components/icons/HeadsetIcon";
 
 /** maya.net floating help button: mint square, 14px corners, thin white border, soft shadow. */
-export const MAYA_HELP_MINT = "#D8FFF2";
+export const MAYA_HELP_MINT = "#DEF6ED";
 
 /**
  * Support (Help chat) status shared by every Help button: how many admin replies the user
@@ -61,7 +61,7 @@ export function useSupportUnread(): [number, (n: number) => void] {
 
 /**
  * Floating Help button (bottom right): opens the Support chat. Shows how many admin replies are unread.
- * Looks like maya.net's "Need help?" button: a mint (#D8FFF2) rounded square (14px corners, 1px white
+ * Looks like maya.net's "Need help?" button: a mint (#DEF6ED) rounded square (14px corners, 1px white
  * border, 0 8px 16px rgba(0,0,0,.06) shadow) with a black-outline headset. Icon only, like Maya.
  * Maya's phone size: 50x50, 24px icon, 24px from the right. The app is at most 640px wide on the web
  * (lib/webFrame), so it never reaches Maya's 90px desktop size.

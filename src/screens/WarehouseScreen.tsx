@@ -93,13 +93,13 @@ export default function WarehouseScreen() {
                 <View
                   style={[
                     styles.typeIcon,
-                    { backgroundColor: warehouse.type === "cold" ? "#5145CD20" : "#12B88620" },
+                    { backgroundColor: warehouse.type === "cold" ? "#009CFF20" : "#00BB7720" },
                   ]}
                 >
                   <AppIcon
                     name={warehouse.type === "cold" ? "thermometer" : "box"}
                     size={24}
-                    color={warehouse.type === "cold" ? "#5145CD" : "#12B886"}
+                    color={warehouse.type === "cold" ? "#009CFF" : "#00BB77"}
                   />
                 </View>
                 <View style={styles.cardInfo}>
@@ -124,7 +124,7 @@ export default function WarehouseScreen() {
                 </View>
                 <View style={styles.capacityItem}>
                   <ThemedText style={[styles.capacityLabel, { color: theme.textSecondary }]}>খালি আছে</ThemedText>
-                  <ThemedText style={[styles.capacityValue, { color: "#12B886" }]}>{warehouse.available}</ThemedText>
+                  <ThemedText style={[styles.capacityValue, { color: "#00BB77" }]}>{warehouse.available}</ThemedText>
                 </View>
                 <View style={styles.capacityItem}>
                   <ThemedText style={[styles.capacityLabel, { color: theme.textSecondary }]}>মূল্য</ThemedText>

@@ -650,15 +650,15 @@ export default function PostDetailScreen() {
           <Pressable style={styles.iconActionButton} onPress={handleLike}>
             <View style={[
               styles.actionIconCircle,
-              isLiked && { backgroundColor: "#E5485D20" }
+              isLiked && { backgroundColor: "#DA2F2F20" }
             ]}>
               <Feather
                 name="heart"
                 size={18}
-                color={isLiked ? "#E5485D" : theme.textSecondary}
+                color={isLiked ? "#DA2F2F" : theme.textSecondary}
               />
             </View>
-            <ThemedText style={[styles.iconActionCount, { color: isLiked ? "#E5485D" : theme.textSecondary }]}>
+            <ThemedText style={[styles.iconActionCount, { color: isLiked ? "#DA2F2F" : theme.textSecondary }]}>
               {likesCount}
             </ThemedText>
           </Pressable>

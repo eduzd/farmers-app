@@ -200,7 +200,7 @@ export default function ProfileOptionsScreen() {
           ]}
           onPress={signOut}
         >
-          <Feather name="log-out" size={18} color="#E5485D" />
+          <Feather name="log-out" size={18} color="#DA2F2F" />
           <ThemedText style={[styles.logoutText, { color: theme.error }]}>{t("auth.signOut")}</ThemedText>
         </Pressable>
 

@@ -115,9 +115,9 @@ export default function EventsCalendarScreen() {
 
   const getTypeColor = (type: string) => {
     switch (type) {
-      case "মেলা": return "#5145CD";
-      case "প্রশিক্ষণ": return "#5145CD";
-      case "সেমিনার": return "#5145CD";
+      case "মেলা": return "#009CFF";
+      case "প্রশিক্ষণ": return "#009CFF";
+      case "সেমিনার": return "#009CFF";
       case "ওয়ার্কশপ": return "#B25E09";
       default: return theme.primary;
     }
@@ -179,7 +179,7 @@ export default function EventsCalendarScreen() {
               </ThemedText>
             </View>
             {item.isFree ? (
-              <View style={[styles.freeBadge, { backgroundColor: "#5145CD" }]}>
+              <View style={[styles.freeBadge, { backgroundColor: "#009CFF" }]}>
                 <ThemedText style={styles.freeText}>{t("events.free")}</ThemedText>
               </View>
             ) : null}
@@ -230,7 +230,7 @@ export default function EventsCalendarScreen() {
             <Pressable
               style={[
                 styles.registerButton,
-                { backgroundColor: item.registered ? "#5145CD" : theme.primary },
+                { backgroundColor: item.registered ? "#009CFF" : theme.primary },
               ]}
               onPress={() => handleRegister(item)}
             >

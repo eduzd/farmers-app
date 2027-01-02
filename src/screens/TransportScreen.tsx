@@ -106,9 +106,9 @@ export default function TransportScreen() {
             </View>
           </View>
           {item.available ? (
-            <View style={[styles.statusDot, { backgroundColor: "#5145CD" }]} />
+            <View style={[styles.statusDot, { backgroundColor: "#009CFF" }]} />
           ) : (
-            <View style={[styles.statusDot, { backgroundColor: "#E5485D" }]} />
+            <View style={[styles.statusDot, { backgroundColor: "#DA2F2F" }]} />
           )}
         </View>
 
@@ -145,7 +145,7 @@ export default function TransportScreen() {
             </ThemedText>
           </View>
           <View style={styles.ratingContainer}>
-            <Feather name="star" size={14} color="#FFB300" />
+            <Feather name="star" size={14} color="#F29A2E" />
             <ThemedText style={[styles.rating, { color: theme.text }]}>{item.rating}</ThemedText>
           </View>
         </View>

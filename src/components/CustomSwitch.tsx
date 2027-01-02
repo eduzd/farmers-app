@@ -50,7 +50,7 @@ export function CustomSwitch({
       tint.value,
       [0, 1],
       // off: Maya muted blue-grey (the old pale-green track was Farmers green); on: Maya green
-      ["#A9C2DC", "#12B886"]
+      ["#A7B0BE", "#00BB77"]
     );
     return { backgroundColor };
   });

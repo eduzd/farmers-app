@@ -68,11 +68,11 @@ export default function MainTabNavigator() {
       position: "absolute",
       backgroundColor: Platform.select({
         ios: "transparent",
-        android: theme.backgroundDefault,
-        web: theme.backgroundDefault,
+        android: theme.surfaceSecondary,
+        web: theme.surfaceSecondary,
       }),
-      borderTopWidth: StyleSheet.hairlineWidth,
-      borderTopColor: theme.divider,
+      // Sky & Ink bottom bar: surfaceContainerLow (#F9F9F9 / #121820), no top border.
+      borderTopWidth: 0,
       elevation: 0,
       height: TAB_BAR_HEIGHT + insets.bottom,
       paddingTop: 7,
@@ -87,16 +87,19 @@ export default function MainTabNavigator() {
         />
       ) : null,
     tabBarLabelStyle: {
-      fontFamily: FontFamily.semibold,
+      fontFamily: FontFamily.medium,
       fontSize: 12,
       marginTop: 3,
     },
   };
 
+  // Selected tab: primary at 14% behind the icon (the nav indicator pill).
+  const navIndicator = isDark ? "rgba(55, 177, 255, 0.14)" : "rgba(0, 156, 255, 0.14)";
+
   const renderIcon =
     (name: keyof typeof Feather.glyphMap) =>
     ({ color, focused }: { color: string; focused: boolean }) => (
-      <View style={[styles.iconPill, focused && { backgroundColor: theme.primarySoft }]}>
+      <View style={[styles.iconPill, focused && { backgroundColor: navIndicator }]}>
         <AppIcon name={name} size={TAB_ICON_SIZE} color={color} />
       </View>
     );
@@ -113,7 +116,7 @@ export default function MainTabNavigator() {
           title: t("nav.home"),
           headerShown: false,
           tabBarIcon: ({ color, focused }) => (
-            <View style={[styles.iconPill, focused && { backgroundColor: theme.primarySoft }]}>
+            <View style={[styles.iconPill, focused && { backgroundColor: navIndicator }]}>
               <HomeIcon size={TAB_ICON_SIZE} color={color} />
             </View>
           ),
@@ -151,7 +154,7 @@ export default function MainTabNavigator() {
           headerTitle: auroraTitle(t("chat.messages"), "tab"),
           tabBarButtonTestID: "tab-chats",
           tabBarIcon: ({ color, focused }) => (
-            <View style={[styles.iconPill, focused && { backgroundColor: theme.primarySoft }]}>
+            <View style={[styles.iconPill, focused && { backgroundColor: navIndicator }]}>
               <ChatIcon size={TAB_ICON_SIZE} color={color} />
               {/* Sits on the icon's top-right, inside the icon row, so it never touches the label. */}
               <CountBadge count={unreadMessages} style={styles.tabBadge} testID="tab-messages-badge" />
@@ -166,7 +169,7 @@ export default function MainTabNavigator() {
           title: t("nav.profile"),
           headerTitle: auroraTitle(t("nav.profile"), "tab"),
           tabBarIcon: ({ color, focused }) => (
-            <View style={[styles.iconPill, focused && { backgroundColor: theme.primarySoft }]}>
+            <View style={[styles.iconPill, focused && { backgroundColor: navIndicator }]}>
               <ProfileIcon size={TAB_ICON_SIZE} color={color} />
             </View>
           ),

@@ -115,11 +115,11 @@ export default function GovernmentSchemesScreen() {
   const getStatusColor = (status: string) => {
     switch (status) {
       case "active":
-        return "#5145CD";
+        return "#009CFF";
       case "upcoming":
         return "#B25E09";
       case "closed":
-        return "#E5485D";
+        return "#DA2F2F";
       default:
         return theme.textSecondary;
     }
@@ -171,7 +171,7 @@ export default function GovernmentSchemesScreen() {
           <ThemedText style={[styles.sectionLabel, { color: theme.text }]}>সুবিধাসমূহ:</ThemedText>
           {item.benefits.map((benefit, i) => (
             <View key={i} style={styles.benefitItem}>
-              <Feather name="check-circle" size={14} color="#5145CD" />
+              <Feather name="check-circle" size={14} color="#009CFF" />
               <ThemedText style={[styles.benefitText, { color: theme.text }]}>{benefit}</ThemedText>
             </View>
           ))}

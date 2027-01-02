@@ -97,7 +97,7 @@ export default function ToolsScreen() {
           <View
             style={[
               styles.badge,
-              { backgroundColor: tool.badgeColor || "#E5485D" },
+              { backgroundColor: tool.badgeColor || "#DA2F2F" },
             ]}
           >
             <ThemedText style={styles.badgeText}>{tool.badge}</ThemedText>
@@ -109,7 +109,7 @@ export default function ToolsScreen() {
 
   return (
     <LinearGradient
-      colors={isDark ? [theme.backgroundRoot, theme.backgroundRoot] : ["#F0F2F8", "#e9ecef"]}
+      colors={isDark ? [theme.backgroundRoot, theme.backgroundRoot] : ["#F9F9F9", "#e9ecef"]}
       style={styles.container}
     >
       <ScrollView
@@ -156,7 +156,7 @@ export default function ToolsScreen() {
           <>
             <View style={styles.categorySeparator}>
               <View style={[styles.separatorLine, { backgroundColor: theme.cardBorder }]} />
-              <ThemedText style={[styles.categoryLabel, { color: theme.textSecondary, backgroundColor: isDark ? theme.backgroundRoot : "#F0F2F8" }]}>
+              <ThemedText style={[styles.categoryLabel, { color: theme.textSecondary, backgroundColor: isDark ? theme.backgroundRoot : "#F9F9F9" }]}>
                 {isBn ? `অনুসন্ধান ফলাফল (${filteredTools.length})` : `Search Results (${filteredTools.length})`}
               </ThemedText>
               <View style={[styles.separatorLine, { backgroundColor: theme.cardBorder }]} />
@@ -180,7 +180,7 @@ export default function ToolsScreen() {
             <View key={category.id}>
               <View style={styles.categorySeparator}>
                 <View style={[styles.separatorLine, { backgroundColor: theme.cardBorder }]} />
-                <ThemedText style={[styles.categoryLabel, { color: theme.textSecondary, backgroundColor: isDark ? theme.backgroundRoot : "#F0F2F8" }]}>
+                <ThemedText style={[styles.categoryLabel, { color: theme.textSecondary, backgroundColor: isDark ? theme.backgroundRoot : "#F9F9F9" }]}>
                   {getCategoryTitle(category)}
                 </ThemedText>
                 <View style={[styles.separatorLine, { backgroundColor: theme.cardBorder }]} />

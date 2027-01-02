@@ -36,8 +36,8 @@ interface StoryItem {
 }
 
 const STORY_BACKGROUNDS = [
-  "#5145CD", "#5145CD", "#5145CD", "#B25E09", "#E5485D",
-  "#12B886", "#F472B6", "#5145CD", "#B25E09", "#795548",
+  "#009CFF", "#009CFF", "#009CFF", "#B25E09", "#DA2F2F",
+  "#00BB77", "#FF4BB7", "#009CFF", "#B25E09", "#795548",
 ];
 
 const MOCK_STORIES: Story[] = [];
@@ -321,7 +321,7 @@ const styles = StyleSheet.create({
     borderColor: "#ccc",
     padding: 2,
   },
-  storyUnreadRing: { borderColor: "#5145CD" },
+  storyUnreadRing: { borderColor: "#009CFF" },
   storyOwnRing: { borderColor: "#ddd", borderStyle: "dashed" },
   storyAvatar: { width: "100%", height: "100%", borderRadius: 30 },
   addBadge: {

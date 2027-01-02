@@ -56,11 +56,11 @@ export default function VideoCoursesScreen() {
   const getLevelColor = (level: string) => {
     switch (level) {
       case "beginner":
-        return "#5145CD";
+        return "#009CFF";
       case "intermediate":
         return "#B25E09";
       case "advanced":
-        return "#E5485D";
+        return "#DA2F2F";
       default:
         return theme.primary;
     }
@@ -101,7 +101,7 @@ export default function VideoCoursesScreen() {
             <ThemedText style={styles.durationText}>{item.duration}</ThemedText>
           </View>
           {item.isFree ? (
-            <View style={[styles.priceBadge, { backgroundColor: "#5145CD" }]}>
+            <View style={[styles.priceBadge, { backgroundColor: "#009CFF" }]}>
               <ThemedText style={styles.priceText}>ফ্রি</ThemedText>
             </View>
           ) : null}
@@ -142,7 +142,7 @@ export default function VideoCoursesScreen() {
 
           <View style={styles.statsRow}>
             <View style={styles.ratingContainer}>
-              <Feather name="star" size={14} color="#FFB300" />
+              <Feather name="star" size={14} color="#F29A2E" />
               <ThemedText style={[styles.rating, { color: theme.text }]}>{item.rating}</ThemedText>
             </View>
             <ThemedText style={[styles.students, { color: theme.textSecondary }]}>
@@ -226,8 +226,8 @@ export default function VideoCoursesScreen() {
                 কোর্স
               </ThemedText>
             </View>
-            <View style={[styles.statCard, { backgroundColor: "#5145CD" + "15" }]}>
-              <Feather name="users" size={24} color="#5145CD" />
+            <View style={[styles.statCard, { backgroundColor: "#009CFF" + "15" }]}>
+              <Feather name="users" size={24} color="#009CFF" />
               <ThemedText style={[styles.statValue, { color: theme.text }]}>
                 ১৩,৭৪০
               </ThemedText>

@@ -59,22 +59,22 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   button: {
-    backgroundColor: "#12B886",
+    backgroundColor: "#00BB77",
     justifyContent: "center",
     alignItems: "center",
-    shadowColor: "#12B886",
+    shadowColor: "#00BB77",
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.3,
     shadowRadius: 8,
     elevation: 4,
   },
   disabled: {
-    backgroundColor: "#7A8CA3",
+    backgroundColor: "#545454",
     shadowOpacity: 0,
   },
   label: {
     fontSize: 12,
-    color: "#7A8CA3",
+    color: "#545454",
     marginTop: 4,
   },
 });

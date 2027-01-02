@@ -111,12 +111,12 @@ export default function FarmToursScreen() {
             <Image source={{ uri: item.image }} style={styles.tourImage} contentFit="cover" />
             <LinearGradient colors={["transparent", "rgba(0,0,0,0.8)"]} style={styles.imageGradient} />
             {item.isVirtual ? (
-              <View style={[styles.virtualBadge, { backgroundColor: "#5145CD" }]}>
+              <View style={[styles.virtualBadge, { backgroundColor: "#009CFF" }]}>
                 <Feather name="monitor" size={10} color="#fff" />
                 <ThemedText style={styles.virtualText}>ভার্চুয়াল</ThemedText>
               </View>
             ) : (
-              <View style={[styles.virtualBadge, { backgroundColor: "#5145CD" }]}>
+              <View style={[styles.virtualBadge, { backgroundColor: "#009CFF" }]}>
                 <Feather name="map-pin" size={10} color="#fff" />
                 <ThemedText style={styles.virtualText}>সশরীর</ThemedText>
               </View>
@@ -168,13 +168,13 @@ export default function FarmToursScreen() {
             <View style={styles.footer}>
               <View>
                 <ThemedText style={[styles.priceLabel, { color: theme.textSecondary }]}>রেজিস্ট্রেশন ফি</ThemedText>
-                <ThemedText style={[styles.price, { color: item.price === 0 ? "#5145CD" : theme.text }]}>
+                <ThemedText style={[styles.price, { color: item.price === 0 ? "#009CFF" : theme.text }]}>
                   {item.price === 0 ? "ফ্রি" : `৳${item.price}`}
                 </ThemedText>
               </View>
               <View style={styles.registrationInfo}>
-                <View style={[styles.spotsContainer, { backgroundColor: isFull ? "#E5485D15" : "#5145CD15" }]}>
-                  <ThemedText style={[styles.spotsText, { color: isFull ? "#E5485D" : "#5145CD" }]}>
+                <View style={[styles.spotsContainer, { backgroundColor: isFull ? "#DA2F2F15" : "#009CFF15" }]}>
+                  <ThemedText style={[styles.spotsText, { color: isFull ? "#DA2F2F" : "#009CFF" }]}>
                     {isFull ? "পূর্ণ" : `${spotsLeft}টি সিট বাকি`}
                   </ThemedText>
                 </View>

@@ -22,9 +22,9 @@ interface InsuranceResult {
 }
 
 const INSURANCE_TYPES = [
-  { id: "crop", name: "ফসল বীমা", rate: 2, subsidy: 50, icon: "sun", color: "#5145CD" },
-  { id: "livestock", name: "গবাদি পশু বীমা", rate: 3, subsidy: 40, icon: "heart", color: "#E5485D" },
-  { id: "fishery", name: "মাছ চাষ বীমা", rate: 2.5, subsidy: 45, icon: "droplet", color: "#5145CD" },
+  { id: "crop", name: "ফসল বীমা", rate: 2, subsidy: 50, icon: "sun", color: "#009CFF" },
+  { id: "livestock", name: "গবাদি পশু বীমা", rate: 3, subsidy: 40, icon: "heart", color: "#DA2F2F" },
+  { id: "fishery", name: "মাছ চাষ বীমা", rate: 2.5, subsidy: 45, icon: "droplet", color: "#009CFF" },
   { id: "poultry", name: "হাঁস-মুরগি বীমা", rate: 3.5, subsidy: 35, icon: "feather", color: "#B25E09" },
 ];
 
@@ -85,8 +85,8 @@ export default function InsuranceCalculatorScreen() {
       showsVerticalScrollIndicator={false}
     >
       <Animated.View entering={FadeIn} style={styles.header}>
-        <View style={[styles.iconContainer, { backgroundColor: "#5145CD" + "20" }]}>
-          <Feather name="shield" size={32} color="#5145CD" />
+        <View style={[styles.iconContainer, { backgroundColor: "#009CFF" + "20" }]}>
+          <Feather name="shield" size={32} color="#009CFF" />
         </View>
         <ThemedText style={[styles.title, { color: theme.text }]}>{tr("কৃষি বীমা ক্যালকুলেটর")}</ThemedText>
         <ThemedText style={[styles.subtitle, { color: theme.textSecondary }]}>
@@ -192,9 +192,9 @@ export default function InsuranceCalculatorScreen() {
                 ৳{result.coverage.toLocaleString()}
               </ThemedText>
             </View>
-            <View style={[styles.resultCard, { backgroundColor: "#5145CD" + "15" }]}>
+            <View style={[styles.resultCard, { backgroundColor: "#009CFF" + "15" }]}>
               <ThemedText style={[styles.resultLabel, { color: theme.textSecondary }]}>{tr("সরকারি ভর্তুকি")}</ThemedText>
-              <ThemedText style={[styles.resultValue, { color: "#5145CD" }]}>
+              <ThemedText style={[styles.resultValue, { color: "#009CFF" }]}>
                 ৳{result.govtSubsidy.toLocaleString()}
               </ThemedText>
             </View>
@@ -209,7 +209,7 @@ export default function InsuranceCalculatorScreen() {
             </View>
             <View style={styles.mainResultRow}>
               <ThemedText style={[styles.mainResultLabel, { color: theme.text }]}>{tr("সরকারি ভর্তুকি")}</ThemedText>
-              <ThemedText style={[styles.mainResultValue, { color: "#5145CD" }]}>
+              <ThemedText style={[styles.mainResultValue, { color: "#009CFF" }]}>
                 - ৳{result.govtSubsidy.toLocaleString()}
               </ThemedText>
             </View>

@@ -77,17 +77,17 @@ function CountdownTimer({ endsAt, theme }: { endsAt: Date; theme: any }) {
 
   return (
     <View style={styles.timerContainer}>
-      <View style={[styles.timerBox, { backgroundColor: isUrgent ? "#E5485D" : theme.primary }]}>
+      <View style={[styles.timerBox, { backgroundColor: isUrgent ? "#DA2F2F" : theme.primary }]}>
         <ThemedText style={styles.timerText}>{pad(timeLeft.hours)}</ThemedText>
         <ThemedText style={styles.timerLabel}>{tr("ঘণ্টা")}</ThemedText>
       </View>
       <ThemedText style={[styles.timerSeparator, { color: theme.text }]}>:</ThemedText>
-      <View style={[styles.timerBox, { backgroundColor: isUrgent ? "#E5485D" : theme.primary }]}>
+      <View style={[styles.timerBox, { backgroundColor: isUrgent ? "#DA2F2F" : theme.primary }]}>
         <ThemedText style={styles.timerText}>{pad(timeLeft.minutes)}</ThemedText>
         <ThemedText style={styles.timerLabel}>{tr("মিনিট")}</ThemedText>
       </View>
       <ThemedText style={[styles.timerSeparator, { color: theme.text }]}>:</ThemedText>
-      <View style={[styles.timerBox, { backgroundColor: isUrgent ? "#E5485D" : theme.primary }]}>
+      <View style={[styles.timerBox, { backgroundColor: isUrgent ? "#DA2F2F" : theme.primary }]}>
         <ThemedText style={styles.timerText}>{pad(timeLeft.seconds)}</ThemedText>
         <ThemedText style={styles.timerLabel}>{tr("সেকেন্ড")}</ThemedText>
       </View>
@@ -432,7 +432,7 @@ const styles = StyleSheet.create({
     left: Spacing.md,
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: "#E5485D",
+    backgroundColor: "#DA2F2F",
     paddingHorizontal: Spacing.sm,
     paddingVertical: 4,
     borderRadius: BorderRadius.md,

@@ -37,11 +37,11 @@ interface VendorOrder {
 
 const STATUS_CONFIG: Record<string, { label: string; color: string; bgColor: string }> = {
   pending: { label: "অপেক্ষমান", color: "#B25E09", bgColor: "#B25E0915" },
-  confirmed: { label: "নিশ্চিত", color: "#5145CD", bgColor: "#5145CD15" },
-  processing: { label: "প্রক্রিয়াধীন", color: "#5145CD", bgColor: "#5145CD15" },
-  shipped: { label: "শিপ করা হয়েছে", color: "#6C63FF", bgColor: "#6C63FF15" },
-  delivered: { label: "ডেলিভারি সম্পন্ন", color: "#12B886", bgColor: "#12B88615" },
-  cancelled: { label: "বাতিল", color: "#E5485D", bgColor: "#E5485D15" },
+  confirmed: { label: "নিশ্চিত", color: "#009CFF", bgColor: "#009CFF15" },
+  processing: { label: "প্রক্রিয়াধীন", color: "#009CFF", bgColor: "#009CFF15" },
+  shipped: { label: "শিপ করা হয়েছে", color: "#37B1FF", bgColor: "#37B1FF15" },
+  delivered: { label: "ডেলিভারি সম্পন্ন", color: "#00BB77", bgColor: "#00BB7715" },
+  cancelled: { label: "বাতিল", color: "#DA2F2F", bgColor: "#DA2F2F15" },
 };
 
 const FILTER_TABS = [
@@ -196,17 +196,17 @@ export default function CompanyOrdersScreen() {
             </ThemedText>
             <ThemedText style={[styles.statLabel, { color: "#B25E09" }]}>অপেক্ষমান</ThemedText>
           </View>
-          <View style={[styles.statItem, { backgroundColor: "#5145CD15" }]}>
-            <ThemedText style={[styles.statValue, { color: "#5145CD" }]}>
+          <View style={[styles.statItem, { backgroundColor: "#009CFF15" }]}>
+            <ThemedText style={[styles.statValue, { color: "#009CFF" }]}>
               {orders.filter((o) => o.status === "confirmed" || o.status === "processing").length}
             </ThemedText>
-            <ThemedText style={[styles.statLabel, { color: "#5145CD" }]}>প্রক্রিয়াধীন</ThemedText>
+            <ThemedText style={[styles.statLabel, { color: "#009CFF" }]}>প্রক্রিয়াধীন</ThemedText>
           </View>
-          <View style={[styles.statItem, { backgroundColor: "#12B88615" }]}>
-            <ThemedText style={[styles.statValue, { color: "#12B886" }]}>
+          <View style={[styles.statItem, { backgroundColor: "#00BB7715" }]}>
+            <ThemedText style={[styles.statValue, { color: "#00BB77" }]}>
               {orders.filter((o) => o.status === "delivered").length}
             </ThemedText>
-            <ThemedText style={[styles.statLabel, { color: "#12B886" }]}>সম্পন্ন</ThemedText>
+            <ThemedText style={[styles.statLabel, { color: "#00BB77" }]}>সম্পন্ন</ThemedText>
           </View>
         </View>
       </View>
@@ -371,7 +371,7 @@ export default function CompanyOrdersScreen() {
                           </Pressable>
                           {order.status === "pending" ? (
                             <Pressable
-                              style={[styles.modalActionButton, { backgroundColor: "#E5485D" }]}
+                              style={[styles.modalActionButton, { backgroundColor: "#DA2F2F" }]}
                               onPress={() => {
                                 handleUpdateStatus(order.id, "cancelled");
                                 setShowOrderModal(false);

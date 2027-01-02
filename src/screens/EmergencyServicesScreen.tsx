@@ -29,9 +29,9 @@ interface EmergencyContact {
 }
 
 const EMERGENCY_CONTACTS: EmergencyContact[] = [
-  { id: "2", name: "কৃষি হটলাইন", category: "কৃষি পরামর্শ", phone: "১৬১২৩", location: "সারাদেশ", available: "২৪/৭", icon: "phone", color: "#5145CD" },
-  { id: "5", name: "ফায়ার সার্ভিস", category: "অগ্নিকাণ্ড", phone: "৯৯৯", location: "সারাদেশ", available: "২৪/৭", icon: "zap", color: "#F472B6" },
-  { id: "6", name: "আবহাওয়া সতর্কতা", category: "আবহাওয়া", phone: "১০৯০", location: "সারাদেশ", available: "২৪/৭", icon: "cloud", color: "#12B886" },
+  { id: "2", name: "কৃষি হটলাইন", category: "কৃষি পরামর্শ", phone: "১৬১২৩", location: "সারাদেশ", available: "২৪/৭", icon: "phone", color: "#009CFF" },
+  { id: "5", name: "ফায়ার সার্ভিস", category: "অগ্নিকাণ্ড", phone: "৯৯৯", location: "সারাদেশ", available: "২৪/৭", icon: "zap", color: "#FF4BB7" },
+  { id: "6", name: "আবহাওয়া সতর্কতা", category: "আবহাওয়া", phone: "১০৯০", location: "সারাদেশ", available: "২৪/৭", icon: "cloud", color: "#00BB77" },
 ];
 
 const QUICK_TIPS = [
@@ -66,8 +66,8 @@ export default function EmergencyServicesScreen() {
       showsVerticalScrollIndicator={false}
     >
       <Animated.View entering={FadeIn} style={styles.header}>
-        <View style={[styles.iconContainer, { backgroundColor: "#E5485D" + "20" }]}>
-          <Feather name="phone-call" size={32} color="#E5485D" />
+        <View style={[styles.iconContainer, { backgroundColor: "#DA2F2F" + "20" }]}>
+          <Feather name="phone-call" size={32} color="#DA2F2F" />
         </View>
         <ThemedText style={[styles.title, { color: theme.text }]}>জরুরি সেবা</ThemedText>
         <ThemedText style={[styles.subtitle, { color: theme.textSecondary }]}>
@@ -98,8 +98,8 @@ export default function EmergencyServicesScreen() {
                   <ThemedText style={[styles.metaText, { color: theme.textSecondary }]}>
                     {contact.location}
                   </ThemedText>
-                  <View style={[styles.availableBadge, { backgroundColor: "#5145CD" + "20" }]}>
-                    <ThemedText style={[styles.availableText, { color: "#5145CD" }]}>
+                  <View style={[styles.availableBadge, { backgroundColor: "#009CFF" + "20" }]}>
+                    <ThemedText style={[styles.availableText, { color: "#009CFF" }]}>
                       {contact.available}
                     </ThemedText>
                   </View>

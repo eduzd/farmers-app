@@ -52,11 +52,11 @@ export default function InventoryScreen() {
   const getStatusColor = (status: string) => {
     switch (status) {
       case "in_stock":
-        return "#5145CD";
+        return "#009CFF";
       case "low_stock":
         return "#B25E09";
       case "out_of_stock":
-        return "#E5485D";
+        return "#DA2F2F";
       default:
         return theme.textSecondary;
     }
@@ -245,8 +245,8 @@ export default function InventoryScreen() {
               <ThemedText style={[styles.statValue, { color: theme.text }]}>{lowStockCount}</ThemedText>
               <ThemedText style={[styles.statLabel, { color: theme.textSecondary }]}>কম স্টক</ThemedText>
             </View>
-            <View style={[styles.statCard, { backgroundColor: "#E5485D" + "15" }]}>
-              <Feather name="x-circle" size={22} color="#E5485D" />
+            <View style={[styles.statCard, { backgroundColor: "#DA2F2F" + "15" }]}>
+              <Feather name="x-circle" size={22} color="#DA2F2F" />
               <ThemedText style={[styles.statValue, { color: theme.text }]}>{outOfStockCount}</ThemedText>
               <ThemedText style={[styles.statLabel, { color: theme.textSecondary }]}>স্টক নেই</ThemedText>
             </View>

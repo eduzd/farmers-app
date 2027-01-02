@@ -496,25 +496,25 @@ export default function AdminDashboardScreen() {
               title={language === "bn" ? "মোট ব্যবহারকারী" : "Total Users"}
               value={stats?.totalUsers || 0}
               icon="users"
-              iconColor="#5145CD"
+              iconColor="#009CFF"
             />
             <StatCard
               title={language === "bn" ? "সক্রিয় (২৪ঘ)" : "Active (24h)"}
               value={stats?.activeUsers24h || 0}
               icon="activity"
-              iconColor="#12B886"
+              iconColor="#00BB77"
             />
             <StatCard
               title={language === "bn" ? "মোট পোস্ট" : "Total Posts"}
               value={stats?.totalPosts || 0}
               icon="file-text"
-              iconColor="#5145CD"
+              iconColor="#009CFF"
             />
             <StatCard
               title={language === "bn" ? "রিপোর্ট" : "Reports"}
               value={stats?.openReports || 0}
               icon="flag"
-              iconColor="#E5485D"
+              iconColor="#DA2F2F"
             />
           </>
         )}
@@ -526,7 +526,7 @@ export default function AdminDashboardScreen() {
       >
         <View style={styles.toggleRow}>
           <View style={styles.toggleInfo}>
-            <Feather name="tool" size={18} color={appSettings?.maintenanceMode ? "#E5485D" : theme.textSecondary} />
+            <Feather name="tool" size={18} color={appSettings?.maintenanceMode ? "#DA2F2F" : theme.textSecondary} />
             <ThemedText style={{ color: theme.text, marginLeft: Spacing.sm }}>
               {language === "bn" ? "মেইনটেনেন্স মোড" : "Maintenance Mode"}
             </ThemedText>
@@ -534,8 +534,8 @@ export default function AdminDashboardScreen() {
           <Switch
             value={appSettings?.maintenanceMode || false}
             onValueChange={handleToggleMaintenance}
-            trackColor={{ false: theme.divider, true: "#E5485D50" }}
-            thumbColor={appSettings?.maintenanceMode ? "#E5485D" : theme.textSecondary}
+            trackColor={{ false: theme.divider, true: "#DA2F2F50" }}
+            thumbColor={appSettings?.maintenanceMode ? "#DA2F2F" : theme.textSecondary}
           />
         </View>
       </AdminCard>
@@ -614,11 +614,11 @@ export default function AdminDashboardScreen() {
                     {item.name || item.email.split("@")[0]}
                   </ThemedText>
                   {item.verified && (
-                    <Feather name="check-circle" size={14} color="#12B886" style={{ marginLeft: 4 }} />
+                    <Feather name="check-circle" size={14} color="#00BB77" style={{ marginLeft: 4 }} />
                   )}
                   {item.isSuperAdmin && (
-                    <View style={[styles.adminBadge, { backgroundColor: "#E5485D20" }]}>
-                      <ThemedText style={{ color: "#E5485D", fontSize: 10 }}>Admin</ThemedText>
+                    <View style={[styles.adminBadge, { backgroundColor: "#DA2F2F20" }]}>
+                      <ThemedText style={{ color: "#DA2F2F", fontSize: 10 }}>Admin</ThemedText>
                     </View>
                   )}
                 </View>
@@ -635,13 +635,13 @@ export default function AdminDashboardScreen() {
               </Pressable>
               {!item.isSuperAdmin && (
                 <Pressable
-                  style={[styles.actionButton, { backgroundColor: item.status === "banned" ? "#12B88620" : "#E5485D20" }]}
+                  style={[styles.actionButton, { backgroundColor: item.status === "banned" ? "#00BB7720" : "#DA2F2F20" }]}
                   onPress={() => {
                     setConfirmModal({
                       visible: true,
                       title: item.status === "banned" ? "আনব্যান করুন" : "ব্যান করুন",
                       message: `আপনি কি ${item.name || item.email} কে ${item.status === "banned" ? "আনব্যান" : "ব্যান"} করতে চান?`,
-                      confirmColor: item.status === "banned" ? "#12B886" : "#E5485D",
+                      confirmColor: item.status === "banned" ? "#00BB77" : "#DA2F2F",
                       onConfirm: () => {
                         handleBanUser(item.id, item.status === "banned" ? "unban" : "ban");
                         setConfirmModal({ ...confirmModal, visible: false });
@@ -652,7 +652,7 @@ export default function AdminDashboardScreen() {
                   <AppIcon
                     name={item.status === "banned" ? "user-check" : "user-x"}
                     size={16}
-                    color={item.status === "banned" ? "#12B886" : "#E5485D"}
+                    color={item.status === "banned" ? "#00BB77" : "#DA2F2F"}
                   />
                 </Pressable>
               )}
@@ -732,7 +732,7 @@ export default function AdminDashboardScreen() {
                 <AppIcon
                   name={announcement.type === "info" ? "info" : announcement.type === "warning" ? "alert-triangle" : "check-circle"}
                   size={16}
-                  color={announcement.type === "info" ? "#5145CD" : announcement.type === "warning" ? "#B25E09" : "#12B886"}
+                  color={announcement.type === "info" ? "#009CFF" : announcement.type === "warning" ? "#B25E09" : "#00BB77"}
                 />
                 <ThemedText style={{ color: theme.text, fontWeight: "500", marginLeft: Spacing.sm, flex: 1 }}>
                   {announcement.title}
@@ -811,8 +811,8 @@ export default function AdminDashboardScreen() {
           <Switch
             value={appSettings?.maintenanceMode || false}
             onValueChange={handleToggleMaintenance}
-            trackColor={{ false: theme.divider, true: "#E5485D50" }}
-            thumbColor={appSettings?.maintenanceMode ? "#E5485D" : theme.textSecondary}
+            trackColor={{ false: theme.divider, true: "#DA2F2F50" }}
+            thumbColor={appSettings?.maintenanceMode ? "#DA2F2F" : theme.textSecondary}
           />
         </View>
 
@@ -891,10 +891,10 @@ export default function AdminDashboardScreen() {
               <Pressable
                 onPress={() => deletePost(item.id)}
                 hitSlop={8}
-                style={{ padding: 8, borderRadius: 8, backgroundColor: "#E5485D15", marginLeft: 8 }}
+                style={{ padding: 8, borderRadius: 8, backgroundColor: "#DA2F2F15", marginLeft: 8 }}
                 accessibilityLabel="Delete post"
               >
-                <Feather name="trash-2" size={18} color="#E5485D" />
+                <Feather name="trash-2" size={18} color="#DA2F2F" />
               </Pressable>
             </View>
           )}
@@ -905,10 +905,10 @@ export default function AdminDashboardScreen() {
 
   const bn = language === "bn";
   const SERIES: { key: "users" | "posts" | "orders" | "products"; label: string; color: string }[] = [
-    { key: "users", label: bn ? "নতুন ব্যবহারকারী" : "New users", color: "#5145CD" },
-    { key: "posts", label: bn ? "নতুন পোস্ট" : "New posts", color: "#12B886" },
+    { key: "users", label: bn ? "নতুন ব্যবহারকারী" : "New users", color: "#009CFF" },
+    { key: "posts", label: bn ? "নতুন পোস্ট" : "New posts", color: "#00BB77" },
     { key: "orders", label: bn ? "অর্ডার" : "Orders", color: "#B25E09" },
-    { key: "products", label: bn ? "নতুন পণ্য" : "New products", color: "#5145CD" },
+    { key: "products", label: bn ? "নতুন পণ্য" : "New products", color: "#009CFF" },
   ];
 
   const renderBarChart = (key: "users" | "posts" | "orders" | "products", label: string, color: string) => {
@@ -1016,7 +1016,7 @@ export default function AdminDashboardScreen() {
             title={bn ? "বাজারের পণ্য" : "Market listings"}
             value={analytics?.totals?.products ?? 0}
             icon="package"
-            iconColor="#5145CD"
+            iconColor="#009CFF"
           />
         </View>
       </AdminCard>

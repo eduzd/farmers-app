@@ -43,12 +43,12 @@ interface Level {
 }
 
 const LEVELS: Level[] = [
-  { level: 1, name: "নতুন কৃষক", minPoints: 0, maxPoints: 100, color: "#7A8CA3" },
-  { level: 2, name: "উদীয়মান কৃষক", minPoints: 100, maxPoints: 300, color: "#5145CD" },
-  { level: 3, name: "অভিজ্ঞ কৃষক", minPoints: 300, maxPoints: 600, color: "#5145CD" },
-  { level: 4, name: "মাস্টার কৃষক", minPoints: 600, maxPoints: 1000, color: "#5145CD" },
+  { level: 1, name: "নতুন কৃষক", minPoints: 0, maxPoints: 100, color: "#545454" },
+  { level: 2, name: "উদীয়মান কৃষক", minPoints: 100, maxPoints: 300, color: "#009CFF" },
+  { level: 3, name: "অভিজ্ঞ কৃষক", minPoints: 300, maxPoints: 600, color: "#009CFF" },
+  { level: 4, name: "মাস্টার কৃষক", minPoints: 600, maxPoints: 1000, color: "#009CFF" },
   { level: 5, name: "কৃষি গুরু", minPoints: 1000, maxPoints: 2000, color: "#B25E09" },
-  { level: 6, name: "কৃষি সম্রাট", minPoints: 2000, maxPoints: 999999, color: "#F5B700" },
+  { level: 6, name: "কৃষি সম্রাট", minPoints: 2000, maxPoints: 999999, color: "#F29A2E" },
 ];
 
 const BADGES: Badge[] = [
@@ -57,7 +57,7 @@ const BADGES: Badge[] = [
     name: "প্রথম পোস্ট",
     description: "কমিউনিটিতে প্রথম পোস্ট করুন",
     icon: "edit-3",
-    color: "#5145CD",
+    color: "#009CFF",
     earned: true,
     earnedAt: "১০ দিন আগে",
     requirement: "১টি পোস্ট করুন",
@@ -68,7 +68,7 @@ const BADGES: Badge[] = [
     name: "সক্রিয় সদস্য",
     description: "৭ দিন পরপর অ্যাপ ব্যবহার করুন",
     icon: "calendar",
-    color: "#5145CD",
+    color: "#009CFF",
     earned: true,
     earnedAt: "৫ দিন আগে",
     requirement: "৭ দিন পরপর লগইন",
@@ -79,7 +79,7 @@ const BADGES: Badge[] = [
     name: "জনপ্রিয় পোস্টার",
     description: "একটি পোস্টে ৫০+ লাইক পান",
     icon: "heart",
-    color: "#F472B6",
+    color: "#FF4BB7",
     earned: false,
     progress: 68,
     requirement: "৫০ লাইক পান",
@@ -101,7 +101,7 @@ const BADGES: Badge[] = [
     name: "বিশ্বস্ত ক্রেতা",
     description: "৫টি অর্ডার সম্পন্ন করুন",
     icon: "shopping-bag",
-    color: "#5145CD",
+    color: "#009CFF",
     earned: false,
     progress: 40,
     requirement: "৫টি অর্ডার করুন",
@@ -112,7 +112,7 @@ const BADGES: Badge[] = [
     name: "সেলার স্টার",
     description: "প্রথম পণ্য বিক্রি করুন",
     icon: "star",
-    color: "#F5B700",
+    color: "#F29A2E",
     earned: false,
     progress: 0,
     requirement: "১টি বিক্রি করুন",
@@ -123,7 +123,7 @@ const BADGES: Badge[] = [
     name: "ফটোগ্রাফার",
     description: "১০টি ছবি সহ পোস্ট করুন",
     icon: "camera",
-    color: "#12B886",
+    color: "#00BB77",
     earned: true,
     earnedAt: "১ সপ্তাহ আগে",
     requirement: "১০টি ছবি পোস্ট করুন",
@@ -134,7 +134,7 @@ const BADGES: Badge[] = [
     name: "নেটওয়ার্কার",
     description: "৫০ জন ফলো করুন",
     icon: "users",
-    color: "#5145CD",
+    color: "#009CFF",
     earned: false,
     progress: 56,
     requirement: "৫০ জন ফলো করুন",
@@ -145,7 +145,7 @@ const BADGES: Badge[] = [
     name: "AI এক্সপ্লোরার",
     description: "AI টুলস ১০ বার ব্যবহার করুন",
     icon: "cpu",
-    color: "#5145CD",
+    color: "#009CFF",
     earned: true,
     earnedAt: "৩ দিন আগে",
     requirement: "১০ বার AI ব্যবহার",
@@ -322,7 +322,7 @@ export default function BadgesScreen() {
           </ThemedText>
         </View>
         <View style={[styles.statCard, { backgroundColor: theme.card }]}>
-          <ThemedText style={[styles.statNumber, { color: "#5145CD" }]}>
+          <ThemedText style={[styles.statNumber, { color: "#009CFF" }]}>
             {BADGES.length}
           </ThemedText>
           <ThemedText style={[styles.statLabel, { color: theme.textSecondary }]}>

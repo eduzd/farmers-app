@@ -145,7 +145,7 @@ export default function RecipeFinderScreen() {
                 style={styles.recipeGradient}
               >
                 <View style={styles.ratingBadge}>
-                  <Feather name="star" size={12} color="#F5B700" />
+                  <Feather name="star" size={12} color="#F29A2E" />
                   <ThemedText style={styles.ratingText}>{recipe.rating}</ThemedText>
                 </View>
               </LinearGradient>
@@ -162,10 +162,10 @@ export default function RecipeFinderScreen() {
                       {
                         backgroundColor:
                           recipe.difficulty === "সহজ"
-                            ? "#12B88620"
+                            ? "#00BB7720"
                             : recipe.difficulty === "মাঝারি"
                             ? "#B25E0920"
-                            : "#E5485D20",
+                            : "#DA2F2F20",
                       },
                     ]}
                   >
@@ -175,10 +175,10 @@ export default function RecipeFinderScreen() {
                         {
                           color:
                             recipe.difficulty === "সহজ"
-                              ? "#12B886"
+                              ? "#00BB77"
                               : recipe.difficulty === "মাঝারি"
                               ? "#B25E09"
-                              : "#E5485D",
+                              : "#DA2F2F",
                         },
                       ]}
                     >

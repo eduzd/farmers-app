@@ -26,7 +26,7 @@ const camel = (k: string) => k.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
 export function ThinIcon({
   name,
   size = 20,
-  color = "#171A2B",
+  color = "#202936",
   style,
   testID,
   strokeWidth = MAYA_ICON_STROKE,

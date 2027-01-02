@@ -100,7 +100,7 @@ export default function ReferralScreen() {
             {new Date(item.referredAt).toLocaleDateString(isBn ? "bn-BD" : "en-US")}
           </ThemedText>
         </View>
-        <View style={[styles.pointsBadge, { backgroundColor: item.status === "completed" ? "#5145CD" : theme.primary }]}>
+        <View style={[styles.pointsBadge, { backgroundColor: item.status === "completed" ? "#009CFF" : theme.primary }]}>
           <ThemedText style={styles.pointsBadgeText}>
             +{item.pointsEarned}
           </ThemedText>
@@ -111,7 +111,7 @@ export default function ReferralScreen() {
 
   const renderLeaderboardItem = ({ item, index }: { item: ReturnType<typeof getLeaderboard>[0]; index: number }) => {
     const isTop3 = index < 3;
-    const rankColors = ["#F5B700", "#C0C0C0", "#CD7F32"];
+    const rankColors = ["#F29A2E", "#C0C0C0", "#CD7F32"];
     
     return (
       <Animated.View entering={FadeInUp.delay(index * 50)}>
@@ -152,7 +152,7 @@ export default function ReferralScreen() {
       >
         <Animated.View entering={FadeIn}>
           <LinearGradient
-            colors={[theme.primary, "#5145CD"]}
+            colors={[theme.primary, "#009CFF"]}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 1 }}
             style={styles.heroCard}
@@ -340,7 +340,7 @@ export default function ReferralScreen() {
                       </ThemedText>
                     </View>
                     {isUnlocked ? (
-                      <Feather name="check-circle" size={20} color="#5145CD" />
+                      <Feather name="check-circle" size={20} color="#009CFF" />
                     ) : (
                       <Feather name="lock" size={20} color={theme.textSecondary} />
                     )}
@@ -494,7 +494,7 @@ const styles = StyleSheet.create({
   },
   progressFill: {
     height: "100%",
-    backgroundColor: "#F5B700",
+    backgroundColor: "#F29A2E",
     borderRadius: 4,
   },
   progressText: {

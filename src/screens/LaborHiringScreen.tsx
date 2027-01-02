@@ -74,7 +74,7 @@ export default function LaborHiringScreen() {
             </View>
             <View style={styles.statsRow}>
               <View style={styles.ratingContainer}>
-                <Feather name="star" size={12} color="#FFB300" />
+                <Feather name="star" size={12} color="#F29A2E" />
                 <ThemedText style={[styles.rating, { color: theme.text }]}>{item.rating}</ThemedText>
               </View>
               <ThemedText style={[styles.jobs, { color: theme.textSecondary }]}>
@@ -83,11 +83,11 @@ export default function LaborHiringScreen() {
             </View>
           </View>
           {item.available ? (
-            <View style={[styles.availableBadge, { backgroundColor: "#5145CD" }]}>
+            <View style={[styles.availableBadge, { backgroundColor: "#009CFF" }]}>
               <ThemedText style={styles.availableText}>উপলব্ধ</ThemedText>
             </View>
           ) : (
-            <View style={[styles.availableBadge, { backgroundColor: "#E5485D" }]}>
+            <View style={[styles.availableBadge, { backgroundColor: "#DA2F2F" }]}>
               <ThemedText style={styles.availableText}>ব্যস্ত</ThemedText>
             </View>
           )}

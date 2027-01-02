@@ -191,7 +191,7 @@ export default function StoreViewScreen() {
           key={star}
           name="star"
           size={14}
-          color={star <= rating ? "#F5B700" : theme.textSecondary + "40"}
+          color={star <= rating ? "#F29A2E" : theme.textSecondary + "40"}
         />
       ))}
     </View>
@@ -211,8 +211,8 @@ export default function StoreViewScreen() {
           ৳{item.price.toLocaleString()}/{item.unit}
         </ThemedText>
         <View style={styles.productMeta}>
-          <View style={[styles.stockBadge, { backgroundColor: item.quantity > 0 ? "#12B88615" : "#E5485D15" }]}>
-            <ThemedText style={[styles.stockText, { color: item.quantity > 0 ? "#12B886" : "#E5485D" }]}>
+          <View style={[styles.stockBadge, { backgroundColor: item.quantity > 0 ? "#00BB7715" : "#DA2F2F15" }]}>
+            <ThemedText style={[styles.stockText, { color: item.quantity > 0 ? "#00BB77" : "#DA2F2F" }]}>
               {item.quantity > 0 ? "স্টকে আছে" : "স্টক আউট"}
             </ThemedText>
           </View>
@@ -331,7 +331,7 @@ export default function StoreViewScreen() {
               </ThemedText>
               <View style={styles.storeMetaRow}>
                 <View style={styles.storeMetaItem}>
-                  <AppIcon name="star" size={14} color="#F5B700" />
+                  <AppIcon name="star" size={14} color="#F29A2E" />
                   <ThemedText style={styles.storeMetaText}>
                     {company.rating.toFixed(1)} ({company.reviewsCount})
                   </ThemedText>
@@ -525,8 +525,8 @@ export default function StoreViewScreen() {
             <View style={[styles.aboutCard, { backgroundColor: theme.card, borderColor: theme.cardBorder }]}>
               <ThemedText type="h4" style={styles.aboutTitle}>{tr("স্টোর পলিসি")}</ThemedText>
               <View style={styles.policyItem}>
-                <View style={[styles.policyIcon, { backgroundColor: "#12B88620" }]}>
-                  <AppIcon name="refresh-cw" size={16} color="#12B886" />
+                <View style={[styles.policyIcon, { backgroundColor: "#00BB7720" }]}>
+                  <AppIcon name="refresh-cw" size={16} color="#00BB77" />
                 </View>
                 <View style={styles.policyInfo}>
                   <ThemedText style={styles.policyLabel}>{tr("রিটার্ন পলিসি")}</ThemedText>
@@ -536,7 +536,7 @@ export default function StoreViewScreen() {
                 </View>
               </View>
               <View style={styles.policyItem}>
-                <View style={[styles.policyIcon, { backgroundColor: "#5145CD20" }]}>
+                <View style={[styles.policyIcon, { backgroundColor: "#009CFF20" }]}>
                   <AppIcon name="truck" size={16} color="#37B1FF" />
                 </View>
                 <View style={styles.policyInfo}>
@@ -690,7 +690,7 @@ const styles = StyleSheet.create({
     position: "absolute",
     top: -4,
     right: -4,
-    backgroundColor: "#E5485D",
+    backgroundColor: "#DA2F2F",
     minWidth: 18,
     height: 18,
     borderRadius: 9,

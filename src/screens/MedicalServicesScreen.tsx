@@ -30,7 +30,7 @@ const DOCTORS: any[] = [];
 const DISCUSSIONS: any[] = [];
 
 const EMERGENCY = [
-  { title: "জরুরি হটলাইন", number: "999", icon: "phone-call", color: "#E5485D" },
+  { title: "জরুরি হটলাইন", number: "999", icon: "phone-call", color: "#DA2F2F" },
   { title: "অ্যাম্বুলেন্স", number: "199", icon: "truck", color: "#B25E09" },
 ];
 
@@ -50,7 +50,7 @@ export default function MedicalServicesScreen() {
   return (
     <View style={[styles.container, { backgroundColor: theme.backgroundRoot }]}>
       <LinearGradient
-        colors={isDark ? ["#7f1d1d", "#171A2B"] : ["#fee2e2", "#ffffff"]}
+        colors={isDark ? ["#7f1d1d", "#202936"] : ["#FAE4E4", "#ffffff"]}
         style={styles.headerGradient}
       >
         <View style={styles.emergencyRow}>
@@ -147,16 +147,16 @@ export default function MedicalServicesScreen() {
               <Animated.View key={doctor.id} entering={FadeInUp.delay(index * 80).duration(400)}>
                 <View style={[styles.doctorCard, { backgroundColor: theme.card, borderColor: theme.cardBorder }]}>
                   <View style={styles.doctorHeader}>
-                    <View style={[styles.doctorAvatar, { backgroundColor: "#E5485D" }]}>
+                    <View style={[styles.doctorAvatar, { backgroundColor: "#DA2F2F" }]}>
                       <ThemedText style={styles.doctorInitials}>{doctor.name.charAt(3)}</ThemedText>
                     </View>
                     <View style={styles.doctorInfo}>
                       <View style={styles.doctorNameRow}>
                         <ThemedText style={[styles.doctorName, { color: theme.text }]}>{doctor.name}</ThemedText>
                         {doctor.available ? (
-                          <View style={[styles.availableBadge, { backgroundColor: "#12B88620" }]}>
-                            <View style={[styles.availableDot, { backgroundColor: "#12B886" }]} />
-                            <ThemedText style={[styles.availableText, { color: "#12B886" }]}>অনলাইন</ThemedText>
+                          <View style={[styles.availableBadge, { backgroundColor: "#00BB7720" }]}>
+                            <View style={[styles.availableDot, { backgroundColor: "#00BB77" }]} />
+                            <ThemedText style={[styles.availableText, { color: "#00BB77" }]}>অনলাইন</ThemedText>
                           </View>
                         ) : null}
                       </View>

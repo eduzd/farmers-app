@@ -105,7 +105,7 @@ export default function NearbyFarmersScreen() {
         </View>
 
         <View style={styles.ratingRow}>
-          <Feather name="star" size={14} color="#F5B700" />
+          <Feather name="star" size={14} color="#F29A2E" />
           <ThemedText style={[styles.ratingText, { color: theme.text }]}>
             {item.rating}
           </ThemedText>
@@ -170,19 +170,19 @@ export default function NearbyFarmersScreen() {
               <View
                 style={[
                   styles.openBadge,
-                  { backgroundColor: item.openNow ? "#5145CD15" : "#E5485D15" },
+                  { backgroundColor: item.openNow ? "#009CFF15" : "#DA2F2F15" },
                 ]}
               >
                 <View
                   style={[
                     styles.openDot,
-                    { backgroundColor: item.openNow ? "#5145CD" : "#E5485D" },
+                    { backgroundColor: item.openNow ? "#009CFF" : "#DA2F2F" },
                   ]}
                 />
                 <ThemedText
                   style={[
                     styles.openText,
-                    { color: item.openNow ? "#5145CD" : "#E5485D" },
+                    { color: item.openNow ? "#009CFF" : "#DA2F2F" },
                   ]}
                 >
                   {item.openNow ? "খোলা" : "বন্ধ"}
@@ -209,7 +209,7 @@ export default function NearbyFarmersScreen() {
         </View>
 
         <View style={styles.ratingRow}>
-          <Feather name="star" size={14} color="#F5B700" />
+          <Feather name="star" size={14} color="#F29A2E" />
           <ThemedText style={[styles.ratingText, { color: theme.text }]}>
             {item.rating}
           </ThemedText>

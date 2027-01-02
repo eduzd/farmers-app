@@ -20,19 +20,19 @@ export interface ProfileBadge {
 }
 
 export const PROFILE_BADGES: Record<string, ProfileBadge> = {
-  expert: { icon: "school", color: "#5145CD", label: "Farming expert", labelBn: "কৃষি বিশেষজ্ঞ", shape: "square" },
+  expert: { icon: "school", color: "#009CFF", label: "Farming expert", labelBn: "কৃষি বিশেষজ্ঞ", shape: "square" },
   crops: { icon: "rice", color: "#B25E09", label: "Crops farming", labelBn: "ফসল চাষ", shape: "circle" },
   vegetables: { icon: "carrot", color: "#B25E09", label: "Vegetables", labelBn: "সবজি চাষ", shape: "circle" },
-  fruits: { icon: "food-apple", color: "#E5485D", label: "Fruits", labelBn: "ফল চাষ", shape: "circle" },
-  dairy: { icon: "cow", color: "#5145CD", label: "Dairy farming", labelBn: "দুগ্ধ খামার", shape: "circle" },
-  poultry: { icon: "egg", color: "#F472B6", label: "Poultry", labelBn: "পোল্ট্রি", shape: "circle" },
-  fish: { icon: "fish", color: "#6C63FF", label: "Fish farming", labelBn: "মৎস্য চাষ", shape: "circle" },
+  fruits: { icon: "food-apple", color: "#DA2F2F", label: "Fruits", labelBn: "ফল চাষ", shape: "circle" },
+  dairy: { icon: "cow", color: "#009CFF", label: "Dairy farming", labelBn: "দুগ্ধ খামার", shape: "circle" },
+  poultry: { icon: "egg", color: "#FF4BB7", label: "Poultry", labelBn: "পোল্ট্রি", shape: "circle" },
+  fish: { icon: "fish", color: "#37B1FF", label: "Fish farming", labelBn: "মৎস্য চাষ", shape: "circle" },
   livestock: { icon: "sheep", color: "#B25E09", label: "Livestock", labelBn: "পশুপালন", shape: "circle" },
-  organic: { icon: "leaf", color: "#12B886", label: "Organic farming", labelBn: "জৈব চাষ", shape: "circle" },
-  mixed: { icon: "barn", color: "#5145CD", label: "Mixed farming", labelBn: "মিশ্র চাষ", shape: "circle" },
-  farmer: { icon: "sprout", color: "#171A2B", label: "Farmer", labelBn: "কৃষক", shape: "circle" },
-  buyer: { icon: "cart", color: "#12B886", label: "Buyer", labelBn: "ক্রেতা", shape: "square" },
-  company: { icon: "office-building", color: "#4A5568", label: "Company", labelBn: "প্রতিষ্ঠান", shape: "square" },
+  organic: { icon: "leaf", color: "#00BB77", label: "Organic farming", labelBn: "জৈব চাষ", shape: "circle" },
+  mixed: { icon: "barn", color: "#009CFF", label: "Mixed farming", labelBn: "মিশ্র চাষ", shape: "circle" },
+  farmer: { icon: "sprout", color: "#202936", label: "Farmer", labelBn: "কৃষক", shape: "circle" },
+  buyer: { icon: "cart", color: "#00BB77", label: "Buyer", labelBn: "ক্রেতা", shape: "square" },
+  company: { icon: "office-building", color: "#545454", label: "Company", labelBn: "প্রতিষ্ঠান", shape: "square" },
 };
 
 /** Badge key for a user: an expert shows the expert badge, otherwise the farming category, otherwise the role. */

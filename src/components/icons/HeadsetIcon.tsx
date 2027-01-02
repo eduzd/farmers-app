@@ -5,8 +5,8 @@ import Svg, { Path } from "react-native-svg";
 type Props = { size?: number; color?: string; fill?: string; style?: StyleProp<ViewStyle> | any; testID?: string };
 
 // Support headset, drawn like the floating "Need help?" button on maya.net: black outline,
-// ear cups filled with Maya mint (#D8FFF2), a mic arm curling down from the right cup.
-export function HeadsetIcon({ size = 24, color = "#000000", fill = "#D8FFF2", style, testID }: Props) {
+// ear cups filled with Maya mint (#DEF6ED), a mic arm curling down from the right cup.
+export function HeadsetIcon({ size = 24, color = "#000000", fill = "#DEF6ED", style, testID }: Props) {
   return (
     <Svg width={size} height={size} viewBox="0 0 30 30" fill="none" style={style} testID={testID}>
       <Path

@@ -69,7 +69,7 @@ export function CalculateHomeScreen() {
           title={t('bepariCalculator', lang)}
           subtitle={L('বিক্রি হিসাব, ওজন, দাম নির্ধারণ', 'Sales, weight and pricing')}
           icon="dollar-sign"
-          iconColor="#12B886"
+          iconColor="#00BB77"
           onPress={() => navigation.navigate('CalculateBepari')}
           onLongPress={handleLongPress}
         />
@@ -78,7 +78,7 @@ export function CalculateHomeScreen() {
           title={t('aratCalculator', lang)}
           subtitle={L('আড়ত কমিশন, ফি, ট্যাক্স হিসাব', 'Commission, fees and tax')}
           icon="percent"
-          iconColor="#5145CD"
+          iconColor="#009CFF"
           onPress={() => navigation.navigate('CalculateArat')}
         />
 
@@ -104,7 +104,7 @@ export function CalculateHomeScreen() {
           title={t('ledger', lang)}
           subtitle={L('বেপারী/পাইকার হিসাব, বাকি', 'Trader accounts and dues')}
           icon="book"
-          iconColor="#5145CD"
+          iconColor="#009CFF"
           onPress={() => navigation.navigate('CalculateLedger')}
         />
 
@@ -114,7 +114,7 @@ export function CalculateHomeScreen() {
           title={t('history', lang)}
           subtitle={L('সব হিসাব দেখুন', 'See all records')}
           icon="clock"
-          iconColor="#F472B6"
+          iconColor="#FF4BB7"
           onPress={() => navigation.navigate('CalculateHistory')}
         />
 
@@ -122,7 +122,7 @@ export function CalculateHomeScreen() {
           title={t('monthlySummary', lang)}
           subtitle={L('মাসিক সারাংশ ও রিপোর্ট', 'Monthly summary and reports')}
           icon="bar-chart-2"
-          iconColor="#6C63FF"
+          iconColor="#37B1FF"
           onPress={() => navigation.navigate('CalculateMonthlySummary')}
         />
 
@@ -132,7 +132,7 @@ export function CalculateHomeScreen() {
           title={t('settings', lang)}
           subtitle={L('মূল্য নির্ধারণ, ব্যাকআপ', 'Rates and backup')}
           icon="settings"
-          iconColor="#7A8CA3"
+          iconColor="#545454"
           onPress={() => navigation.navigate('CalculateSettings')}
         />
       </ScrollView>

@@ -399,7 +399,7 @@ export default function CommunityScreen() {
       icon: "heart",
       title: isBn ? "কল্যাণ সমিতি" : "Welfare Association",
       subtitle: isBn ? "সদস্য হন, সুবিধা পান" : "Join and get member benefits",
-      colors: ["#171A2B", "#5145CD"],
+      colors: ["#202936", "#009CFF"],
       onPress: () => navigation.navigate("WelfareAssociation"),
     },
     {
@@ -407,7 +407,7 @@ export default function CommunityScreen() {
       icon: "globe",
       title: isBn ? "আন্তর্জাতিক মৎস্য সম্মেলন" : "International Fish Summit",
       subtitle: isBn ? "প্রদর্শনী, বক্তা ও নিবন্ধন" : "Expo, speakers and registration",
-      colors: ["#5145CD", "#12B886"],
+      colors: ["#009CFF", "#00BB77"],
       onPress: () => navigation.navigate("InternationalFishSummit"),
     },
     {
@@ -576,7 +576,7 @@ export default function CommunityScreen() {
               {f.cta === undefined || f.cta ? (
                 <View style={styles.featureCta}>
                   <ThemedText style={styles.featureCtaText} numberOfLines={1}>{f.cta || (isBn ? "দেখুন" : "Open")}</ThemedText>
-                  {f.onPress ? <Feather name="arrow-right" size={14} color="#171A2B" /> : null}
+                  {f.onPress ? <Feather name="arrow-right" size={14} color="#202936" /> : null}
                 </View>
               ) : null}
             </LinearGradient>
@@ -1115,7 +1115,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 6,
   },
-  featureCtaText: { color: "#171A2B", fontSize: 12, lineHeight: 16, fontFamily: FontFamily.bold },
+  featureCtaText: { color: "#202936", fontSize: 12, lineHeight: 16, fontFamily: FontFamily.bold },
   featureImage: {
     position: "absolute",
     right: Spacing.lg,

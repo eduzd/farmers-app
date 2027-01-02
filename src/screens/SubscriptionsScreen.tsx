@@ -23,9 +23,9 @@ import { useI18n } from "@/lib/i18n";
 import { AppIcon } from "@/components/icons/AppIcon";
 const getStatusConfig = (status: Subscription["status"]) => {
   const configs: Record<string, { color: string; labelBn: string; labelEn: string; icon: string }> = {
-    active: { color: "#5145CD", labelBn: "সক্রিয়", labelEn: "Active", icon: "check-circle" },
+    active: { color: "#009CFF", labelBn: "সক্রিয়", labelEn: "Active", icon: "check-circle" },
     paused: { color: "#B25E09", labelBn: "বিরতি", labelEn: "Paused", icon: "pause-circle" },
-    cancelled: { color: "#7A8CA3", labelBn: "বাতিল", labelEn: "Cancelled", icon: "x-circle" },
+    cancelled: { color: "#545454", labelBn: "বাতিল", labelEn: "Cancelled", icon: "x-circle" },
   };
   return configs[status] || configs.active;
 };
@@ -216,11 +216,11 @@ export default function SubscriptionsScreen() {
                 </Pressable>
               )}
               <Pressable
-                style={[styles.actionButton, { backgroundColor: "#E5485D15" }]}
+                style={[styles.actionButton, { backgroundColor: "#DA2F2F15" }]}
                 onPress={() => handleCancel(sub)}
               >
-                <Feather name="x" size={16} color="#E5485D" />
-                <ThemedText style={[styles.actionText, { color: "#E5485D" }]}>
+                <Feather name="x" size={16} color="#DA2F2F" />
+                <ThemedText style={[styles.actionText, { color: "#DA2F2F" }]}>
                   {isBn ? "বাতিল" : "Cancel"}
                 </ThemedText>
               </Pressable>

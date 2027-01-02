@@ -69,11 +69,11 @@ export default function ContractFarmingScreen() {
                     <View
                       style={[
                         styles.statusBadge,
-                        { backgroundColor: contract.status === "active" ? "#12B88620" : "#B25E0920" },
+                        { backgroundColor: contract.status === "active" ? "#00BB7720" : "#B25E0920" },
                       ]}
                     >
                       <ThemedText
-                        style={[styles.statusText, { color: contract.status === "active" ? "#12B886" : "#B25E09" }]}
+                        style={[styles.statusText, { color: contract.status === "active" ? "#00BB77" : "#B25E09" }]}
                       >
                         {contract.status === "active" ? "চলমান" : "অপেক্ষমান"}
                       </ThemedText>
@@ -102,7 +102,7 @@ export default function ContractFarmingScreen() {
                     <View style={styles.termsList}>
                       {contract.terms.map((term: string, i: number) => (
                         <View key={i} style={styles.termItem}>
-                          <Feather name="check" size={14} color="#12B886" />
+                          <Feather name="check" size={14} color="#00BB77" />
                           <ThemedText style={[styles.termText, { color: theme.text }]}>{term}</ThemedText>
                         </View>
                       ))}
@@ -137,8 +137,8 @@ export default function ContractFarmingScreen() {
                       <ThemedText style={[styles.companyName, { color: theme.text }]}>{contract.company}</ThemedText>
                       <ThemedText style={[styles.cropName, { color: theme.primary }]}>{contract.crop}</ThemedText>
                     </View>
-                    <View style={[styles.priceBadge, { backgroundColor: "#12B88620" }]}>
-                      <ThemedText style={[styles.priceText, { color: "#12B886" }]}>{contract.price}</ThemedText>
+                    <View style={[styles.priceBadge, { backgroundColor: "#00BB7720" }]}>
+                      <ThemedText style={[styles.priceText, { color: "#00BB77" }]}>{contract.price}</ThemedText>
                     </View>
                   </View>
 

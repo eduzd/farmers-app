@@ -217,7 +217,7 @@ export function SettingsScreen() {
           title={t('exportData', lang)}
           subtitle="JSON ফরম্যাটে সব ডাটা এক্সপোর্ট করুন"
           icon="download"
-          iconColor="#12B886"
+          iconColor="#00BB77"
           onPress={handleExportBackup}
         />
 
@@ -225,7 +225,7 @@ export function SettingsScreen() {
           title={t('importData', lang)}
           subtitle="JSON ব্যাকআপ থেকে ডাটা ইমপোর্ট করুন"
           icon="upload"
-          iconColor="#5145CD"
+          iconColor="#009CFF"
           onPress={handleImportBackup}
         />
 

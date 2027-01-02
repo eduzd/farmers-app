@@ -267,7 +267,7 @@ function FloatingRoomBubble({ session }: { session: VoiceRoomSession }) {
             onPress={toggleMic}
             disabled={!onStageMe}
             hitSlop={8}
-            style={[styles.micBtn, { backgroundColor: onStageMe ? (muted ? "#E5484D" : "#FFFFFF") : "#FFFFFF" }]}
+            style={[styles.micBtn, { backgroundColor: onStageMe ? (muted ? "#DA2F2F" : "#FFFFFF") : "#FFFFFF" }]}
             accessibilityLabel={onStageMe ? (muted ? L("Unmute", "আনমিউট") : L("Mute", "মিউট")) : L("Listening", "শুনছেন")}
             testID="vr-bubble-mic"
           >
@@ -300,7 +300,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: 3,
-    backgroundColor: "#E5484D",
+    backgroundColor: "#DA2F2F",
     borderRadius: 999,
     paddingHorizontal: 6,
     paddingVertical: 1,

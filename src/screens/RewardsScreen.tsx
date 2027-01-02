@@ -61,10 +61,10 @@ const EARN_METHODS = [
 
 const getCategoryConfig = (category: string) => {
   const configs: Record<string, { color: string; icon: keyof typeof Feather.glyphMap }> = {
-    discount: { color: "#5145CD", icon: "percent" },
+    discount: { color: "#009CFF", icon: "percent" },
     product: { color: "#B25E09", icon: "package" },
-    service: { color: "#5145CD", icon: "headphones" },
-    premium: { color: "#5145CD", icon: "award" },
+    service: { color: "#009CFF", icon: "headphones" },
+    premium: { color: "#009CFF", icon: "award" },
   };
   return configs[category] || configs.discount;
 };
@@ -97,7 +97,7 @@ export default function RewardsScreen() {
               <ThemedText style={styles.pointsValue}>{USER_POINTS.toLocaleString()}</ThemedText>
             </View>
             <View style={styles.levelBadge}>
-              <Feather name="award" size={20} color="#F5B700" />
+              <Feather name="award" size={20} color="#F29A2E" />
               <ThemedText style={styles.levelText}>{USER_LEVEL}</ThemedText>
             </View>
           </View>
@@ -161,7 +161,7 @@ export default function RewardsScreen() {
                     </ThemedText>
                     <View style={styles.rewardFooter}>
                       <View style={styles.pointsCostContainer}>
-                        <Feather name="star" size={14} color="#F5B700" />
+                        <Feather name="star" size={14} color="#F29A2E" />
                         <ThemedText style={[styles.pointsCost, { color: theme.text }]}>
                           {reward.pointsCost}
                         </ThemedText>
@@ -196,8 +196,8 @@ export default function RewardsScreen() {
                     <AppIcon name={method.icon} size={20} color={theme.primary} />
                   </View>
                   <ThemedText style={[styles.earnAction, { color: theme.text }]}>{method.action}</ThemedText>
-                  <View style={[styles.earnPoints, { backgroundColor: "#5145CD15" }]}>
-                    <ThemedText style={[styles.earnPointsText, { color: "#5145CD" }]}>{method.points}</ThemedText>
+                  <View style={[styles.earnPoints, { backgroundColor: "#009CFF15" }]}>
+                    <ThemedText style={[styles.earnPointsText, { color: "#009CFF" }]}>{method.points}</ThemedText>
                   </View>
                 </View>
               </Animated.View>
@@ -210,11 +210,11 @@ export default function RewardsScreen() {
             {ACTIVITIES.map((activity, index) => (
               <Animated.View key={activity.id} entering={FadeInUp.delay(150 + index * 50)}>
                 <View style={[styles.activityItem, { backgroundColor: theme.card, borderColor: theme.cardBorder }]}>
-                  <View style={[styles.activityIcon, { backgroundColor: activity.type === "earn" ? "#5145CD15" : "#E5485D15" }]}>
+                  <View style={[styles.activityIcon, { backgroundColor: activity.type === "earn" ? "#009CFF15" : "#DA2F2F15" }]}>
                     <AppIcon
                       name={activity.type === "earn" ? "plus" : "minus"}
                       size={16}
-                      color={activity.type === "earn" ? "#5145CD" : "#E5485D"}
+                      color={activity.type === "earn" ? "#009CFF" : "#DA2F2F"}
                     />
                   </View>
                   <View style={styles.activityInfo}>
@@ -224,7 +224,7 @@ export default function RewardsScreen() {
                     </ThemedText>
                   </View>
                   <ThemedText
-                    style={[styles.activityPoints, { color: activity.type === "earn" ? "#5145CD" : "#E5485D" }]}
+                    style={[styles.activityPoints, { color: activity.type === "earn" ? "#009CFF" : "#DA2F2F" }]}
                   >
                     {activity.type === "earn" ? "+" : ""}{activity.points}
                   </ThemedText>

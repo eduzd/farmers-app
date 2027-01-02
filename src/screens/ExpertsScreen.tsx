@@ -168,7 +168,7 @@ export default function ExpertsScreen() {
           </ThemedText>
         </View>
         <View style={styles.statItem}>
-          <Feather name="star" size={14} color="#F5B700" />
+          <Feather name="star" size={14} color="#F29A2E" />
           <ThemedText style={[styles.statText, { color: theme.textSecondary }]}>
             {item.rating}
           </ThemedText>
@@ -374,11 +374,11 @@ const styles = StyleSheet.create({
     width: 8,
     height: 8,
     borderRadius: 4,
-    backgroundColor: "#12B886",
+    backgroundColor: "#00BB77",
   },
   availableText: {
     fontSize: 12,
-    color: "#12B886",
+    color: "#00BB77",
     fontWeight: "500",
   },
   specialty: {

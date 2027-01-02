@@ -63,7 +63,7 @@ export default function SeedFinderScreen() {
             <ThemedText style={styles.cropText}>{item.crop}</ThemedText>
           </View>
           {item.certified ? (
-            <View style={[styles.certifiedBadge, { backgroundColor: "#5145CD" }]}>
+            <View style={[styles.certifiedBadge, { backgroundColor: "#009CFF" }]}>
               <Feather name="check-circle" size={12} color="#fff" />
               <ThemedText style={styles.certifiedText}>সনদপ্রাপ্ত</ThemedText>
             </View>
@@ -96,7 +96,7 @@ export default function SeedFinderScreen() {
 
           <View style={styles.footerRow}>
             <View style={styles.ratingContainer}>
-              <Feather name="star" size={14} color="#FFB300" />
+              <Feather name="star" size={14} color="#F29A2E" />
               <ThemedText style={[styles.rating, { color: theme.text }]}>{item.rating}</ThemedText>
             </View>
             <ThemedText style={[styles.price, { color: theme.primary }]}>৳{item.price}/কেজি</ThemedText>

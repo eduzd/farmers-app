@@ -74,7 +74,7 @@ export default function FeaturedFarmersScreen() {
         <LinearGradient colors={["transparent", "rgba(0,0,0,0.9)"]} style={styles.coverGradient} />
         
         <View style={styles.featuredBadge}>
-          <Feather name="award" size={12} color="#F5B700" />
+          <Feather name="award" size={12} color="#F29A2E" />
           <ThemedText style={styles.featuredBadgeText}>{item.featuredFor}</ThemedText>
         </View>
 
@@ -89,7 +89,7 @@ export default function FeaturedFarmersScreen() {
               </View>
             </View>
             <View style={styles.ratingBadge}>
-              <Feather name="star" size={12} color="#F5B700" />
+              <Feather name="star" size={12} color="#F29A2E" />
               <ThemedText style={styles.ratingText}>{item.rating}</ThemedText>
             </View>
           </View>
@@ -120,7 +120,7 @@ export default function FeaturedFarmersScreen() {
               style={[styles.followButton, item.isFollowing && styles.followingButton]}
               onPress={() => handleFollow(item.id)}
             >
-              <ThemedText style={[styles.followButtonText, item.isFollowing && { color: "#5145CD" }]}>
+              <ThemedText style={[styles.followButtonText, item.isFollowing && { color: "#009CFF" }]}>
                 {item.isFollowing ? "ফলো করছেন" : "ফলো করুন"}
               </ThemedText>
             </Pressable>
@@ -140,9 +140,9 @@ export default function FeaturedFarmersScreen() {
         <View style={styles.risingInfo}>
           <ThemedText style={[styles.risingName, { color: theme.text }]}>{item.name}</ThemedText>
           <ThemedText style={[styles.risingSpecialty, { color: theme.textSecondary }]}>{item.specialty}</ThemedText>
-          <View style={[styles.risingBadge, { backgroundColor: "#5145CD15" }]}>
-            <Feather name="trending-up" size={10} color="#5145CD" />
-            <ThemedText style={[styles.risingBadgeText, { color: "#5145CD" }]}>{item.featuredFor}</ThemedText>
+          <View style={[styles.risingBadge, { backgroundColor: "#009CFF15" }]}>
+            <Feather name="trending-up" size={10} color="#009CFF" />
+            <ThemedText style={[styles.risingBadgeText, { color: "#009CFF" }]}>{item.featuredFor}</ThemedText>
           </View>
         </View>
         <Pressable
@@ -177,7 +177,7 @@ export default function FeaturedFarmersScreen() {
         <View style={styles.risingSection}>
           <View style={styles.sectionHeader}>
             <View style={styles.sectionTitleRow}>
-              <Feather name="trending-up" size={18} color="#5145CD" />
+              <Feather name="trending-up" size={18} color="#009CFF" />
               <ThemedText style={[styles.sectionTitle, { color: theme.text }]}>উদীয়মান তারকা</ThemedText>
             </View>
             <ThemedText style={[styles.sectionSubtitle, { color: theme.textSecondary }]}>
@@ -216,7 +216,7 @@ const styles = StyleSheet.create({
   coverImage: { width: "100%", height: "100%", position: "absolute" },
   coverGradient: { position: "absolute", bottom: 0, left: 0, right: 0, height: "70%" },
   featuredBadge: { position: "absolute", top: Spacing.md, left: Spacing.md, flexDirection: "row", alignItems: "center", backgroundColor: "rgba(0,0,0,0.6)", paddingHorizontal: Spacing.sm, paddingVertical: 4, borderRadius: BorderRadius.full, gap: 4 },
-  featuredBadgeText: { color: "#F5B700", fontSize: 11, fontWeight: "600" },
+  featuredBadgeText: { color: "#F29A2E", fontSize: 11, fontWeight: "600" },
   featuredContent: { position: "absolute", bottom: 0, left: 0, right: 0, padding: Spacing.md },
   avatarRow: { flexDirection: "row", alignItems: "center", marginBottom: Spacing.sm },
   featuredAvatar: { width: 50, height: 50, borderRadius: 25, borderWidth: 2, borderColor: "#fff" },
@@ -226,7 +226,7 @@ const styles = StyleSheet.create({
   locationText: { color: "rgba(255,255,255,0.8)", fontSize: 12 },
   ratingBadge: { flexDirection: "row", alignItems: "center", backgroundColor: "rgba(0,0,0,0.4)", paddingHorizontal: Spacing.sm, paddingVertical: 4, borderRadius: BorderRadius.full, gap: 4 },
   ratingText: { color: "#fff", fontSize: 12, fontWeight: "600" },
-  specialty: { color: "#5145CD", fontSize: 13, fontWeight: "500", marginBottom: 4 },
+  specialty: { color: "#009CFF", fontSize: 13, fontWeight: "500", marginBottom: 4 },
   story: { color: "rgba(255,255,255,0.9)", fontSize: 13, lineHeight: 18, marginBottom: Spacing.sm },
   achievementsRow: { flexDirection: "row", gap: Spacing.xs, marginBottom: Spacing.md },
   achievementBadge: { backgroundColor: "rgba(255,255,255,0.2)", paddingHorizontal: Spacing.sm, paddingVertical: 2, borderRadius: BorderRadius.full },
@@ -237,7 +237,7 @@ const styles = StyleSheet.create({
   statValue: { color: "#fff", fontSize: 16, fontWeight: "700" },
   statLabel: { color: "rgba(255,255,255,0.7)", fontSize: 10 },
   followButton: { backgroundColor: "#fff", paddingHorizontal: Spacing.lg, paddingVertical: Spacing.sm, borderRadius: BorderRadius.full },
-  followingButton: { backgroundColor: "transparent", borderWidth: 1, borderColor: "#5145CD" },
+  followingButton: { backgroundColor: "transparent", borderWidth: 1, borderColor: "#009CFF" },
   followButtonText: { color: "#000", fontSize: 13, fontWeight: "600" },
   risingSection: { marginTop: Spacing.xl },
   sectionHeader: { marginBottom: Spacing.md },

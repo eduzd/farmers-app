@@ -315,8 +315,8 @@ export default function ProductDetailScreen() {
   };
 
   const features = [
-    { icon: "check-circle", label: "তাজা পণ্য", color: "#12B886" },
-    { icon: "sun", label: "অর্গানিক", color: "#12B886" },
+    { icon: "check-circle", label: "তাজা পণ্য", color: "#00BB77" },
+    { icon: "sun", label: "অর্গানিক", color: "#00BB77" },
     { icon: "shield", label: "গুণমান নিশ্চিত", color: "#37B1FF" },
     { icon: "truck", label: "দ্রুত ডেলিভারি", color: "#B25E09" },
   ].map((f) => ({ ...f, color: darkTone(f.color, isDark) }));
@@ -381,7 +381,7 @@ export default function ProductDetailScreen() {
               style={[styles.headerButton, { backgroundColor: "rgba(255,255,255,0.95)" }]}
               onPress={() => (navigation.canGoBack() ? navigation.goBack() : null)}
             >
-              <AppIcon name="arrow-left" size={22} color="#171A2B" />
+              <AppIcon name="arrow-left" size={22} color="#202936" />
             </Pressable>
             <View style={styles.headerActions}>
               <Pressable
@@ -391,7 +391,7 @@ export default function ProductDetailScreen() {
                 <AppIcon 
                   name="heart" 
                   size={20} 
-                  color={isFavorite ? theme.accent : "#171A2B"}
+                  color={isFavorite ? theme.accent : "#202936"}
                   fill={isFavorite ? theme.accent : "none"}
                 />
               </Pressable>
@@ -399,7 +399,7 @@ export default function ProductDetailScreen() {
                 style={[styles.headerButton, { backgroundColor: "rgba(255,255,255,0.95)" }]}
                 onPress={handleShare}
               >
-                <AppIcon name="share-2" size={20} color="#171A2B" />
+                <AppIcon name="share-2" size={20} color="#202936" />
               </Pressable>
             </View>
           </View>
@@ -448,7 +448,7 @@ export default function ProductDetailScreen() {
                         key={star}
                         name={name}
                         size={16}
-                        color={r >= star - 0.5 ? "#F5B700" : "#D0D0D0"}
+                        color={r >= star - 0.5 ? "#F29A2E" : "#D0D0D0"}
                         style={{ marginRight: 1 }}
                       />
                     );
@@ -624,7 +624,7 @@ export default function ProductDetailScreen() {
                   </View>
                   {product.company?.rating ? (
                     <View style={styles.sellerRating}>
-                      <AppIcon name="star" size={12} color="#F5B700" />
+                      <AppIcon name="star" size={12} color="#F29A2E" />
                       <ThemedText style={[styles.sellerRatingText, { color: theme.textSecondary }]}>
                         {Number(product.company.rating || 0).toFixed(1)}
                       </ThemedText>
@@ -987,7 +987,7 @@ const styles = StyleSheet.create({
     right: 16,
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: "#12B886",
+    backgroundColor: "#00BB77",
     paddingHorizontal: 10,
     paddingVertical: 6,
     borderRadius: 20,
@@ -1358,7 +1358,7 @@ const styles = StyleSheet.create({
     position: "absolute",
     top: -4,
     right: -4,
-    backgroundColor: "#E5485D",
+    backgroundColor: "#DA2F2F",
     minWidth: 20,
     height: 20,
     borderRadius: 10,

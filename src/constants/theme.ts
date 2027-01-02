@@ -11,28 +11,28 @@ import { MayaColors } from "@/constants/mayaTheme";
 
 /** Brand + status hues. Each hue has a strong tone and a soft tint for backgrounds. */
 export const Palette = {
-  // Brand hues now follow Maya (maya.net): the old names stay so every screen keeps working.
-  leaf: "#5145CD", // Maya link blue (was brand green)
-  leafLight: "#6C63FF", // Maya sky blue
-  leafDark: "#171A2B", // Maya navy
-  leafSoft: "#ECEBFF", // Maya pale blue band
-  harvest: "#F472B6", // Maya pink accent
-  harvestSoft: "#FFD5EE",
-  river: "#5145CD", // info / water / fish
-  riverSoft: "#ECEBFF",
-  clay: "#E5485D", // danger
-  claySoft: "#FDE7E7",
-  sun: "#B25E09", // warning (Maya amber)
-  sunSoft: "#FFF1DE",
-  plum: "#5145CD", // Maya violet
-  plumSoft: "#F2F2FF",
-  teal: "#12B886", // Maya green
-  tealSoft: "#D8FFF2",
-  rose: "#F472B6", // Maya pink
-  roseSoft: "#FFD5EE",
-  slate: "#4A5568",
-  slateSoft: "#ECEBFF",
-  gold: "#F5B700",
+  // Brand hues follow Sky & Ink (UI Design.md); the old names stay so every screen keeps working.
+  leaf: "#009CFF", // Sky medium (primary, light)
+  leafLight: "#37B1FF", // Sky
+  leafDark: "#202936", // Ink
+  leafSoft: "#E3F4FF", // Sky extra light
+  harvest: "#FF4BB7", // Pink accent
+  harvestSoft: "#FFE8F6", // Pink 13% over white
+  river: "#009CFF", // info / water / fish
+  riverSoft: "#E3F4FF",
+  clay: "#DA2F2F", // live / destructive only
+  claySoft: "#FAE4E4", // Red 13% over white
+  sun: "#B25E09", // warning text on light
+  sunSoft: "#FDF2E4", // Amber 13% over white
+  plum: "#009CFF", // no violet in Sky & Ink
+  plumSoft: "#E3F4FF",
+  teal: "#00BB77", // Success green
+  tealSoft: "#DEF6ED", // Green 13% over white
+  rose: "#FF4BB7", // Pink
+  roseSoft: "#FFE8F6",
+  slate: "#545454", // secondary text
+  slateSoft: "#F5F5F5",
+  gold: "#F29A2E", // Amber accent (stars, badges)
   white: "#FFFFFF",
   black: "#000000",
 };
@@ -99,13 +99,13 @@ export const Spacing = {
 };
 
 export const BorderRadius = {
-  xs: 6,
-  sm: 10,
-  md: 14,
-  lg: 18,
-  xl: 22,
-  "2xl": 26,
-  "3xl": 32,
+  xs: 8, // text fields
+  sm: 10, // thumbnails
+  md: 12, // buttons, icon badges, search field
+  lg: 16, // list rows, quick-grid cells, media cards
+  xl: 20, // cards, quick tiles
+  "2xl": 24, // hero cards, profile header
+  "3xl": 28, // floating menu
   full: 9999,
 };
 
@@ -263,5 +263,5 @@ export const CommunityAccents: Record<string, { light: string; dark: string; sof
   health: { light: Palette.rose, dark: "#EC4899", soft: Palette.roseSoft, softDark: "#3A1427" },
   education: { light: Palette.river, dark: "#3B82F6", soft: Palette.riverSoft, softDark: "#13233F" },
   business: { light: Palette.sun, dark: "#F59E0B", soft: Palette.sunSoft, softDark: "#3A2A10" },
-  technology: { light: Palette.plum, dark: "#8B5CF6", soft: Palette.plumSoft, softDark: "#251A3F" },
+  technology: { light: Palette.plum, dark: "#009CFF", soft: Palette.plumSoft, softDark: "#251A3F" },
 };

@@ -171,7 +171,7 @@ export function CatalogFormModal({ visible, title, fields, initial, submitLabel,
                 ) : null}
               </View>
             ))}
-            {error ? <ThemedText style={{ color: theme.error || "#E5485D" }}>{error}</ThemedText> : null}
+            {error ? <ThemedText style={{ color: theme.error || "#DA2F2F" }}>{error}</ThemedText> : null}
             <Pressable
               onPress={submit}
               disabled={busy}
@@ -181,8 +181,8 @@ export function CatalogFormModal({ visible, title, fields, initial, submitLabel,
               {busy ? <ActivityIndicator color="#fff" /> : <ThemedText style={styles.buttonText}>{submitLabel}</ThemedText>}
             </Pressable>
             {onDelete ? (
-              <Pressable onPress={onDelete} accessibilityRole="button" style={[styles.button, { borderWidth: 1, borderColor: theme.error || "#E5485D" }]}>
-                <ThemedText style={{ color: theme.error || "#E5485D", fontWeight: "600" }}>{deleteLabel || "Delete"}</ThemedText>
+              <Pressable onPress={onDelete} accessibilityRole="button" style={[styles.button, { borderWidth: 1, borderColor: theme.error || "#DA2F2F" }]}>
+                <ThemedText style={{ color: theme.error || "#DA2F2F", fontWeight: "600" }}>{deleteLabel || "Delete"}</ThemedText>
               </Pressable>
             ) : null}
           </ScrollView>

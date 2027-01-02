@@ -165,18 +165,18 @@ export function MonthlySummaryScreen() {
         </ResultCard>
 
         <View style={styles.statsGrid}>
-          <View style={[styles.statCard, { backgroundColor: '#12B88620' }]}>
-            <Feather name="trending-up" size={24} color="#12B886" />
-            <ThemedText style={[styles.statValue, { color: '#12B886' }]}>
+          <View style={[styles.statCard, { backgroundColor: '#00BB7720' }]}>
+            <Feather name="trending-up" size={24} color="#00BB77" />
+            <ThemedText style={[styles.statValue, { color: '#00BB77' }]}>
               {fmtCurrency(summary.totalSales)}
             </ThemedText>
             <ThemedText style={[styles.statLabel, { color: colors.textSecondary }]}>
               {tr("মোট বিক্রি")}
             </ThemedText>
           </View>
-          <View style={[styles.statCard, { backgroundColor: '#E5485D20' }]}>
-            <Feather name="trending-down" size={24} color="#E5485D" />
-            <ThemedText style={[styles.statValue, { color: '#E5485D' }]}>
+          <View style={[styles.statCard, { backgroundColor: '#DA2F2F20' }]}>
+            <Feather name="trending-down" size={24} color="#DA2F2F" />
+            <ThemedText style={[styles.statValue, { color: '#DA2F2F' }]}>
               {fmtCurrency(summary.totalDue)}
             </ThemedText>
             <ThemedText style={[styles.statLabel, { color: colors.textSecondary }]}>

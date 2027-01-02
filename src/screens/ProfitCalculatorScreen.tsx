@@ -198,10 +198,10 @@ export default function ProfitCalculatorScreen() {
       gap: Spacing.md,
     },
     profitCard: {
-      backgroundColor: '#12B886',
+      backgroundColor: '#00BB77',
     },
     lossCard: {
-      backgroundColor: '#E5485D',
+      backgroundColor: '#DA2F2F',
     },
     resultMain: {
       alignItems: 'center',

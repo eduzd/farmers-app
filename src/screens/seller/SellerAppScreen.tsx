@@ -294,7 +294,7 @@ function CategoryChips({ value, onChange }: { value: string; onChange: (v: strin
   const cats = useMarketCategories();
   const { language } = useI18n();
   const bn = language === "bn";
-  const list = cats.some((c) => c.slug === value) || !value ? cats : [...cats, { slug: value, nameEn: value, nameBn: value, icon: "grid", color: "#7A8CA3" }];
+  const list = cats.some((c) => c.slug === value) || !value ? cats : [...cats, { slug: value, nameEn: value, nameBn: value, icon: "grid", color: "#545454" }];
   return (
     <>
       {list.map((c) => (
@@ -358,7 +358,7 @@ function Dashboard({ L, store, stats, orders, products, go, wide }: { L: any; st
     { label: L("Revenue", "আয়"), value: taka(stats?.revenue || 0), icon: "trending-up" as const, color: S.success },
     { label: L("Orders", "অর্ডার"), value: String(stats?.orders || 0), icon: "shopping-bag" as const, color: S.primary },
     { label: L("To confirm", "নিশ্চিত করতে হবে"), value: String(stats?.byStatus?.pending || 0), icon: "clock" as const, color: S.warning },
-    { label: L("Products", "পণ্য"), value: String(stats?.products || 0), icon: "package" as const, color: "#5145CD" },
+    { label: L("Products", "পণ্য"), value: String(stats?.products || 0), icon: "package" as const, color: "#009CFF" },
     { label: L("Out of stock", "স্টক শেষ"), value: String(stats?.outOfStock || 0), icon: "alert-triangle" as const, color: S.danger },
   ];
   return (

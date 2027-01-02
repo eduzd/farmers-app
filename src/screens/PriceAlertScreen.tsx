@@ -100,10 +100,10 @@ export default function PriceAlertScreen() {
       >
         <Animated.View entering={FadeInUp.duration(400)}>
           <LinearGradient
-            colors={isDark ? [theme.backgroundDefault, theme.backgroundDefault] : ["#ECEBFF", "#eff6ff"]}
+            colors={isDark ? [theme.backgroundDefault, theme.backgroundDefault] : ["#E3F4FF", "#eff6ff"]}
             style={styles.infoCard}
           >
-            <Feather name="bell" size={32} color={isDark ? "#60a5fa" : "#5145CD"} />
+            <Feather name="bell" size={32} color={isDark ? "#60a5fa" : "#009CFF"} />
             <View style={styles.infoContent}>
               <ThemedText style={[styles.infoTitle, { color: theme.text }]}>
                 {tr("মূল্য সতর্কতা")}
@@ -130,13 +130,13 @@ export default function PriceAlertScreen() {
                   styles.alertCard,
                   {
                     backgroundColor: theme.card,
-                    borderColor: alert.triggered ? "#12B886" : theme.cardBorder,
+                    borderColor: alert.triggered ? "#00BB77" : theme.cardBorder,
                     borderWidth: alert.triggered ? 2 : 1,
                   },
                 ]}
               >
                 {alert.triggered ? (
-                  <View style={[styles.triggeredBadge, { backgroundColor: "#12B886" }]}>
+                  <View style={[styles.triggeredBadge, { backgroundColor: "#00BB77" }]}>
                     <Feather name="check" size={12} color="#fff" />
                     <ThemedText style={styles.triggeredText}>সক্রিয়!</ThemedText>
                   </View>
@@ -149,7 +149,7 @@ export default function PriceAlertScreen() {
                       <AppIcon
                         name={alert.condition === "উপরে" ? "arrow-up" : "arrow-down"}
                         size={14}
-                        color={alert.condition === "উপরে" ? "#12B886" : "#E5485D"}
+                        color={alert.condition === "উপরে" ? "#00BB77" : "#DA2F2F"}
                       />
                       <ThemedText style={[styles.alertConditionText, { color: theme.textSecondary }]}>
                         ৳{alert.price}/{alert.unit} {alert.condition}
@@ -168,10 +168,10 @@ export default function PriceAlertScreen() {
                     <ThemedText style={[styles.editText, { color: theme.primary }]}>সম্পাদনা</ThemedText>
                   </Pressable>
                   <Pressable
-                    style={[styles.deleteButton, { backgroundColor: "#E5485D15" }]}
+                    style={[styles.deleteButton, { backgroundColor: "#DA2F2F15" }]}
                     onPress={() => deleteAlert(alert.id)}
                   >
-                    <Feather name="trash-2" size={16} color="#E5485D" />
+                    <Feather name="trash-2" size={16} color="#DA2F2F" />
                   </Pressable>
                 </View>
               </View>
@@ -201,20 +201,20 @@ export default function PriceAlertScreen() {
                     styles.trendBadge,
                     {
                       backgroundColor:
-                        product.trend === "up" ? "#12B88620" : product.trend === "down" ? "#E5485D20" : "#71717a20",
+                        product.trend === "up" ? "#00BB7720" : product.trend === "down" ? "#DA2F2F20" : "#71717a20",
                     },
                   ]}
                 >
                   <AppIcon
                     name={product.trend === "up" ? "trending-up" : product.trend === "down" ? "trending-down" : "minus"}
                     size={12}
-                    color={product.trend === "up" ? "#12B886" : product.trend === "down" ? "#E5485D" : "#71717a"}
+                    color={product.trend === "up" ? "#00BB77" : product.trend === "down" ? "#DA2F2F" : "#71717a"}
                   />
                   <ThemedText
                     style={[
                       styles.trendText,
                       {
-                        color: product.trend === "up" ? "#12B886" : product.trend === "down" ? "#E5485D" : "#71717a",
+                        color: product.trend === "up" ? "#00BB77" : product.trend === "down" ? "#DA2F2F" : "#71717a",
                       },
                     ]}
                   >

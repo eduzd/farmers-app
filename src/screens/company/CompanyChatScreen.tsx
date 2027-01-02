@@ -271,7 +271,7 @@ const styles = StyleSheet.create({
     width: 14,
     height: 14,
     borderRadius: 7,
-    backgroundColor: "#12B886",
+    backgroundColor: "#00BB77",
     borderWidth: 2,
   },
   conversationContent: {

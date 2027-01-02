@@ -59,8 +59,9 @@ export function Button({
         primary: isDark
           ? { bg: theme.primary, fg: theme.buttonText, border: theme.primary }
           : { bg: MayaPalette.ink, fg: "#FFFFFF", border: MayaPalette.ink },
-        secondary: { bg: theme.backgroundDefault, fg: theme.text, border: theme.text },
-        outline: { bg: theme.backgroundDefault, fg: theme.text, border: theme.border },
+        // Sky & Ink outline button: transparent, 1dp black (light) / #3A4556 (dark) border, onSurface text.
+        secondary: { bg: "transparent", fg: theme.text, border: isDark ? "#3A4556" : "#000000" },
+        outline: { bg: "transparent", fg: theme.text, border: isDark ? "#3A4556" : "#000000" },
         ghost: { bg: "transparent", fg: theme.link },
         danger: { bg: theme.error, fg: "#FFFFFF", border: theme.error },
       }
@@ -72,6 +73,10 @@ export function Button({
         danger: { bg: theme.error, fg: "#FFFFFF" },
       };
   const c = palette[variant];
+  // Sky & Ink sizes: solid buttons 52dp tall with 16sp labels, outline buttons 48dp with 14sp labels.
+  const solid = variant === "primary" || variant === "danger";
+  const height = maya && size === "md" ? (solid ? 52 : 48) : HEIGHT[size];
+  const fontSize = maya && size === "md" ? (solid ? 16 : 14) : FONT[size];
   const label = title ?? (typeof children === "string" ? children : undefined);
 
   return (
@@ -88,8 +93,8 @@ export function Button({
       style={({ pressed }) => [
         styles.base,
         {
-          height: HEIGHT[size],
-          paddingHorizontal: size === "sm" ? Spacing.md : Spacing.xl,
+          height,
+          paddingHorizontal: size === "sm" ? Spacing.md : solid ? 22 : 18,
           backgroundColor: c.bg,
           borderColor: c.border ?? "transparent",
           borderWidth: c.border ? (maya ? 1 : 1.5) : 0,
@@ -105,15 +110,15 @@ export function Button({
         <ActivityIndicator color={c.fg} />
       ) : (
         <View style={styles.row}>
-          {icon ? <AppIcon name={icon} size={FONT[size] + 3} color={c.fg} /> : null}
+          {icon ? <AppIcon name={icon} size={size === "sm" ? FONT.sm + 3 : solid ? 20 : 19} color={c.fg} /> : null}
           {label ? (
-            <ThemedText style={{ color: c.fg, fontSize: FONT[size], fontFamily: maya ? MayaFontFamily.medium : FontFamily.semibold, lineHeight: FONT[size] + 6 }}>
+            <ThemedText style={{ color: c.fg, fontSize, fontFamily: maya ? MayaFontFamily.medium : FontFamily.semibold, lineHeight: fontSize + 6 }}>
               {label}
             </ThemedText>
           ) : (
             children
           )}
-          {iconRight ? <AppIcon name={iconRight} size={FONT[size] + 3} color={c.fg} /> : null}
+          {iconRight ? <AppIcon name={iconRight} size={size === "sm" ? FONT.sm + 3 : solid ? 20 : 19} color={c.fg} /> : null}
         </View>
       )}
     </Pressable>
@@ -132,7 +137,7 @@ const styles = StyleSheet.create({
     gap: Spacing.sm,
   },
   pressed: {
-    opacity: 0.85,
-    transform: [{ scale: 0.985 }],
+    opacity: 0.9,
+    transform: [{ scale: 0.96 }],
   },
 });

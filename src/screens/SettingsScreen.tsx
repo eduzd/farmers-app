@@ -24,6 +24,7 @@ import {
 } from "@/lib/notificationService";
 
 import { AppIcon } from "@/components/icons/AppIcon";
+import { darkTone } from "@/constants/mayaTheme";
 type NavigationProp = NativeStackNavigationProp<RootStackParamList>;
 
 const LANGUAGES = [
@@ -58,7 +59,7 @@ const getFarmingCategories = (t: (key: string) => string) => [
 
 export default function SettingsScreen() {
   const insets = useSafeAreaInsets();
-  const { theme } = useTheme();
+  const { theme, isDark } = useTheme();
   const navigation = useNavigation<NavigationProp>();
   const { user, logout, updateProfile } = useAuthStore();
   const { t, language, setLanguage } = useI18n();
@@ -161,7 +162,7 @@ export default function SettingsScreen() {
             testID="settings-edit-profile"
           >
             <View style={styles.settingLeft}>
-              <Feather name="user" size={20} color={theme.iconDefault || theme.text} />
+              <View style={[styles.iconBadge, { backgroundColor: "#37B1FF21" }]}><Feather name="user" size={22} color={darkTone("#37B1FF", isDark)} /></View>
               <ThemedText style={[styles.settingLabel, { color: theme.text }]}>
                 {t("settings.editProfile")}
               </ThemedText>
@@ -182,7 +183,7 @@ export default function SettingsScreen() {
             onPress={() => setShowThemeModal(true)}
           >
             <View style={styles.settingLeft}>
-              <AppIcon name={themePreference === "dark" ? "moon" : themePreference === "light" ? "sun" : "smartphone"} size={20} color={theme.iconDefault || theme.text} />
+              <View style={[styles.iconBadge, { backgroundColor: "#F29A2E21" }]}><AppIcon name={themePreference === "dark" ? "moon" : themePreference === "light" ? "sun" : "smartphone"} size={22} color={darkTone("#F29A2E", isDark)} /></View>
               <ThemedText style={[styles.settingLabel, { color: theme.text }]}>
                 {t("settings.theme")}
               </ThemedText>
@@ -208,7 +209,7 @@ export default function SettingsScreen() {
             onPress={() => setShowLanguageModal(true)}
           >
             <View style={styles.settingLeft}>
-              <Feather name="globe" size={20} color={theme.iconDefault || theme.text} />
+              <View style={[styles.iconBadge, { backgroundColor: "#37B1FF21" }]}><Feather name="globe" size={22} color={darkTone("#37B1FF", isDark)} /></View>
               <ThemedText style={[styles.settingLabel, { color: theme.text }]}>
                 {t("profile.language")}
               </ThemedText>
@@ -228,7 +229,7 @@ export default function SettingsScreen() {
             onPress={() => setShowCountryModal(true)}
           >
             <View style={styles.settingLeft}>
-              <Feather name="map-pin" size={20} color={theme.iconDefault || theme.text} />
+              <View style={[styles.iconBadge, { backgroundColor: "#00BB7721" }]}><Feather name="map-pin" size={22} color={darkTone("#00BB77", isDark)} /></View>
               <ThemedText style={[styles.settingLabel, { color: theme.text }]}>
                 {t("profile.country")}
               </ThemedText>
@@ -252,7 +253,7 @@ export default function SettingsScreen() {
         <View style={[styles.settingsGroup, { backgroundColor: theme.card, borderColor: theme.cardBorder }]}>
           <View style={styles.settingItem}>
             <View style={styles.settingLeft}>
-              <Feather name="bell" size={20} color={theme.iconDefault || theme.text} />
+              <View style={[styles.iconBadge, { backgroundColor: "#FF4BB721" }]}><Feather name="bell" size={22} color={darkTone("#FF4BB7", isDark)} /></View>
               <ThemedText style={[styles.settingLabel, { color: theme.text }]}>
                 {t("profile.notifications")}
               </ThemedText>
@@ -269,7 +270,7 @@ export default function SettingsScreen() {
 
           <View style={[styles.settingItem, !notifPrefs.enabled && { opacity: 0.5 }]}>
             <View style={styles.settingLeft}>
-              <MaterialCommunityIcons name="vibrate" size={20} color={theme.iconDefault || theme.text} />
+              <View style={[styles.iconBadge, { backgroundColor: "#F29A2E21" }]}><MaterialCommunityIcons name="vibrate" size={22} color={darkTone("#F29A2E", isDark)} /></View>
               <ThemedText style={[styles.settingLabel, { color: theme.text }]}>
                 {t("settings.vibration")}
               </ThemedText>
@@ -303,7 +304,7 @@ export default function SettingsScreen() {
             onPress={() => navigation.navigate("SupportChat")}
           >
             <View style={styles.settingLeft}>
-              <Feather name="help-circle" size={20} color={theme.iconDefault || theme.text} />
+              <View style={[styles.iconBadge, { backgroundColor: "#00BB7721" }]}><Feather name="help-circle" size={22} color={darkTone("#00BB77", isDark)} /></View>
               <ThemedText style={[styles.settingLabel, { color: theme.text }]}>
                 {t("profile.helpSupport")}
               </ThemedText>
@@ -315,7 +316,7 @@ export default function SettingsScreen() {
 
           <Pressable style={styles.settingItem}>
             <View style={styles.settingLeft}>
-              <Feather name="info" size={20} color={theme.iconDefault || theme.text} />
+              <View style={[styles.iconBadge, { backgroundColor: "#37B1FF21" }]}><Feather name="info" size={22} color={darkTone("#37B1FF", isDark)} /></View>
               <ThemedText style={[styles.settingLabel, { color: theme.text }]}>
                 {t("profile.about")}
               </ThemedText>
@@ -332,8 +333,8 @@ export default function SettingsScreen() {
             onPress={handleLogout}
           >
             <View style={styles.settingLeft}>
-              <Feather name="log-out" size={20} color="#E5485D" />
-              <ThemedText style={[styles.settingLabel, { color: "#E5485D" }]}>
+              <View style={[styles.iconBadge, { backgroundColor: "#DA2F2F21" }]}><Feather name="log-out" size={22} color={darkTone("#DA2F2F", isDark)} /></View>
+              <ThemedText style={[styles.settingLabel, { color: "#DA2F2F" }]}>
                 {t("auth.signOut")}
               </ThemedText>
             </View>
@@ -487,9 +488,11 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    paddingVertical: Spacing.lg,
-    paddingHorizontal: Spacing.lg,
+    paddingVertical: 13,
+    paddingHorizontal: 16,
   },
+  // Sky & Ink icon badge: 40dp, 12dp corners, the accent at 13% behind the icon in full colour.
+  iconBadge: { width: 40, height: 40, borderRadius: 12, alignItems: "center", justifyContent: "center" },
   settingLeft: {
     flexDirection: "row",
     alignItems: "center",
@@ -723,7 +726,7 @@ const styles = StyleSheet.create({
     gap: Spacing.md,
     padding: Spacing["2xl"],
     borderTopWidth: 1,
-    borderTopColor: "#E3E6EF",
+    borderTopColor: "#E6E6E6",
   },
   cancelButton: {
     flex: 1,

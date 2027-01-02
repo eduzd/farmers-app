@@ -22,10 +22,10 @@ const toastConfig: Record<
   ToastType,
   { icon: keyof typeof Feather.glyphMap; color: string; bgColor: string }
 > = {
-  success: { icon: "check-circle", color: "#12B886", bgColor: "#12B88615" },
-  error: { icon: "x-circle", color: "#E5485D", bgColor: "#E5485D15" },
+  success: { icon: "check-circle", color: "#00BB77", bgColor: "#00BB7715" },
+  error: { icon: "x-circle", color: "#DA2F2F", bgColor: "#DA2F2F15" },
   warning: { icon: "alert-triangle", color: "#B25E09", bgColor: "#B25E0915" },
-  info: { icon: "info", color: "#5145CD", bgColor: "#5145CD15" },
+  info: { icon: "info", color: "#009CFF", bgColor: "#009CFF15" },
 };
 
 export function AdminToast({

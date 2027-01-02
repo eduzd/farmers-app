@@ -40,7 +40,7 @@ const TIPS: Tip[] = [
     title: "ধান ক্ষেতে সেচ দেওয়ার সঠিক সময়",
     content: "বোরো মৌসুমে সেচ দেওয়ার সেরা সময় হলো সকাল ৬-৮টা বা বিকাল ৪-৬টা। এ সময় পানির বাষ্পীভবন কম হয় এবং গাছ বেশি পানি শোষণ করতে পারে।",
     category: "ফসল",
-    categoryColor: "#5145CD",
+    categoryColor: "#009CFF",
     image: "https://images.unsplash.com/photo-1536617621572-1d5f1e6269a0?w=600",
     author: "কৃষি পরামর্শ",
     date: "আজ",
@@ -53,7 +53,7 @@ const TIPS: Tip[] = [
     title: "মাছের পুকুরে অক্সিজেন বাড়ানোর উপায়",
     content: "গরমের দিনে পুকুরে অক্সিজেন কমে যায়। এয়ারেটর ব্যবহার করুন বা সকাল-সন্ধ্যায় পানিতে লাঠি দিয়ে নাড়াচাড়া করুন। এতে পানিতে বাতাস মিশবে।",
     category: "মাছ",
-    categoryColor: "#5145CD",
+    categoryColor: "#009CFF",
     author: "কৃষি পরামর্শ",
     date: "গতকাল",
     likes: 0,
@@ -77,7 +77,7 @@ const TIPS: Tip[] = [
     title: "টমেটোর ফল ঝরে পড়া রোধ",
     content: "টমেটো গাছে ফুল আসলে বোরণ স্প্রে করুন। এতে ফল ঝরে পড়া কমবে এবং ফলের আকার বড় হবে। প্রতি লিটার পানিতে ১ গ্রাম বোরিক এসিড মেশান।",
     category: "সবজি",
-    categoryColor: "#12B886",
+    categoryColor: "#00BB77",
     image: "https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=600",
     author: "কৃষি পরামর্শ",
     date: "৩ দিন আগে",
@@ -90,7 +90,7 @@ const TIPS: Tip[] = [
     title: "আগামী সপ্তাহে বৃষ্টির সম্ভাবনা",
     content: "আবহাওয়া দপ্তরের পূর্বাভাস অনুযায়ী আগামী সপ্তাহে হালকা থেকে মাঝারি বৃষ্টি হতে পারে। ফসল কাটা বা মাড়াই এর কাজ এই সপ্তাহেই শেষ করুন।",
     category: "আবহাওয়া",
-    categoryColor: "#6C63FF",
+    categoryColor: "#37B1FF",
     author: "কৃষি পরামর্শ",
     date: "আজ",
     likes: 0,
@@ -102,7 +102,7 @@ const TIPS: Tip[] = [
     title: "এই সপ্তাহে সবজির দাম বাড়তে পারে",
     content: "বন্যার কারণে উত্তরাঞ্চলে সবজি উৎপাদন কমেছে। আগামী ২-৩ সপ্তাহে টমেটো, আলু, পেঁয়াজের দাম ১০-১৫% বাড়তে পারে।",
     category: "বাজার",
-    categoryColor: "#5145CD",
+    categoryColor: "#009CFF",
     author: "কৃষি পরামর্শ",
     date: "গতকাল",
     likes: 0,
@@ -221,12 +221,12 @@ export default function DailyTipsScreen() {
               <Feather
                 name="heart"
                 size={18}
-                color={item.isLiked ? "#E5485D" : theme.textSecondary}
+                color={item.isLiked ? "#DA2F2F" : theme.textSecondary}
               />
               <ThemedText
                 style={[
                   styles.actionText,
-                  { color: item.isLiked ? "#E5485D" : theme.textSecondary },
+                  { color: item.isLiked ? "#DA2F2F" : theme.textSecondary },
                 ]}
               >
                 {item.likes}
@@ -264,14 +264,14 @@ export default function DailyTipsScreen() {
   const renderHeader = () => (
     <View>
       <View style={[styles.todayCard, { backgroundColor: theme.primary }]}>
-        <Feather name="sun" size={28} color="#F5B700" />
+        <Feather name="sun" size={28} color="#F29A2E" />
         <View style={styles.todayContent}>
           <ThemedText style={styles.todayTitle}>আজকের কৃষি টিপস</ThemedText>
           <ThemedText style={styles.todaySubtitle}>
             প্রতিদিন নতুন কিছু শিখুন
           </ThemedText>
         </View>
-        <View style={[styles.newBadge, { backgroundColor: "#F5B700" }]}>
+        <View style={[styles.newBadge, { backgroundColor: "#F29A2E" }]}>
           <ThemedText style={styles.newText}>NEW</ThemedText>
         </View>
       </View>

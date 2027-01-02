@@ -285,13 +285,13 @@ export default function ProfileScreen() {
                     <ThemedText style={[styles.sectorBadgeText, { color: tone }]}>{bn ? b.labelBn : b.label}</ThemedText>
                   </View>
                   {isWelfareMember ? (
-                    <View style={[styles.verifiedBadge, { backgroundColor: "#5145CD" }]}>
+                    <View style={[styles.verifiedBadge, { backgroundColor: "#009CFF" }]}>
                       <Feather name="award" size={12} color="#FFFFFF" />
                       <ThemedText style={[styles.verifiedText, { color: "#FFFFFF" }]}>{bn ? "কল্যাণ সদস্য" : "Welfare Member"}</ThemedText>
                     </View>
                   ) : null}
                   {isSummitMember ? (
-                    <View style={[styles.verifiedBadge, { backgroundColor: "#171A2B" }]}>
+                    <View style={[styles.verifiedBadge, { backgroundColor: "#202936" }]}>
                       <Feather name="globe" size={12} color="#FFFFFF" />
                       <ThemedText style={[styles.verifiedText, { color: "#FFFFFF" }]}>{bn ? "সামিট সদস্য" : "Summit Member"}</ThemedText>
                     </View>
@@ -616,7 +616,7 @@ const styles = StyleSheet.create({
   savedPostAuthorInitials: {
     fontSize: 10,
     fontWeight: "600",
-    color: "#00875A",
+    color: "#00BB77",
     fontFamily: "DMSans_600SemiBold",
   },
   savedPostAuthorName: {
@@ -654,7 +654,7 @@ const styles = StyleSheet.create({
   },
   logoutText: {
     fontSize: 16,
-    color: "#E5485D",
+    color: "#DA2F2F",
     fontWeight: "500",
     fontFamily: "DMSans_500Medium",
   },

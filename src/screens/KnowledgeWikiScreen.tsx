@@ -33,12 +33,12 @@ interface WikiArticle {
 }
 
 const CATEGORIES: WikiCategory[] = [
-  { id: "1", title: "ফসল চাষ", icon: "sun", color: "#5145CD", articlesCount: 156 },
-  { id: "2", title: "মাছ চাষ", icon: "droplet", color: "#5145CD", articlesCount: 89 },
+  { id: "1", title: "ফসল চাষ", icon: "sun", color: "#009CFF", articlesCount: 156 },
+  { id: "2", title: "মাছ চাষ", icon: "droplet", color: "#009CFF", articlesCount: 89 },
   { id: "3", title: "পশুপালন", icon: "heart", color: "#B25E09", articlesCount: 67 },
-  { id: "4", title: "সার ও কীটনাশক", icon: "shield", color: "#5145CD", articlesCount: 134 },
-  { id: "5", title: "কৃষি যন্ত্রপাতি", icon: "settings", color: "#4A5568", articlesCount: 45 },
-  { id: "6", title: "রোগ ও পোকা", icon: "alert-circle", color: "#E5485D", articlesCount: 178 },
+  { id: "4", title: "সার ও কীটনাশক", icon: "shield", color: "#009CFF", articlesCount: 134 },
+  { id: "5", title: "কৃষি যন্ত্রপাতি", icon: "settings", color: "#545454", articlesCount: 45 },
+  { id: "6", title: "রোগ ও পোকা", icon: "alert-circle", color: "#DA2F2F", articlesCount: 178 },
 ];
 
 const POPULAR_ARTICLES: WikiArticle[] = [

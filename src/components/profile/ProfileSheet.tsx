@@ -79,7 +79,7 @@ export function SheetRow({
   right?: React.ReactNode;
 }) {
   const { theme } = useTheme();
-  const color = danger ? theme.error || "#E5484D" : theme.text;
+  const color = danger ? theme.error || "#DA2F2F" : theme.text;
   return (
     <Pressable
       testID={testID}

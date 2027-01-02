@@ -177,7 +177,7 @@ export default function AIAssistantScreen() {
           <Text style={[styles.quickSub, { color: theme.textSecondary }]}>{T("From a photo", "ছবি থেকে")}</Text>
         </Pressable>
         <Pressable testID="ai-quick-call" onPress={() => navigation.navigate("VoiceCall" as any)} style={({ pressed }) => [styles.quick, { backgroundColor: theme.backgroundDefault, borderColor: theme.border, opacity: pressed ? 0.85 : 1 }]}>
-          <View style={[styles.quickIcon, { backgroundColor: "#E6F7EF" }]}><Feather name="phone-call" size={18} color="#00875A" /></View>
+          <View style={[styles.quickIcon, { backgroundColor: "#E6F7EF" }]}><Feather name="phone-call" size={18} color="#00BB77" /></View>
           <Text style={[styles.quickTitle, { color: theme.text }]}>{T("Talk to AI", "এআই-এর সাথে কথা")}</Text>
           <Text style={[styles.quickSub, { color: theme.textSecondary }]}>{T("Voice call", "ভয়েস কল")}</Text>
         </Pressable>

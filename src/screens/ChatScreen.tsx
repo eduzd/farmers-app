@@ -803,7 +803,7 @@ export default function ChatScreen() {
     if (item.status === "failed") {
       return (
         <Pressable onPress={() => retry(item)} hitSlop={8} accessibilityRole="button">
-          <ThemedText style={[styles.seenStatus, { color: theme.error || "#E5485D" }]}>
+          <ThemedText style={[styles.seenStatus, { color: theme.error || "#DA2F2F" }]}>
             {tr("Not sent · Tap to retry")}
           </ThemedText>
         </Pressable>
@@ -1136,7 +1136,7 @@ export default function ChatScreen() {
             >
               <Feather name="trash-2" size={22} color={theme.error} />
             </Pressable>
-            <View style={[styles.recordingIndicator, { backgroundColor: "#E5485D" }]} />
+            <View style={[styles.recordingIndicator, { backgroundColor: "#DA2F2F" }]} />
             <ThemedText style={[styles.recordingText, { color: theme.text }]}>
               {formatVoiceTime(voice.durationMs)}
               <ThemedText style={{ color: theme.textSecondary, fontSize: 13 }}>
@@ -1363,7 +1363,7 @@ const styles = StyleSheet.create({
     width: 10,
     height: 10,
     borderRadius: 5,
-    backgroundColor: "#12B886",
+    backgroundColor: "#00BB77",
     borderWidth: 2,
   },
   headerInfo: {
@@ -1521,7 +1521,7 @@ const styles = StyleSheet.create({
     borderRadius: BorderRadius.md,
     marginBottom: Spacing.xs,
     borderLeftWidth: 3,
-    borderLeftColor: "#5145CD",
+    borderLeftColor: "#009CFF",
   },
   replyName: {
     fontSize: 12,

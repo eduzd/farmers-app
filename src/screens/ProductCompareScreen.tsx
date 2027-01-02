@@ -140,7 +140,7 @@ export default function ProductCompareScreen() {
             </ThemedText>
 
             <View style={styles.ratingRow}>
-              <Feather name="star" size={14} color="#F5B700" />
+              <Feather name="star" size={14} color="#F29A2E" />
               <ThemedText style={[styles.ratingText, { color: theme.text }]}>
                 {product.rating}
               </ThemedText>
@@ -211,14 +211,14 @@ export default function ProductCompareScreen() {
                           styles.organicBadge,
                           {
                             backgroundColor:
-                              value === "হ্যাঁ" ? theme.primary + "15" : "#E5485D15",
+                              value === "হ্যাঁ" ? theme.primary + "15" : "#DA2F2F15",
                           },
                         ]}
                       >
                         <AppIcon
                           name={value === "হ্যাঁ" ? "check" : "x"}
                           size={14}
-                          color={value === "হ্যাঁ" ? theme.primary : "#E5485D"}
+                          color={value === "হ্যাঁ" ? theme.primary : "#DA2F2F"}
                         />
                       </View>
                     ) : (

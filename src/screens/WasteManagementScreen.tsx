@@ -29,10 +29,10 @@ const SERVICES: any[] = [];
 const DISCUSSIONS: any[] = [];
 
 const TIPS = [
-  { title: "প্লাস্টিক কমান", desc: "কাপড়ের ব্যাগ ব্যবহার করুন", icon: "shopping-bag", color: "#5145CD" },
-  { title: "কম্পোস্ট করুন", desc: "রান্নাঘরের বর্জ্য দিয়ে সার", icon: "feather", color: "#12B886" },
+  { title: "প্লাস্টিক কমান", desc: "কাপড়ের ব্যাগ ব্যবহার করুন", icon: "shopping-bag", color: "#009CFF" },
+  { title: "কম্পোস্ট করুন", desc: "রান্নাঘরের বর্জ্য দিয়ে সার", icon: "feather", color: "#00BB77" },
   { title: "রিসাইকেল করুন", desc: "প্লাস্টিক-কাগজ আলাদা রাখুন", icon: "refresh-cw", color: "#B25E09" },
-  { title: "রিইউজ করুন", desc: "পুরনো জিনিস পুনর্ব্যবহার", icon: "repeat", color: "#5145CD" },
+  { title: "রিইউজ করুন", desc: "পুরনো জিনিস পুনর্ব্যবহার", icon: "repeat", color: "#009CFF" },
 ];
 
 export default function WasteManagementScreen() {
@@ -45,17 +45,17 @@ export default function WasteManagementScreen() {
   return (
     <View style={[styles.container, { backgroundColor: theme.backgroundRoot }]}>
       <LinearGradient
-        colors={isDark ? ["#00875A", "#171A2B"] : ["#D8FFF2", "#D8FFF2"]}
+        colors={isDark ? ["#00BB77", "#202936"] : ["#DEF6ED", "#DEF6ED"]}
         style={styles.headerGradient}
       >
         <View style={styles.statsRow}>
-          <View style={[styles.statCard, { backgroundColor: "#12B88620" }]}>
-            <Feather name="refresh-cw" size={24} color="#12B886" />
+          <View style={[styles.statCard, { backgroundColor: "#00BB7720" }]}>
+            <Feather name="refresh-cw" size={24} color="#00BB77" />
             <ThemedText style={[styles.statValue, { color: theme.text }]}>১২,৫০০ কেজি</ThemedText>
             <ThemedText style={[styles.statLabel, { color: theme.textSecondary }]}>রিসাইকেল হয়েছে</ThemedText>
           </View>
-          <View style={[styles.statCard, { backgroundColor: "#5145CD20" }]}>
-            <Feather name="users" size={24} color="#5145CD" />
+          <View style={[styles.statCard, { backgroundColor: "#009CFF20" }]}>
+            <Feather name="users" size={24} color="#009CFF" />
             <ThemedText style={[styles.statValue, { color: theme.text }]}>৫৬৭</ThemedText>
             <ThemedText style={[styles.statLabel, { color: theme.textSecondary }]}>সদস্য</ThemedText>
           </View>
@@ -128,8 +128,8 @@ export default function WasteManagementScreen() {
               <Animated.View key={service.id} entering={FadeInUp.delay(index * 80).duration(400)}>
                 <View style={[styles.serviceCard, { backgroundColor: theme.card, borderColor: theme.cardBorder }]}>
                   <View style={styles.serviceHeader}>
-                    <View style={[styles.serviceIcon, { backgroundColor: "#12B88620" }]}>
-                      <Feather name="refresh-cw" size={24} color="#12B886" />
+                    <View style={[styles.serviceIcon, { backgroundColor: "#00BB7720" }]}>
+                      <Feather name="refresh-cw" size={24} color="#00BB77" />
                     </View>
                     <View style={styles.serviceInfo}>
                       <ThemedText style={[styles.serviceName, { color: theme.text }]}>{service.name}</ThemedText>
@@ -159,7 +159,7 @@ export default function WasteManagementScreen() {
                   <View style={[styles.serviceFooter, { borderTopColor: theme.cardBorder }]}>
                     <View>
                       <ThemedText style={[styles.priceLabel, { color: theme.textSecondary }]}>ক্রয় মূল্য</ThemedText>
-                      <ThemedText style={[styles.priceValue, { color: "#12B886" }]}>{service.buyPrice}</ThemedText>
+                      <ThemedText style={[styles.priceValue, { color: "#00BB77" }]}>{service.buyPrice}</ThemedText>
                     </View>
                     <View style={styles.serviceActions}>
                       <Pressable style={[styles.callBtn, { backgroundColor: theme.primary + "20" }]}>
@@ -186,7 +186,7 @@ export default function WasteManagementScreen() {
               <Animated.View key={discussion.id} entering={FadeInUp.delay(index * 80).duration(400)}>
                 <Pressable style={[styles.discussionCard, { backgroundColor: theme.card, borderColor: theme.cardBorder }]}>
                   <View style={styles.discussionHeader}>
-                    <View style={[styles.authorAvatar, { backgroundColor: "#12B886" }]}>
+                    <View style={[styles.authorAvatar, { backgroundColor: "#00BB77" }]}>
                       <ThemedText style={styles.authorInitial}>{discussion.author.charAt(0)}</ThemedText>
                     </View>
                     <View style={styles.discussionMeta}>
@@ -194,9 +194,9 @@ export default function WasteManagementScreen() {
                       <ThemedText style={[styles.postTime, { color: theme.textSecondary }]}>{discussion.time}</ThemedText>
                     </View>
                     {discussion.solved ? (
-                      <View style={[styles.solvedBadge, { backgroundColor: "#12B88620" }]}>
-                        <Feather name="check-circle" size={14} color="#12B886" />
-                        <ThemedText style={[styles.solvedText, { color: "#12B886" }]}>সমাধান</ThemedText>
+                      <View style={[styles.solvedBadge, { backgroundColor: "#00BB7720" }]}>
+                        <Feather name="check-circle" size={14} color="#00BB77" />
+                        <ThemedText style={[styles.solvedText, { color: "#00BB77" }]}>সমাধান</ThemedText>
                       </View>
                     ) : null}
                   </View>
@@ -206,8 +206,8 @@ export default function WasteManagementScreen() {
                   </ThemedText>
                   <View style={styles.tagsRow}>
                     {discussion.tags.map((tag: string, i: number) => (
-                      <View key={i} style={[styles.tag, { backgroundColor: "#12B88620" }]}>
-                        <ThemedText style={[styles.tagText, { color: "#12B886" }]}>{tag}</ThemedText>
+                      <View key={i} style={[styles.tag, { backgroundColor: "#00BB7720" }]}>
+                        <ThemedText style={[styles.tagText, { color: "#00BB77" }]}>{tag}</ThemedText>
                       </View>
                     ))}
                   </View>

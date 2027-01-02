@@ -215,7 +215,7 @@ export default function VoiceCallScreen() {
             <Feather name={phase === "listening" ? "send" : "mic"} size={30} color="#fff" />
           </LinearGradient>
         </Pressable>
-        <Pressable testID="ai-call-end" onPress={end} style={[styles.side, { backgroundColor: "#E5484D" }]}>
+        <Pressable testID="ai-call-end" onPress={end} style={[styles.side, { backgroundColor: "#DA2F2F" }]}>
           <Feather name="phone-off" size={22} color="#fff" />
           <Text style={styles.sideText}>{T("End", "শেষ")}</Text>
         </Pressable>

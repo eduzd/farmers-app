@@ -133,7 +133,7 @@ export default function ProductTraceabilityScreen() {
             <View
               style={[
                 styles.timelineDot,
-                { backgroundColor: point.verified ? "#5145CD" : theme.textSecondary },
+                { backgroundColor: point.verified ? "#009CFF" : theme.textSecondary },
               ]}
             >
               <AppIcon
@@ -146,7 +146,7 @@ export default function ProductTraceabilityScreen() {
               <View
                 style={[
                   styles.timelineLine,
-                  { backgroundColor: point.verified ? "#5145CD" : theme.inputBorder },
+                  { backgroundColor: point.verified ? "#009CFF" : theme.inputBorder },
                 ]}
               />
             )}
@@ -155,9 +155,9 @@ export default function ProductTraceabilityScreen() {
             <View style={styles.timelineHeader}>
               <ThemedText style={styles.stageName}>{point.stageBn}</ThemedText>
               {point.verified && (
-                <View style={[styles.verifiedBadge, { backgroundColor: "#5145CD" + "20" }]}>
-                  <Feather name="check" size={10} color="#5145CD" />
-                  <ThemedText style={[styles.verifiedText, { color: "#5145CD" }]}>যাচাই</ThemedText>
+                <View style={[styles.verifiedBadge, { backgroundColor: "#009CFF" + "20" }]}>
+                  <Feather name="check" size={10} color="#009CFF" />
+                  <ThemedText style={[styles.verifiedText, { color: "#009CFF" }]}>যাচাই</ThemedText>
                 </View>
               )}
             </View>
@@ -204,7 +204,7 @@ export default function ProductTraceabilityScreen() {
       >
         <Animated.View entering={FadeIn.duration(400)}>
           <LinearGradient
-            colors={["#00875A", "#171A2B"]}
+            colors={["#00BB77", "#202936"]}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 1 }}
             style={styles.headerCard}
@@ -253,13 +253,13 @@ export default function ProductTraceabilityScreen() {
         <Animated.View entering={FadeInUp.delay(200)}>
           <View style={styles.actionsRow}>
             <Pressable
-              style={[styles.actionButton, { backgroundColor: "#5145CD" }]}
+              style={[styles.actionButton, { backgroundColor: "#009CFF" }]}
               onPress={() => setShowCreateModal(true)}
             >
               <Feather name="plus" size={20} color="#FFF" />
               <ThemedText style={styles.actionButtonText}>নতুন পণ্য</ThemedText>
             </Pressable>
-            <Pressable style={[styles.actionButton, { backgroundColor: "#5145CD" }]}>
+            <Pressable style={[styles.actionButton, { backgroundColor: "#009CFF" }]}>
               <Feather name="download" size={20} color="#FFF" />
               <ThemedText style={styles.actionButtonText}>QR ডাউনলোড</ThemedText>
             </Pressable>
@@ -280,15 +280,15 @@ export default function ProductTraceabilityScreen() {
                     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
                   }}
                 >
-                  <View style={[styles.productIcon, { backgroundColor: product.organic ? "#5145CD" + "20" : theme.primary + "20" }]}>
-                    <Feather name="box" size={24} color={product.organic ? "#5145CD" : theme.primary} />
+                  <View style={[styles.productIcon, { backgroundColor: product.organic ? "#009CFF" + "20" : theme.primary + "20" }]}>
+                    <Feather name="box" size={24} color={product.organic ? "#009CFF" : theme.primary} />
                   </View>
                   <View style={styles.productInfo}>
                     <View style={styles.productHeader}>
                       <ThemedText style={styles.productName}>{product.name}</ThemedText>
                       {product.organic && (
-                        <View style={[styles.organicBadge, { backgroundColor: "#5145CD" + "20" }]}>
-                          <ThemedText style={[styles.organicText, { color: "#5145CD" }]}>জৈব</ThemedText>
+                        <View style={[styles.organicBadge, { backgroundColor: "#009CFF" + "20" }]}>
+                          <ThemedText style={[styles.organicText, { color: "#009CFF" }]}>জৈব</ThemedText>
                         </View>
                       )}
                     </View>
@@ -387,7 +387,7 @@ export default function ProductTraceabilityScreen() {
                         <View style={styles.farmerNameRow}>
                           <ThemedText style={styles.farmerName}>{selectedProduct.farmer.name}</ThemedText>
                           {selectedProduct.farmer.verified && (
-                            <Feather name="check-circle" size={14} color="#5145CD" style={{ marginLeft: 4 }} />
+                            <Feather name="check-circle" size={14} color="#009CFF" style={{ marginLeft: 4 }} />
                           )}
                         </View>
                         <ThemedText style={[styles.farmName, { color: theme.textSecondary }]}>
@@ -405,9 +405,9 @@ export default function ProductTraceabilityScreen() {
                       <ThemedText style={styles.subSectionTitle}>সার্টিফিকেশন</ThemedText>
                       <View style={styles.certificationsList}>
                         {selectedProduct.certifications.map((cert, index) => (
-                          <View key={index} style={[styles.certBadge, { backgroundColor: "#5145CD" + "15" }]}>
-                            <Feather name="award" size={12} color="#5145CD" />
-                            <ThemedText style={[styles.certText, { color: "#5145CD" }]}>{cert}</ThemedText>
+                          <View key={index} style={[styles.certBadge, { backgroundColor: "#009CFF" + "15" }]}>
+                            <Feather name="award" size={12} color="#009CFF" />
+                            <ThemedText style={[styles.certText, { color: "#009CFF" }]}>{cert}</ThemedText>
                           </View>
                         ))}
                       </View>
@@ -494,13 +494,13 @@ export default function ProductTraceabilityScreen() {
                 onPress={() => setNewProduct((prev) => ({ ...prev, organic: !prev.organic }))}
               >
                 <View style={styles.organicToggleContent}>
-                  <Feather name="check-circle" size={20} color="#5145CD" />
+                  <Feather name="check-circle" size={20} color="#009CFF" />
                   <ThemedText style={styles.organicToggleText}>জৈব পণ্য</ThemedText>
                 </View>
                 <View
                   style={[
                     styles.toggle,
-                    { backgroundColor: newProduct.organic ? "#5145CD" : theme.inputBorder },
+                    { backgroundColor: newProduct.organic ? "#009CFF" : theme.inputBorder },
                   ]}
                 >
                   <View

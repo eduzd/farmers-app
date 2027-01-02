@@ -50,18 +50,18 @@ const ANIMAL_TYPES = [
   { id: "goat", name: "Goat", nameBn: "ছাগল", icon: "heart", color: "#8D6E63" },
   { id: "sheep", name: "Sheep", nameBn: "ভেড়া", icon: "heart", color: "#A1887F" },
   { id: "chicken", name: "Chicken", nameBn: "মুরগি", icon: "heart", color: "#B25E09" },
-  { id: "duck", name: "Duck", nameBn: "হাঁস", icon: "heart", color: "#5145CD" },
-  { id: "fish", name: "Fish", nameBn: "মাছ", icon: "heart", color: "#12B886" },
-  { id: "buffalo", name: "Buffalo", nameBn: "মহিষ", icon: "heart", color: "#4A5568" },
+  { id: "duck", name: "Duck", nameBn: "হাঁস", icon: "heart", color: "#009CFF" },
+  { id: "fish", name: "Fish", nameBn: "মাছ", icon: "heart", color: "#00BB77" },
+  { id: "buffalo", name: "Buffalo", nameBn: "মহিষ", icon: "heart", color: "#545454" },
 ];
 
 const INITIAL_ANIMALS: Animal[] = [];
 
 const STATUS_CONFIG = {
-  healthy: { label: "সুস্থ", color: "#5145CD" },
-  sick: { label: "অসুস্থ", color: "#E5485D" },
-  pregnant: { label: "গর্ভবতী", color: "#5145CD" },
-  sold: { label: "বিক্রি", color: "#4A5568" },
+  healthy: { label: "সুস্থ", color: "#009CFF" },
+  sick: { label: "অসুস্থ", color: "#DA2F2F" },
+  pregnant: { label: "গর্ভবতী", color: "#009CFF" },
+  sold: { label: "বিক্রি", color: "#545454" },
 };
 
 export default function LivestockTrackerScreen() {
@@ -209,9 +209,9 @@ export default function LivestockTrackerScreen() {
 
   const renderHealthRecord = (record: HealthRecord, index: number) => {
     const typeConfig = {
-      vaccination: { icon: "shield" as const, color: "#5145CD", label: "টিকা" },
-      treatment: { icon: "activity" as const, color: "#E5485D", label: "চিকিৎসা" },
-      checkup: { icon: "eye" as const, color: "#5145CD", label: "পরীক্ষা" },
+      vaccination: { icon: "shield" as const, color: "#009CFF", label: "টিকা" },
+      treatment: { icon: "activity" as const, color: "#DA2F2F", label: "চিকিৎসা" },
+      checkup: { icon: "eye" as const, color: "#009CFF", label: "পরীক্ষা" },
       weight: { icon: "trending-up" as const, color: "#B25E09", label: "ওজন" },
     }[record.type];
 
@@ -301,10 +301,10 @@ export default function LivestockTrackerScreen() {
         {sickAnimals > 0 && (
           <Animated.View entering={FadeInUp.delay(100)}>
             <View style={[styles.alertCard, { backgroundColor: "#FFEBEE" }]}>
-              <Feather name="alert-circle" size={20} color="#E5485D" />
+              <Feather name="alert-circle" size={20} color="#DA2F2F" />
               <View style={styles.alertContent}>
-                <ThemedText style={[styles.alertTitle, { color: "#E5485D" }]}>স্বাস্থ্য সতর্কতা</ThemedText>
-                <ThemedText style={[styles.alertText, { color: "#E5485D" }]}>
+                <ThemedText style={[styles.alertTitle, { color: "#DA2F2F" }]}>স্বাস্থ্য সতর্কতা</ThemedText>
+                <ThemedText style={[styles.alertText, { color: "#DA2F2F" }]}>
                   {sickAnimals} টি পশু অসুস্থ
                 </ThemedText>
               </View>

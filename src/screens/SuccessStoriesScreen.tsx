@@ -83,9 +83,9 @@ export default function SuccessStoriesScreen() {
           </ThemedText>
 
           <View style={styles.achievementRow}>
-            <View style={[styles.achievementCard, { backgroundColor: "#5145CD" + "15" }]}>
-              <Feather name="award" size={14} color="#5145CD" />
-              <ThemedText style={[styles.achievementText, { color: "#5145CD" }]}>
+            <View style={[styles.achievementCard, { backgroundColor: "#009CFF" + "15" }]}>
+              <Feather name="award" size={14} color="#009CFF" />
+              <ThemedText style={[styles.achievementText, { color: "#009CFF" }]}>
                 {item.achievement}
               </ThemedText>
             </View>
@@ -106,7 +106,7 @@ export default function SuccessStoriesScreen() {
               </ThemedText>
             </View>
             <View style={styles.statItem}>
-              <Feather name="heart" size={14} color="#E5485D" />
+              <Feather name="heart" size={14} color="#DA2F2F" />
               <ThemedText style={[styles.statText, { color: theme.textSecondary }]}>
                 {item.likes}
               </ThemedText>

@@ -140,7 +140,7 @@ export default function App() {
     <ErrorBoundary>
       <QueryClientProvider client={queryClient}>
         <SafeAreaProvider>
-          <GestureHandlerRootView style={[styles.root, isWebFrame && { backgroundColor: isDark ? "#05090E" : "#E3E9E4" }]}>
+          <GestureHandlerRootView style={[styles.root, isWebFrame && { backgroundColor: isDark ? "#0A0E13" : "#F5F5F5" }]}>
             <View style={[styles.frame, { backgroundColor: theme.backgroundRoot }]}>
             <KeyboardProvider>
               <SyncProvider>

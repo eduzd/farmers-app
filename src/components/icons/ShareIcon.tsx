@@ -8,7 +8,7 @@ type Props = { size?: number; color?: string; style?: StyleProp<ViewStyle> | any
 // three filled dots joined by bold links that widen into the dots.
 // This is THE share icon of the app: every share button (profile, posts, shop, product, polls,
 // groups, tips, referral, invoices...) draws it, so it looks the same everywhere.
-export function ShareIcon({ size = 20, color = "#171A2B", style, testID }: Props) {
+export function ShareIcon({ size = 20, color = "#202936", style, testID }: Props) {
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" fill={color} style={style} testID={testID}>
       <Path d="M6.45 14.18C13.59 9.01 10.97 10.21 19.55 8.18L17.55 3.82C10.41 8.99 13.03 7.79 4.45 9.82Z" fill={color} />

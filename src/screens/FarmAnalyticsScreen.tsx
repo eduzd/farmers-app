@@ -70,10 +70,10 @@ export default function FarmAnalyticsScreen() {
                 <AppIcon
                   name={stat.change.startsWith("+") ? "arrow-up" : "arrow-down"}
                   size={12}
-                  color={stat.change.startsWith("+") ? "#12B886" : "#E5485D"}
+                  color={stat.change.startsWith("+") ? "#00BB77" : "#DA2F2F"}
                 />
                 <ThemedText
-                  style={[styles.statChangeText, { color: stat.change.startsWith("+") ? "#12B886" : "#E5485D" }]}
+                  style={[styles.statChangeText, { color: stat.change.startsWith("+") ? "#00BB77" : "#DA2F2F" }]}
                 >
                   {stat.change}
                 </ThemedText>

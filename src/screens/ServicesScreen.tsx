@@ -42,7 +42,7 @@ const SERVICES: ServiceItem[] = [
     title: "বিশেষজ্ঞ",
     subtitle: "কৃষি বিশেষজ্ঞদের সাথে কথা বলুন",
     icon: "award",
-    colors: ["#4ECDC4", "#12B886"],
+    colors: ["#4ECDC4", "#00BB77"],
     route: "Experts",
   },
   {
@@ -74,9 +74,9 @@ const SERVICES: ServiceItem[] = [
     title: "ভয়েস রুম",
     subtitle: "লাইভ অডিও আলোচনা",
     icon: "radio",
-    colors: ["#F472B6", "#F472B6"],
+    colors: ["#FF4BB7", "#FF4BB7"],
     badge: "LIVE",
-    badgeColor: "#E5485D",
+    badgeColor: "#DA2F2F",
     route: "VoiceRooms",
   },
   {
@@ -84,7 +84,7 @@ const SERVICES: ServiceItem[] = [
     title: "বিশেষজ্ঞ প্রশ্নোত্তর",
     subtitle: "লাইভ সেশনে জিজ্ঞাসা করুন",
     icon: "help-circle",
-    colors: ["#12B886", "#27AE60"],
+    colors: ["#00BB77", "#27AE60"],
     route: "ExpertQA",
   },
   {
@@ -100,9 +100,9 @@ const SERVICES: ServiceItem[] = [
     title: "স্টোরি",
     subtitle: "২৪ ঘণ্টার আপডেট",
     icon: "circle",
-    colors: ["#E5485D", "#F472B6"],
+    colors: ["#DA2F2F", "#FF4BB7"],
     badge: "NEW",
-    badgeColor: "#F472B6",
+    badgeColor: "#FF4BB7",
     route: "Stories",
   },
   {
@@ -112,7 +112,7 @@ const SERVICES: ServiceItem[] = [
     icon: "bell",
     colors: ["#B25E09", "#B25E09"],
     badge: "3",
-    badgeColor: "#E5485D",
+    badgeColor: "#DA2F2F",
     route: "Notifications",
   },
   {
@@ -120,7 +120,7 @@ const SERVICES: ServiceItem[] = [
     title: "লিডারবোর্ড",
     subtitle: "সেরা কৃষকদের দেখুন",
     icon: "trending-up",
-    colors: ["#F5B700", "#B25E09"],
+    colors: ["#F29A2E", "#B25E09"],
     route: "Leaderboard",
   },
   {
@@ -128,7 +128,7 @@ const SERVICES: ServiceItem[] = [
     title: "ব্যবহারকারী খুঁজুন",
     subtitle: "কৃষক ও বিশেষজ্ঞ খুঁজুন",
     icon: "search",
-    colors: ["#12B886", "#6C63FF"],
+    colors: ["#00BB77", "#37B1FF"],
     route: "UserSearch",
   },
   {
@@ -136,7 +136,7 @@ const SERVICES: ServiceItem[] = [
     title: "ঘোষণা",
     subtitle: "গুরুত্বপূর্ণ নোটিশ",
     icon: "volume-2",
-    colors: ["#4A5568", "#4A5568"],
+    colors: ["#545454", "#545454"],
     route: "Announcements",
   },
   {
@@ -144,9 +144,9 @@ const SERVICES: ServiceItem[] = [
     title: "রিওয়ার্ড",
     subtitle: "পয়েন্ট আয় করুন",
     icon: "gift",
-    colors: ["#5145CD", "#5145CD"],
+    colors: ["#009CFF", "#009CFF"],
     badge: "3,500",
-    badgeColor: "#5145CD",
+    badgeColor: "#009CFF",
     route: "Rewards",
   },
   {
@@ -154,9 +154,9 @@ const SERVICES: ServiceItem[] = [
     title: "লাইভ স্ট্রিম",
     subtitle: "লাইভ ভিডিও দেখুন",
     icon: "video",
-    colors: ["#E5485D", "#E5485D"],
+    colors: ["#DA2F2F", "#DA2F2F"],
     badge: "LIVE",
-    badgeColor: "#E5485D",
+    badgeColor: "#DA2F2F",
     route: "LiveStream",
   },
   {
@@ -172,9 +172,9 @@ const SERVICES: ServiceItem[] = [
     title: "চ্যালেঞ্জ",
     subtitle: "পুরস্কার জিতুন",
     icon: "award",
-    colors: ["#F5B700", "#F5B700"],
+    colors: ["#F29A2E", "#F29A2E"],
     badge: "NEW",
-    badgeColor: "#F5B700",
+    badgeColor: "#F29A2E",
     route: "Challenges",
   },
   {
@@ -182,7 +182,7 @@ const SERVICES: ServiceItem[] = [
     title: "দৈনিক চেক-ইন",
     subtitle: "প্রতিদিন পয়েন্ট পান",
     icon: "calendar",
-    colors: ["#5145CD", "#6C63FF"],
+    colors: ["#009CFF", "#37B1FF"],
     route: "DailyCheckIn",
   },
   {
@@ -190,7 +190,7 @@ const SERVICES: ServiceItem[] = [
     title: "ফিচার্ড কৃষক",
     subtitle: "সেরা কৃষকদের দেখুন",
     icon: "star",
-    colors: ["#5145CD", "#5145CD"],
+    colors: ["#009CFF", "#009CFF"],
     route: "FeaturedFarmers",
   },
   {
@@ -198,7 +198,7 @@ const SERVICES: ServiceItem[] = [
     title: "জ্ঞানভাণ্ডার",
     subtitle: "কৃষি তথ্য ভাণ্ডার",
     icon: "book",
-    colors: ["#5145CD", "#5145CD"],
+    colors: ["#009CFF", "#009CFF"],
     route: "KnowledgeWiki",
   },
   {
@@ -206,7 +206,7 @@ const SERVICES: ServiceItem[] = [
     title: "মেন্টরশিপ",
     subtitle: "অভিজ্ঞদের কাছ থেকে শিখুন",
     icon: "user-check",
-    colors: ["#12B886", "#6C63FF"],
+    colors: ["#00BB77", "#37B1FF"],
     route: "Mentorship",
   },
   {
@@ -214,7 +214,7 @@ const SERVICES: ServiceItem[] = [
     title: "ফসল বিশ্বকোষ",
     subtitle: "সব ফসল সম্পর্কে জানুন",
     icon: "book-open",
-    colors: ["#12B886", "#12B886"],
+    colors: ["#00BB77", "#00BB77"],
     route: "CropEncyclopedia",
   },
   {
@@ -230,7 +230,7 @@ const SERVICES: ServiceItem[] = [
     title: "দক্ষতা বিনিময়",
     subtitle: "জ্ঞান শেয়ার করুন",
     icon: "refresh-cw",
-    colors: ["#5145CD", "#5145CD"],
+    colors: ["#009CFF", "#009CFF"],
     route: "SkillExchange",
   },
   {
@@ -238,7 +238,7 @@ const SERVICES: ServiceItem[] = [
     title: "কমিউনিটি স্ট্যাটস",
     subtitle: "রিয়েল-টাইম ডাটা",
     icon: "bar-chart",
-    colors: ["#4A5568", "#4A5568"],
+    colors: ["#545454", "#545454"],
     route: "CommunityStats",
   },
   {
@@ -254,7 +254,7 @@ const SERVICES: ServiceItem[] = [
     title: "হেল্প সেন্টার",
     subtitle: "সহায়তা নিন",
     icon: "life-buoy",
-    colors: ["#F472B6", "#F472B6"],
+    colors: ["#FF4BB7", "#FF4BB7"],
     route: "HelpCenter",
   },
   {
@@ -262,7 +262,7 @@ const SERVICES: ServiceItem[] = [
     title: "কার্যকলাপ",
     subtitle: "সাম্প্রতিক কার্যকলাপ",
     icon: "activity",
-    colors: ["#5145CD", "#512DA8"],
+    colors: ["#009CFF", "#512DA8"],
     route: "ActivityFeed",
   },
   {
@@ -270,9 +270,9 @@ const SERVICES: ServiceItem[] = [
     title: "QR স্ক্যানার",
     subtitle: "পণ্য ও বিক্রেতা যাচাই",
     icon: "maximize",
-    colors: ["#1E88E5", "#5145CD"],
+    colors: ["#1E88E5", "#009CFF"],
     badge: "NEW",
-    badgeColor: "#5145CD",
+    badgeColor: "#009CFF",
     route: "QRScanner",
   },
   {
@@ -280,7 +280,7 @@ const SERVICES: ServiceItem[] = [
     title: "ফার্ম অ্যানালিটিক্স",
     subtitle: "উৎপাদন ও আয়ের বিশ্লেষণ",
     icon: "pie-chart",
-    colors: ["#12B886", "#00695C"],
+    colors: ["#00BB77", "#00695C"],
     route: "FarmAnalytics",
   },
   {
@@ -288,9 +288,9 @@ const SERVICES: ServiceItem[] = [
     title: "পশু চিকিৎসা",
     subtitle: "ভেটেরিনারি সেবা",
     icon: "heart",
-    colors: ["#E5485D", "#E5485D"],
+    colors: ["#DA2F2F", "#DA2F2F"],
     badge: "জরুরি",
-    badgeColor: "#E5485D",
+    badgeColor: "#DA2F2F",
     route: "Veterinary",
   },
   {
@@ -316,7 +316,7 @@ const SERVICES: ServiceItem[] = [
     title: "মূল্য সতর্কতা",
     subtitle: "দাম পরিবর্তনের নোটিশ",
     icon: "bell",
-    colors: ["#43A047", "#5145CD"],
+    colors: ["#43A047", "#009CFF"],
     route: "PriceAlert",
   },
   {
@@ -340,7 +340,7 @@ const SERVICES: ServiceItem[] = [
     title: "গুণমান পরীক্ষা",
     subtitle: "ল্যাব টেস্টিং সেবা",
     icon: "check-square",
-    colors: ["#6C63FF", "#00838F"],
+    colors: ["#37B1FF", "#00838F"],
     route: "QualityTesting",
   },
   {
@@ -348,9 +348,9 @@ const SERVICES: ServiceItem[] = [
     title: "স্বাস্থ্য সেবা",
     subtitle: "ডাক্তার খুঁজুন ও আলোচনা",
     icon: "plus-circle",
-    colors: ["#E5485D", "#E5485D"],
+    colors: ["#DA2F2F", "#DA2F2F"],
     badge: "NEW",
-    badgeColor: "#E5485D",
+    badgeColor: "#DA2F2F",
     route: "MedicalServices",
   },
   {
@@ -358,9 +358,9 @@ const SERVICES: ServiceItem[] = [
     title: "ভূমি সেবা",
     subtitle: "জমি সমস্যা ও সমাধান",
     icon: "map",
-    colors: ["#00875A", "#00875A"],
+    colors: ["#00BB77", "#00BB77"],
     badge: "NEW",
-    badgeColor: "#12B886",
+    badgeColor: "#00BB77",
     route: "LandServices",
   },
   {
@@ -368,9 +368,9 @@ const SERVICES: ServiceItem[] = [
     title: "বর্জ্য ব্যবস্থাপনা",
     subtitle: "রিসাইক্লিং ও পরিবেশ",
     icon: "trash-2",
-    colors: ["#12B886", "#5145CD"],
+    colors: ["#00BB77", "#009CFF"],
     badge: "NEW",
-    badgeColor: "#12B886",
+    badgeColor: "#00BB77",
     route: "WasteManagement",
   },
   {
@@ -380,7 +380,7 @@ const SERVICES: ServiceItem[] = [
     icon: "droplet",
     colors: ["#0284C7", "#0369A1"],
     badge: "NEW",
-    badgeColor: "#5145CD",
+    badgeColor: "#009CFF",
     route: "WaterServices",
   },
   {
@@ -439,7 +439,7 @@ export default function ServicesScreen() {
           <View
             style={[
               styles.badge,
-              { backgroundColor: service.badgeColor || "#E5485D" },
+              { backgroundColor: service.badgeColor || "#DA2F2F" },
             ]}
           >
             <ThemedText style={styles.badgeText}>{service.badge}</ThemedText>
@@ -451,7 +451,7 @@ export default function ServicesScreen() {
 
   return (
     <LinearGradient
-      colors={isDark ? [theme.backgroundRoot, theme.backgroundRoot] : ["#F0F2F8", "#e9ecef"]}
+      colors={isDark ? [theme.backgroundRoot, theme.backgroundRoot] : ["#F9F9F9", "#e9ecef"]}
       style={styles.container}
     >
       <ScrollView
@@ -475,7 +475,7 @@ export default function ServicesScreen() {
 
         <View style={styles.categorySeparator}>
           <View style={[styles.separatorLine, { backgroundColor: theme.cardBorder }]} />
-          <ThemedText style={[styles.categoryLabel, { color: theme.textSecondary, backgroundColor: isDark ? theme.backgroundRoot : "#F0F2F8" }]}>
+          <ThemedText style={[styles.categoryLabel, { color: theme.textSecondary, backgroundColor: isDark ? theme.backgroundRoot : "#F9F9F9" }]}>
             কমিউনিটি
           </ThemedText>
           <View style={[styles.separatorLine, { backgroundColor: theme.cardBorder }]} />
@@ -487,7 +487,7 @@ export default function ServicesScreen() {
 
         <View style={styles.categorySeparator}>
           <View style={[styles.separatorLine, { backgroundColor: theme.cardBorder }]} />
-          <ThemedText style={[styles.categoryLabel, { color: theme.textSecondary, backgroundColor: isDark ? theme.backgroundRoot : "#F0F2F8" }]}>
+          <ThemedText style={[styles.categoryLabel, { color: theme.textSecondary, backgroundColor: isDark ? theme.backgroundRoot : "#F9F9F9" }]}>
             শিক্ষা ও জ্ঞান
           </ThemedText>
           <View style={[styles.separatorLine, { backgroundColor: theme.cardBorder }]} />
@@ -499,7 +499,7 @@ export default function ServicesScreen() {
 
         <View style={styles.categorySeparator}>
           <View style={[styles.separatorLine, { backgroundColor: theme.cardBorder }]} />
-          <ThemedText style={[styles.categoryLabel, { color: theme.textSecondary, backgroundColor: isDark ? theme.backgroundRoot : "#F0F2F8" }]}>
+          <ThemedText style={[styles.categoryLabel, { color: theme.textSecondary, backgroundColor: isDark ? theme.backgroundRoot : "#F9F9F9" }]}>
             অন্যান্য সেবা
           </ThemedText>
           <View style={[styles.separatorLine, { backgroundColor: theme.cardBorder }]} />

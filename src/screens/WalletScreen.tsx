@@ -38,8 +38,8 @@ interface PaymentMethod {
 const PAYMENT_METHODS: PaymentMethod[] = [
   { id: "bkash", name: "বিকাশ", icon: "smartphone", color: "#E2136E" },
   { id: "nagad", name: "নগদ", icon: "smartphone", color: "#F26522" },
-  { id: "rocket", name: "রকেট", icon: "smartphone", color: "#5145CD" },
-  { id: "bank", name: "ব্যাংক ট্রান্সফার", icon: "credit-card", color: "#5145CD" },
+  { id: "rocket", name: "রকেট", icon: "smartphone", color: "#009CFF" },
+  { id: "bank", name: "ব্যাংক ট্রান্সফার", icon: "credit-card", color: "#009CFF" },
 ];
 
 export default function WalletScreen() {
@@ -127,14 +127,14 @@ export default function WalletScreen() {
               backgroundColor:
                 transaction.type === "credit"
                   ? theme.primary + "15"
-                  : "#E5485D15",
+                  : "#DA2F2F15",
             },
           ]}
         >
           <AppIcon
             name={transaction.type === "credit" ? "arrow-down-left" : "arrow-up-right"}
             size={20}
-            color={transaction.type === "credit" ? theme.primary : "#E5485D"}
+            color={transaction.type === "credit" ? theme.primary : "#DA2F2F"}
           />
         </View>
 
@@ -150,7 +150,7 @@ export default function WalletScreen() {
         <ThemedText
           style={[
             styles.transactionAmount,
-            { color: transaction.type === "credit" ? theme.primary : "#E5485D" },
+            { color: transaction.type === "credit" ? theme.primary : "#DA2F2F" },
           ]}
         >
           {transaction.type === "credit" ? "+" : "-"}৳{transaction.amount}
@@ -370,8 +370,8 @@ export default function WalletScreen() {
 
       <View style={styles.statsRow}>
         <View style={[styles.statCard, { backgroundColor: theme.card }]}>
-          <Feather name="trending-up" size={20} color="#5145CD" />
-          <ThemedText style={[styles.statAmount, { color: "#5145CD" }]}>
+          <Feather name="trending-up" size={20} color="#009CFF" />
+          <ThemedText style={[styles.statAmount, { color: "#009CFF" }]}>
             ৳{wallet.income.toLocaleString()}
           </ThemedText>
           <ThemedText style={[styles.statLabel, { color: theme.textSecondary }]}>
@@ -380,8 +380,8 @@ export default function WalletScreen() {
         </View>
 
         <View style={[styles.statCard, { backgroundColor: theme.card }]}>
-          <Feather name="trending-down" size={20} color="#E5485D" />
-          <ThemedText style={[styles.statAmount, { color: "#E5485D" }]}>
+          <Feather name="trending-down" size={20} color="#DA2F2F" />
+          <ThemedText style={[styles.statAmount, { color: "#DA2F2F" }]}>
             ৳{wallet.spent.toLocaleString()}
           </ThemedText>
           <ThemedText style={[styles.statLabel, { color: theme.textSecondary }]}>

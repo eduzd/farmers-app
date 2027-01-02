@@ -44,10 +44,10 @@ type Cfg = {
   updatedAt: string | null;
 };
 
-const OK = "#00875A";
-const BAD = "#E5485D";
+const OK = "#00BB77";
+const BAD = "#DA2F2F";
 const WARN = "#B25E09";
-const GREY = "#7A8CA3";
+const GREY = "#545454";
 /** Which languages each voice company can speak. HeyGen has no Bangla. */
 const SPEAKS: Record<string, ("bn" | "en")[]> = { openai: ["bn", "en"], elevenlabs: ["bn", "en"], gemini: ["bn", "en"], heygen: ["en"], compatible: ["bn", "en"] };
 const speaks = (company: string, lang: "bn" | "en") => (SPEAKS[company] || ["bn", "en"]).includes(lang);

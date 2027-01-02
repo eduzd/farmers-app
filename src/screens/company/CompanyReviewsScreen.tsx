@@ -87,7 +87,7 @@ export default function CompanyReviewsScreen() {
             key={star}
             name="star"
             size={size}
-            color={star <= rating ? "#F5B700" : theme.textSecondary + "40"}
+            color={star <= rating ? "#F29A2E" : theme.textSecondary + "40"}
           />
         ))}
       </View>
@@ -118,7 +118,7 @@ export default function CompanyReviewsScreen() {
           <View style={styles.reviewNameRow}>
             <ThemedText type="h4">{item.userName}</ThemedText>
             {item.verified ? (
-              <View style={[styles.verifiedBadge, { backgroundColor: "#12B886" }]}>
+              <View style={[styles.verifiedBadge, { backgroundColor: "#00BB77" }]}>
                 <Feather name="check" size={10} color="#FFFFFF" />
               </View>
             ) : null}
@@ -240,12 +240,12 @@ export default function CompanyReviewsScreen() {
                     <ThemedText style={[styles.breakdownLabel, { color: theme.textSecondary }]}>
                       {rating}
                     </ThemedText>
-                    <Feather name="star" size={12} color="#F5B700" />
+                    <Feather name="star" size={12} color="#F29A2E" />
                     <View style={[styles.breakdownBarBg, { backgroundColor: theme.surface }]}>
                       <View
                         style={[
                           styles.breakdownBar,
-                          { backgroundColor: "#F5B700", width: `${getRatingPercentage(rating)}%` },
+                          { backgroundColor: "#F29A2E", width: `${getRatingPercentage(rating)}%` },
                         ]}
                       />
                     </View>
@@ -259,7 +259,7 @@ export default function CompanyReviewsScreen() {
 
             <View style={styles.satisfactionRow}>
               <View style={styles.satisfactionItem}>
-                <Feather name="smile" size={20} color="#12B886" />
+                <Feather name="smile" size={20} color="#00BB77" />
                 <View>
                   <ThemedText style={styles.satisfactionValue}>৯৮%</ThemedText>
                   <ThemedText style={[styles.satisfactionLabel, { color: theme.textSecondary }]}>
@@ -269,7 +269,7 @@ export default function CompanyReviewsScreen() {
               </View>
               <View style={[styles.satisfactionDivider, { backgroundColor: theme.cardBorder }]} />
               <View style={styles.satisfactionItem}>
-                <Feather name="repeat" size={20} color="#5145CD" />
+                <Feather name="repeat" size={20} color="#009CFF" />
                 <View>
                   <ThemedText style={styles.satisfactionValue}>৮৫%</ThemedText>
                   <ThemedText style={[styles.satisfactionLabel, { color: theme.textSecondary }]}>

@@ -267,7 +267,7 @@ export default function ExpertQAScreen() {
       {item.answer && item.expert ? (
         <View style={[styles.answerSection, { backgroundColor: theme.backgroundRoot }]}>
           <View style={styles.answerHeader}>
-            <View style={[styles.expertAvatarSmall, { backgroundColor: "#5145CD" }]}>
+            <View style={[styles.expertAvatarSmall, { backgroundColor: "#009CFF" }]}>
               <ThemedText style={styles.expertInitialsSmall}>
                 {item.expert.initials}
               </ThemedText>
@@ -551,12 +551,12 @@ const styles = StyleSheet.create({
     width: 8,
     height: 8,
     borderRadius: 4,
-    backgroundColor: "#E5485D",
+    backgroundColor: "#DA2F2F",
   },
   liveLabel: {
     fontSize: 16,
     fontWeight: "600",
-    color: "#E5485D",
+    color: "#DA2F2F",
   },
   liveScroll: {
     gap: Spacing.md,
@@ -709,7 +709,7 @@ const styles = StyleSheet.create({
     width: 12,
     height: 12,
     borderRadius: 6,
-    backgroundColor: "#E5485D",
+    backgroundColor: "#DA2F2F",
     alignItems: "center",
     justifyContent: "center",
   },

@@ -344,7 +344,7 @@ export default function BulkOrderScreen() {
                         <ThemedText style={[styles.priceLabel, { color: theme.textSecondary }]}>
                           {tr("সাশ্রয়")}
                         </ThemedText>
-                        <ThemedText style={[styles.priceValue, { color: "#12B886" }]}>
+                        <ThemedText style={[styles.priceValue, { color: "#00BB77" }]}>
                           ৳{priceInfo.savings.toLocaleString()}
                         </ThemedText>
                       </View>

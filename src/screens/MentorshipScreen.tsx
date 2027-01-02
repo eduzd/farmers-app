@@ -60,16 +60,16 @@ export default function MentorshipScreen() {
           <View style={styles.mentorInfo}>
             <View style={styles.mentorNameRow}>
               <ThemedText style={[styles.mentorName, { color: theme.text }]}>{item.name}</ThemedText>
-              <Feather name="check-circle" size={14} color="#5145CD" />
+              <Feather name="check-circle" size={14} color="#009CFF" />
             </View>
             <ThemedText style={[styles.mentorSpecialty, { color: theme.primary }]}>{item.specialty}</ThemedText>
             <ThemedText style={[styles.mentorExperience, { color: theme.textSecondary }]}>
               {item.experience} অভিজ্ঞতা
             </ThemedText>
           </View>
-          <View style={[styles.availabilityBadge, { backgroundColor: item.isAvailable ? "#5145CD15" : "#E5485D15" }]}>
-            <View style={[styles.availabilityDot, { backgroundColor: item.isAvailable ? "#5145CD" : "#E5485D" }]} />
-            <ThemedText style={[styles.availabilityText, { color: item.isAvailable ? "#5145CD" : "#E5485D" }]}>
+          <View style={[styles.availabilityBadge, { backgroundColor: item.isAvailable ? "#009CFF15" : "#DA2F2F15" }]}>
+            <View style={[styles.availabilityDot, { backgroundColor: item.isAvailable ? "#009CFF" : "#DA2F2F" }]} />
+            <ThemedText style={[styles.availabilityText, { color: item.isAvailable ? "#009CFF" : "#DA2F2F" }]}>
               {item.isAvailable ? "উপলব্ধ" : "ব্যস্ত"}
             </ThemedText>
           </View>
@@ -89,7 +89,7 @@ export default function MentorshipScreen() {
 
         <View style={styles.mentorStats}>
           <View style={styles.statItem}>
-            <Feather name="star" size={14} color="#F5B700" />
+            <Feather name="star" size={14} color="#F29A2E" />
             <ThemedText style={[styles.statValue, { color: theme.text }]}>{item.rating}</ThemedText>
             <ThemedText style={[styles.statLabel, { color: theme.textSecondary }]}>({item.reviews})</ThemedText>
           </View>

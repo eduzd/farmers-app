@@ -38,10 +38,10 @@ export interface AvatarOption {
 }
 
 const BACKGROUNDS = [
-  "#FFF1DE", "#ECEBFF", "#FCE7F3", "#D8FFF2", "#FEE2E2", 
-  "#E0E7FF", "#CFFAFE", "#FDE68A", "#C7D2FE", "#B0FFE2",
-  "#FBCFE8", "#CFEBFF", "#FED7AA", "#DDD6FE", "#B0FFE2",
-  "#F5D0FE", "#D8FFF2", "#FECACA", "#C4B5FD", "#6EE7B7",
+  "#FDF2E4", "#E3F4FF", "#FFE8F6", "#DEF6ED", "#FAE4E4", 
+  "#E0E7FF", "#CFFAFE", "#FDE68A", "#C7D2FE", "#DEF6ED",
+  "#FFE8F6", "#CFEBFF", "#FED7AA", "#E3F4FF", "#DEF6ED",
+  "#F5D0FE", "#DEF6ED", "#FECACA", "#C4B5FD", "#6EE7B7",
 ];
 
 export const AVATAR_OPTIONS: AvatarOption[] = Array.from({ length: 30 }, (_, i) => ({

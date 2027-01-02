@@ -50,12 +50,12 @@ const getTypeIcon = (type: string): keyof typeof Feather.glyphMap => {
 
 const getTypeColor = (type: string) => {
   const colors: Record<string, string> = {
-    post: "#5145CD",
-    product: "#5145CD",
+    post: "#009CFF",
+    product: "#009CFF",
     article: "#B25E09",
-    video: "#E5485D",
+    video: "#DA2F2F",
   };
-  return colors[type] || "#4A5568";
+  return colors[type] || "#545454";
 };
 
 export default function SavedPostsScreen() {

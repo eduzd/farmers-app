@@ -311,18 +311,18 @@ export const FISH_DATA: Fish[] = [
 
 const getDifficultyConfig = (difficulty: string) => {
   const configs: Record<string, { color: string; label: string }> = {
-    easy: { color: "#5145CD", label: "সহজ" },
+    easy: { color: "#009CFF", label: "সহজ" },
     medium: { color: "#B25E09", label: "মাঝারি" },
-    hard: { color: "#E5485D", label: "কঠিন" },
+    hard: { color: "#DA2F2F", label: "কঠিন" },
   };
   return configs[difficulty] || configs.easy;
 };
 
 const getProfitabilityConfig = (profitability: string) => {
   const configs: Record<string, { color: string; label: string }> = {
-    low: { color: "#7A8CA3", label: "কম" },
+    low: { color: "#545454", label: "কম" },
     medium: { color: "#B25E09", label: "মাঝারি" },
-    high: { color: "#5145CD", label: "বেশি" },
+    high: { color: "#009CFF", label: "বেশি" },
   };
   return configs[profitability] || configs.medium;
 };

@@ -101,7 +101,7 @@ const styles = StyleSheet.create({
   sub: { color: "rgba(255,255,255,0.92)", fontSize: 12, lineHeight: 16 },
   close: { backgroundColor: "#fff", borderRadius: 16, paddingHorizontal: 14, height: 32, alignItems: "center", justifyContent: "center" },
   closeText: { fontWeight: "800", fontSize: 13 },
-  warn: { flexDirection: "row", alignItems: "center", gap: 6, marginTop: 8, backgroundColor: "#FFF1DE", borderRadius: 10, paddingHorizontal: 10, paddingVertical: 6, width: "100%", maxWidth: 920, alignSelf: "center" },
+  warn: { flexDirection: "row", alignItems: "center", gap: 6, marginTop: 8, backgroundColor: "#FDF2E4", borderRadius: 10, paddingHorizontal: 10, paddingVertical: 6, width: "100%", maxWidth: 920, alignSelf: "center" },
   warnText: { color: "#B25E09", fontSize: 12, fontWeight: "600", flex: 1, lineHeight: 16 },
   note: { position: "absolute", left: 16, right: 16, alignSelf: "center", maxWidth: 480, marginHorizontal: "auto" as any, flexDirection: "row", alignItems: "center", gap: 8, backgroundColor: "rgba(15,23,42,0.92)", borderRadius: 14, paddingHorizontal: 14, paddingVertical: 10, zIndex: 50 },
   noteText: { color: "#fff", fontSize: 13, fontWeight: "600", flexShrink: 1 },

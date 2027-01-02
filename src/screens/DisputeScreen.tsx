@@ -22,11 +22,11 @@ import { AppIcon } from "@/components/icons/AppIcon";
 const getStatusConfig = (status: Dispute["status"]) => {
   const configs: Record<string, { color: string; labelBn: string; labelEn: string; icon: string }> = {
     open: { color: "#B25E09", labelBn: "খোলা", labelEn: "Open", icon: "alert-circle" },
-    under_review: { color: "#5145CD", labelBn: "পর্যালোচনায়", labelEn: "Under Review", icon: "eye" },
-    awaiting_seller: { color: "#5145CD", labelBn: "সেলারের অপেক্ষায়", labelEn: "Awaiting Seller", icon: "clock" },
-    awaiting_buyer: { color: "#5145CD", labelBn: "ক্রেতার অপেক্ষায়", labelEn: "Awaiting Buyer", icon: "clock" },
-    resolved: { color: "#5145CD", labelBn: "সমাধান হয়েছে", labelEn: "Resolved", icon: "check-circle" },
-    closed: { color: "#7A8CA3", labelBn: "বন্ধ", labelEn: "Closed", icon: "x-circle" },
+    under_review: { color: "#009CFF", labelBn: "পর্যালোচনায়", labelEn: "Under Review", icon: "eye" },
+    awaiting_seller: { color: "#009CFF", labelBn: "সেলারের অপেক্ষায়", labelEn: "Awaiting Seller", icon: "clock" },
+    awaiting_buyer: { color: "#009CFF", labelBn: "ক্রেতার অপেক্ষায়", labelEn: "Awaiting Buyer", icon: "clock" },
+    resolved: { color: "#009CFF", labelBn: "সমাধান হয়েছে", labelEn: "Resolved", icon: "check-circle" },
+    closed: { color: "#545454", labelBn: "বন্ধ", labelEn: "Closed", icon: "x-circle" },
   };
   return configs[status] || configs.open;
 };
@@ -516,7 +516,7 @@ const styles = StyleSheet.create({
     width: 20,
     height: 20,
     borderRadius: 10,
-    backgroundColor: "#E5485D",
+    backgroundColor: "#DA2F2F",
     justifyContent: "center",
     alignItems: "center",
   },

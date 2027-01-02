@@ -126,12 +126,12 @@ export default function GroupBuyScreen() {
           <Image source={{ uri: deal.productImage }} style={styles.dealImage} contentFit="cover" />
           
           {isSuccess ? (
-            <View style={[styles.statusBadge, { backgroundColor: "#5145CD" }]}>
+            <View style={[styles.statusBadge, { backgroundColor: "#009CFF" }]}>
               <Feather name="check" size={12} color="#FFF" />
               <ThemedText style={styles.statusText}>{isBn ? "সফল" : "Success"}</ThemedText>
             </View>
           ) : isFailed ? (
-            <View style={[styles.statusBadge, { backgroundColor: "#E5485D" }]}>
+            <View style={[styles.statusBadge, { backgroundColor: "#DA2F2F" }]}>
               <Feather name="x" size={12} color="#FFF" />
               <ThemedText style={styles.statusText}>{isBn ? "ব্যর্থ" : "Failed"}</ThemedText>
             </View>
@@ -162,7 +162,7 @@ export default function GroupBuyScreen() {
                   {deal.currency}{deal.originalPrice}
                 </ThemedText>
               </View>
-              <View style={[styles.discountBadge, { backgroundColor: "#5145CD" }]}>
+              <View style={[styles.discountBadge, { backgroundColor: "#009CFF" }]}>
                 <ThemedText style={styles.discountText}>-{deal.discountPercent}%</ThemedText>
               </View>
             </View>
@@ -182,7 +182,7 @@ export default function GroupBuyScreen() {
                     styles.progressFill,
                     {
                       width: `${Math.min(100, progress)}%`,
-                      backgroundColor: progress >= 100 ? "#5145CD" : theme.primary,
+                      backgroundColor: progress >= 100 ? "#009CFF" : theme.primary,
                     },
                   ]}
                 />

@@ -250,8 +250,8 @@ export default function CompanyProductsScreen() {
           ৳{item.price.toLocaleString()}/{item.unit}
         </ThemedText>
         <View style={styles.gridProductMeta}>
-          <View style={[styles.stockBadge, { backgroundColor: item.quantity > 0 ? "#12B88615" : "#E5485D15" }]}>
-            <ThemedText style={[styles.stockText, { color: item.quantity > 0 ? "#12B886" : "#E5485D" }]}>
+          <View style={[styles.stockBadge, { backgroundColor: item.quantity > 0 ? "#00BB7715" : "#DA2F2F15" }]}>
+            <ThemedText style={[styles.stockText, { color: item.quantity > 0 ? "#00BB77" : "#DA2F2F" }]}>
               {item.quantity > 0 ? `${item.quantity} স্টকে` : "স্টক আউট"}
             </ThemedText>
           </View>
@@ -278,8 +278,8 @@ export default function CompanyProductsScreen() {
           <ThemedText style={[styles.listProductPrice, { color: theme.primary }]}>
             ৳{item.price.toLocaleString()}/{item.unit}
           </ThemedText>
-          <View style={[styles.stockBadge, { backgroundColor: item.quantity > 0 ? "#12B88615" : "#E5485D15" }]}>
-            <ThemedText style={[styles.stockText, { color: item.quantity > 0 ? "#12B886" : "#E5485D" }]}>
+          <View style={[styles.stockBadge, { backgroundColor: item.quantity > 0 ? "#00BB7715" : "#DA2F2F15" }]}>
+            <ThemedText style={[styles.stockText, { color: item.quantity > 0 ? "#00BB77" : "#DA2F2F" }]}>
               {item.quantity > 0 ? `${item.quantity} স্টকে` : "স্টক আউট"}
             </ThemedText>
           </View>
@@ -293,10 +293,10 @@ export default function CompanyProductsScreen() {
           <Feather name="edit-2" size={16} color={theme.primary} />
         </Pressable>
         <Pressable
-          style={[styles.actionButton, { backgroundColor: "#E5485D15" }]}
+          style={[styles.actionButton, { backgroundColor: "#DA2F2F15" }]}
           onPress={() => setShowDeleteConfirm(item.id)}
         >
-          <Feather name="trash-2" size={16} color="#E5485D" />
+          <Feather name="trash-2" size={16} color="#DA2F2F" />
         </Pressable>
       </View>
     </Pressable>
@@ -485,8 +485,8 @@ export default function CompanyProductsScreen() {
       >
         <View style={styles.deleteModalBackdrop}>
           <View style={[styles.deleteModalContent, { backgroundColor: theme.card, borderColor: theme.cardBorder }]}>
-            <View style={[styles.deleteIconCircle, { backgroundColor: "#E5485D20" }]}>
-              <Feather name="trash-2" size={28} color="#E5485D" />
+            <View style={[styles.deleteIconCircle, { backgroundColor: "#DA2F2F20" }]}>
+              <Feather name="trash-2" size={28} color="#DA2F2F" />
             </View>
             <ThemedText type="h4" style={styles.deleteModalTitle}>পণ্য মুছে ফেলুন?</ThemedText>
             <ThemedText style={[styles.deleteModalText, { color: theme.textSecondary }]}>
@@ -500,7 +500,7 @@ export default function CompanyProductsScreen() {
                 <ThemedText>বাতিল</ThemedText>
               </Pressable>
               <Pressable
-                style={[styles.deleteModalButton, { backgroundColor: "#E5485D" }]}
+                style={[styles.deleteModalButton, { backgroundColor: "#DA2F2F" }]}
                 onPress={() => showDeleteConfirm && handleDelete(showDeleteConfirm)}
               >
                 <ThemedText style={{ color: "#FFFFFF" }}>মুছুন</ThemedText>
@@ -800,17 +800,17 @@ export default function CompanyProductsScreen() {
                 style={[
                   styles.toggleOption,
                   { backgroundColor: theme.surface, borderColor: theme.cardBorder },
-                  formData.isOrganic && { backgroundColor: "#12B88615", borderColor: "#12B886" },
+                  formData.isOrganic && { backgroundColor: "#00BB7715", borderColor: "#00BB77" },
                 ]}
                 onPress={() => setFormData({ ...formData, isOrganic: !formData.isOrganic })}
               >
                 <Feather 
                   name="check-circle" 
                   size={20} 
-                  color={formData.isOrganic ? "#12B886" : theme.textSecondary} 
+                  color={formData.isOrganic ? "#00BB77" : theme.textSecondary} 
                 />
                 <View style={styles.toggleContent}>
-                  <ThemedText style={[styles.toggleTitle, formData.isOrganic && { color: "#12B886" }]}>
+                  <ThemedText style={[styles.toggleTitle, formData.isOrganic && { color: "#00BB77" }]}>
                     অর্গানিক পণ্য
                   </ThemedText>
                   <ThemedText style={[styles.toggleDesc, { color: theme.textSecondary }]}>

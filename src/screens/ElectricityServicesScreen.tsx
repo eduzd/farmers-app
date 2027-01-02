@@ -28,14 +28,14 @@ const DISCUSSIONS: any[] = [];
 
 const EMERGENCY = [
   { title: "বিদ্যুৎ জরুরি", number: "16116", icon: "zap", color: "#B25E09" },
-  { title: "অগ্নি নির্বাপক", number: "199", icon: "alert-triangle", color: "#E5485D" },
+  { title: "অগ্নি নির্বাপক", number: "199", icon: "alert-triangle", color: "#DA2F2F" },
 ];
 
 const TIPS = [
   { title: "LED বাল্ব ব্যবহার করুন", desc: "৮০% বিদ্যুৎ সাশ্রয়", icon: "sun", color: "#B25E09" },
-  { title: "অফ করুন", desc: "অব্যবহৃত যন্ত্র বন্ধ রাখুন", icon: "power", color: "#E5485D" },
-  { title: "সোলার ব্যবহার", desc: "বিনামূল্যে সূর্যের আলো", icon: "sunrise", color: "#12B886" },
-  { title: "স্টার রেটিং", desc: "৫ স্টার যন্ত্রপাতি কিনুন", icon: "star", color: "#5145CD" },
+  { title: "অফ করুন", desc: "অব্যবহৃত যন্ত্র বন্ধ রাখুন", icon: "power", color: "#DA2F2F" },
+  { title: "সোলার ব্যবহার", desc: "বিনামূল্যে সূর্যের আলো", icon: "sunrise", color: "#00BB77" },
+  { title: "স্টার রেটিং", desc: "৫ স্টার যন্ত্রপাতি কিনুন", icon: "star", color: "#009CFF" },
 ];
 
 export default function ElectricityServicesScreen() {
@@ -52,7 +52,7 @@ export default function ElectricityServicesScreen() {
   return (
     <View style={[styles.container, { backgroundColor: theme.backgroundRoot }]}>
       <LinearGradient
-        colors={isDark ? ["#78350f", "#171A2B"] : ["#FFF1DE", "#fffbeb"]}
+        colors={isDark ? ["#78350f", "#202936"] : ["#FDF2E4", "#fffbeb"]}
         style={styles.headerGradient}
       >
         <View style={styles.emergencyRow}>
@@ -198,9 +198,9 @@ export default function ElectricityServicesScreen() {
                       <ThemedText style={[styles.postTime, { color: theme.textSecondary }]}>{discussion.time}</ThemedText>
                     </View>
                     {discussion.solved ? (
-                      <View style={[styles.solvedBadge, { backgroundColor: "#12B88620" }]}>
-                        <Feather name="check-circle" size={14} color="#12B886" />
-                        <ThemedText style={[styles.solvedText, { color: "#12B886" }]}>সমাধান</ThemedText>
+                      <View style={[styles.solvedBadge, { backgroundColor: "#00BB7720" }]}>
+                        <Feather name="check-circle" size={14} color="#00BB77" />
+                        <ThemedText style={[styles.solvedText, { color: "#00BB77" }]}>সমাধান</ThemedText>
                       </View>
                     ) : null}
                   </View>
