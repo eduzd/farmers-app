@@ -457,7 +457,7 @@ const styles = StyleSheet.create({
     gap: Spacing.md,
   },
   orderCard: {
-    padding: Spacing.lg,
+    paddingHorizontal: Spacing.lg, paddingVertical: 10,
     borderRadius: BorderRadius.xl,
     borderWidth: 1,
     ...Shadows.small,

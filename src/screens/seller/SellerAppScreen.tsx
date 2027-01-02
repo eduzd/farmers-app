@@ -716,7 +716,7 @@ function makeSt(S: SellerPalette) {
   tabBadge: { position: "absolute", top: -6, right: -10, minWidth: 16, height: 16, borderRadius: 8, backgroundColor: S.danger, alignItems: "center", justifyContent: "center", paddingHorizontal: 3 },
   title: { fontSize: 22, fontWeight: "700", color: S.text },
   subtitle: { fontSize: 14, color: S.muted, marginTop: 4, marginBottom: 16, lineHeight: 20 },
-  card: { backgroundColor: S.surface, borderRadius: S.radius, borderWidth: 1, borderColor: S.border, padding: 16, marginBottom: 16 },
+  card: { backgroundColor: S.surface, borderRadius: S.radius, borderWidth: 1, borderColor: S.border, paddingHorizontal: 16, paddingVertical: 10, marginBottom: 16 },
   hRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", gap: 10, marginBottom: 12 },
   h: { fontSize: 16, fontWeight: "700", color: S.text, flexShrink: 1 },
   link: { color: S.primary, fontWeight: "600", fontSize: 13 },

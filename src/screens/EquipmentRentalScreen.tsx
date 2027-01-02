@@ -226,7 +226,7 @@ const styles = StyleSheet.create({
   infoCard: {
     flexDirection: "row",
     alignItems: "center",
-    padding: Spacing.md,
+    paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm,
     borderRadius: BorderRadius.lg,
     gap: Spacing.sm,
   },

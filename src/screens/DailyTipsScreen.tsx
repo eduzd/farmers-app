@@ -344,7 +344,7 @@ const styles = StyleSheet.create({
   todayCard: {
     flexDirection: "row",
     alignItems: "center",
-    padding: Spacing.lg,
+    paddingHorizontal: Spacing.lg, paddingVertical: 10,
     borderRadius: BorderRadius["2xl"],
     marginBottom: Spacing.lg,
   },

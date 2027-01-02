@@ -342,7 +342,7 @@ const styles = StyleSheet.create({
   locationCard: {
     flexDirection: "row",
     alignItems: "center",
-    padding: Spacing.lg,
+    paddingHorizontal: Spacing.lg, paddingVertical: 10,
     borderRadius: BorderRadius["2xl"],
     marginBottom: Spacing.md,
     ...Shadows.small,
@@ -391,7 +391,7 @@ const styles = StyleSheet.create({
     fontWeight: "600",
   },
   card: {
-    padding: Spacing.lg,
+    paddingHorizontal: Spacing.lg, paddingVertical: 10,
     borderRadius: BorderRadius["2xl"],
     borderWidth: 1,
     ...Shadows.medium,

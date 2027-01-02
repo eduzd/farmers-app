@@ -984,7 +984,7 @@ const fx = StyleSheet.create({
   subLabel: { fontSize: 12 },
   subInput: { borderWidth: 1, borderRadius: BorderRadius.sm, height: 32, width: 56, paddingHorizontal: 4, fontSize: 14, textAlign: 'center' },
   rowTotal: { fontSize: 14, fontWeight: '700', textAlign: 'right', flexShrink: 1 },
-  card: { borderRadius: BorderRadius.lg, borderWidth: 1, padding: Spacing.md, marginBottom: Spacing.md },
+  card: { borderRadius: BorderRadius.lg, borderWidth: 1, paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm, marginBottom: Spacing.md },
   cardTitle: { fontSize: Typography.sizes.sm, fontWeight: '700', marginBottom: Spacing.sm },
   settingGrid: { flexDirection: 'row', gap: Spacing.sm, marginBottom: Spacing.sm },
   settingBox: { flex: 1, minWidth: 0 },
@@ -1026,7 +1026,7 @@ const styles = StyleSheet.create({
 
   summaryCard: {
     borderRadius: BorderRadius.lg,
-    padding: Spacing.lg,
+    paddingHorizontal: Spacing.lg, paddingVertical: 10,
     marginBottom: Spacing.md,
   },
   summaryBig: {
@@ -1076,7 +1076,7 @@ const styles = StyleSheet.create({
 
   emptyCard: {
     borderRadius: BorderRadius.lg,
-    padding: Spacing.xl,
+    paddingHorizontal: Spacing.xl, paddingVertical: Spacing.md,
     alignItems: 'center',
     marginBottom: Spacing.md,
   },
@@ -1202,7 +1202,7 @@ const styles = StyleSheet.create({
   },
   recordCard: {
     borderRadius: BorderRadius.md,
-    padding: Spacing.md,
+    paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm,
     marginBottom: Spacing.sm,
     borderWidth: 1,
   },

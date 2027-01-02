@@ -156,7 +156,7 @@ export function AdCarousel({ cards, testID = "ad-carousel", loading = false }: {
 }
 
 const styles = StyleSheet.create({
-  card: { height: 148, borderRadius: BorderRadius.xl, padding: Spacing.lg, overflow: "hidden" },
+  card: { height: 128, borderRadius: BorderRadius.xl, paddingHorizontal: Spacing.lg, paddingVertical: 12, overflow: "hidden" },
   decor: { position: "absolute", right: -40, top: -40, width: 150, height: 150, borderRadius: 75, backgroundColor: "rgba(255,255,255,0.12)" },
   icon: { width: 40, height: 40, borderRadius: 12, backgroundColor: "rgba(255,255,255,0.2)", alignItems: "center", justifyContent: "center" },
   title: { color: "#FFFFFF" },

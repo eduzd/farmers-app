@@ -329,7 +329,7 @@ const styles = StyleSheet.create({
   disputeCard: {
     borderRadius: BorderRadius.lg,
     borderWidth: 1,
-    padding: Spacing.md,
+    paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm,
     marginBottom: Spacing.md,
   },
   disputeHeader: {

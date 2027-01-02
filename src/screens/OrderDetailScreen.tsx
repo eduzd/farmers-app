@@ -493,7 +493,7 @@ const styles = StyleSheet.create({
   },
   card: {
     borderRadius: MayaRadius.lg,
-    padding: Spacing.lg,
+    paddingHorizontal: Spacing.lg, paddingVertical: 10,
     marginBottom: Spacing.lg,
   },
   orderInfo: {

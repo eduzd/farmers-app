@@ -285,7 +285,7 @@ const styles = StyleSheet.create({
   streamerNameRow: { flexDirection: "row", alignItems: "center", gap: 4 },
   streamerName: { fontSize: 12, fontWeight: "500" },
   categoryText: { fontSize: 10 },
-  upcomingCard: { flexDirection: "row", borderRadius: BorderRadius.lg, borderWidth: 1, padding: Spacing.sm, marginBottom: Spacing.sm },
+  upcomingCard: { flexDirection: "row", borderRadius: BorderRadius.lg, borderWidth: 1, paddingHorizontal: Spacing.sm, paddingVertical: 6, marginBottom: Spacing.sm },
   upcomingThumbnail: { width: 80, height: 60, borderRadius: BorderRadius.md },
   upcomingInfo: { flex: 1, marginLeft: Spacing.sm },
   upcomingTitle: { fontSize: 13, fontWeight: "600", marginBottom: 4 },

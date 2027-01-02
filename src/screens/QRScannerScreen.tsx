@@ -117,7 +117,7 @@ const styles = StyleSheet.create({
   featuresGrid: { flexDirection: "row", flexWrap: "wrap", gap: Spacing.sm },
   featureCard: {
     width: "48%",
-    padding: Spacing.md,
+    paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm,
     borderRadius: BorderRadius.lg,
     borderWidth: 1,
     alignItems: "center",

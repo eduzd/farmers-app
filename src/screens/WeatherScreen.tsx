@@ -364,7 +364,7 @@ const styles = StyleSheet.create({
   },
   currentWeatherCard: {
     borderRadius: BorderRadius["2xl"],
-    padding: Spacing.xl,
+    paddingHorizontal: Spacing.xl, paddingVertical: Spacing.md,
     marginBottom: Spacing.lg,
     ...Shadows.large,
   },
@@ -434,7 +434,7 @@ const styles = StyleSheet.create({
   forecastCard: {
     flexDirection: "row",
     alignItems: "center",
-    padding: Spacing.md,
+    paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm,
     borderRadius: BorderRadius.xl,
     borderWidth: 1,
     marginBottom: Spacing.sm,
@@ -477,7 +477,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
   },
   farmingTipsCard: {
-    padding: Spacing.lg,
+    paddingHorizontal: Spacing.lg, paddingVertical: 10,
     borderRadius: BorderRadius.xl,
     borderWidth: 1,
   },

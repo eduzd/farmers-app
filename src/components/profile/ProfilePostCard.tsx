@@ -81,7 +81,7 @@ export function ProfilePostCard({ post, author, onPress, onLike, onComments }: P
 }
 
 const styles = StyleSheet.create({
-  card: { borderWidth: 1, borderRadius: 12, padding: Spacing.lg, marginHorizontal: Spacing.lg, marginBottom: Spacing.md },
+  card: { borderWidth: 1, borderRadius: 12, paddingHorizontal: Spacing.lg, paddingVertical: 10, marginHorizontal: Spacing.lg, marginBottom: Spacing.md },
   head: { flexDirection: "row", alignItems: "center", gap: Spacing.md },
   headText: { flex: 1, minWidth: 0 },
   nameRow: { flexDirection: "row", alignItems: "center", gap: 4 },

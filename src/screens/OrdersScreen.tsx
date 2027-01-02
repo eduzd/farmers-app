@@ -287,7 +287,7 @@ const styles = StyleSheet.create({
   },
   orderCard: {
     borderRadius: MayaRadius.lg,
-    padding: Spacing.lg,
+    paddingHorizontal: Spacing.lg, paddingVertical: 10,
   },
   cardPressed: {
     opacity: 0.95,
@@ -296,7 +296,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "flex-start",
-    marginBottom: Spacing.lg,
+    marginBottom: Spacing.sm,
   },
   orderId: {
     fontSize: 16,
@@ -324,7 +324,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    marginBottom: Spacing.lg,
+    marginBottom: Spacing.sm,
   },
   itemImages: {
     flexDirection: "row",
@@ -361,7 +361,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
-    paddingTop: Spacing.lg,
+    paddingTop: Spacing.sm,
     borderTopWidth: 1,
   },
   totalLabel: {

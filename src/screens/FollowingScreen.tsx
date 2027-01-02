@@ -184,7 +184,7 @@ const styles = StyleSheet.create({
   followingCard: {
     flexDirection: "row",
     alignItems: "center",
-    padding: Spacing.md,
+    paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm,
     borderRadius: BorderRadius.xl,
     borderWidth: 1,
     ...Shadows.small,

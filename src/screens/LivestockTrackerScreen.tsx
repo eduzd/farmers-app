@@ -682,7 +682,7 @@ const styles = StyleSheet.create({
   },
   summaryCard: {
     borderRadius: BorderRadius.xl,
-    padding: Spacing.lg,
+    paddingHorizontal: Spacing.lg, paddingVertical: 10,
     marginBottom: Spacing.lg,
   },
   summaryHeader: {
@@ -731,7 +731,7 @@ const styles = StyleSheet.create({
   alertCard: {
     flexDirection: "row",
     alignItems: "center",
-    padding: Spacing.md,
+    paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm,
     borderRadius: BorderRadius.lg,
     marginBottom: Spacing.lg,
   },
@@ -794,7 +794,7 @@ const styles = StyleSheet.create({
   animalCard: {
     flexDirection: "row",
     alignItems: "center",
-    padding: Spacing.md,
+    paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm,
     borderRadius: BorderRadius.lg,
     marginBottom: Spacing.sm,
   },
@@ -909,7 +909,7 @@ const styles = StyleSheet.create({
   },
   recordCard: {
     flexDirection: "row",
-    padding: Spacing.md,
+    paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm,
     borderRadius: BorderRadius.lg,
     marginBottom: Spacing.sm,
   },

@@ -241,7 +241,7 @@ export default function RewardsScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1 },
   content: { paddingHorizontal: Spacing.lg, paddingTop: Spacing.md },
-  pointsCard: { borderRadius: BorderRadius.xl, padding: Spacing.lg, marginBottom: Spacing.lg },
+  pointsCard: { borderRadius: BorderRadius.xl, paddingHorizontal: Spacing.lg, paddingVertical: 10, marginBottom: Spacing.lg },
   pointsHeader: { flexDirection: "row", justifyContent: "space-between", alignItems: "flex-start" },
   pointsLabel: { color: "rgba(255,255,255,0.8)", fontSize: 14 },
   pointsValue: { color: "#fff", fontSize: 36, fontWeight: "700" },
@@ -259,7 +259,7 @@ const styles = StyleSheet.create({
  },
   tabText: { fontSize: 13, fontWeight: "500" },
   rewardsGrid: { gap: Spacing.md },
-  rewardCard: { borderRadius: BorderRadius.lg, borderWidth: 1, padding: Spacing.md, position: "relative" },
+  rewardCard: { borderRadius: BorderRadius.lg, borderWidth: 1, paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm, position: "relative" },
   rewardIcon: { width: 48, height: 48, borderRadius: 24, alignItems: "center", justifyContent: "center", marginBottom: Spacing.sm },
   rewardTitle: { fontSize: 15, fontWeight: "600", marginBottom: 4 },
   rewardDescription: { fontSize: 12, marginBottom: Spacing.sm, lineHeight: 18 },

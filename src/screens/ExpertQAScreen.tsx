@@ -563,7 +563,7 @@ const styles = StyleSheet.create({
   },
   liveCard: {
     width: 200,
-    padding: Spacing.md,
+    paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm,
     borderRadius: BorderRadius.xl,
     borderWidth: 1,
   },
@@ -658,7 +658,7 @@ const styles = StyleSheet.create({
   },
   questionCard: {
     borderRadius: BorderRadius["2xl"],
-    padding: Spacing.lg,
+    paddingHorizontal: Spacing.lg, paddingVertical: 10,
     borderWidth: 1,
     ...Shadows.medium,
   },

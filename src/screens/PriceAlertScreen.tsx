@@ -280,7 +280,7 @@ const styles = StyleSheet.create({
   infoCard: {
     flexDirection: "row",
     alignItems: "center",
-    padding: Spacing.lg,
+    paddingHorizontal: Spacing.lg, paddingVertical: 10,
     borderRadius: BorderRadius.xl,
     gap: Spacing.md,
     marginBottom: Spacing.lg,
@@ -291,7 +291,7 @@ const styles = StyleSheet.create({
   sectionHeader: { flexDirection: "row", alignItems: "center", gap: Spacing.sm, marginBottom: Spacing.md },
   alertCount: { width: 24, height: 24, borderRadius: 12, alignItems: "center", justifyContent: "center" },
   alertCountText: { color: "#fff", fontSize: 12, fontWeight: "700" },
-  alertCard: { borderRadius: BorderRadius.xl, padding: Spacing.md, marginBottom: Spacing.sm, position: "relative" },
+  alertCard: { borderRadius: BorderRadius.xl, paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm, marginBottom: Spacing.sm, position: "relative" },
   triggeredBadge: {
     position: "absolute",
     top: -8,

@@ -247,7 +247,7 @@ const styles = StyleSheet.create({
   sectionTitle: { fontSize: 16, fontWeight: "600", marginBottom: Spacing.md },
   seeAllText: { fontSize: 13, fontWeight: "500" },
   categoriesGrid: { flexDirection: "row", flexWrap: "wrap", gap: Spacing.sm },
-  categoryCard: { width: "48%", padding: Spacing.md, borderRadius: BorderRadius.lg, borderWidth: 1 },
+  categoryCard: { width: "48%", paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm, borderRadius: BorderRadius.lg, borderWidth: 1 },
   categoryIcon: { width: 40, height: 40, borderRadius: 20, alignItems: "center", justifyContent: "center", marginBottom: Spacing.sm },
   categoryTitle: { fontSize: 14, fontWeight: "600" },
   categoryCount: { fontSize: 11, marginTop: 2 },

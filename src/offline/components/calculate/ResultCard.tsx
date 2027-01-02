@@ -131,7 +131,7 @@ export function MoneyDisplay({ amount, label, formatCurrency, size = 'normal' }:
 
 const styles = StyleSheet.create({
   card: {
-    padding: Spacing.md,
+    paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm,
     borderRadius: BorderRadius.lg,
     marginBottom: Spacing.md,
   },

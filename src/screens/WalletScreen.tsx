@@ -431,7 +431,7 @@ const styles = StyleSheet.create({
   },
   balanceCard: {
     borderRadius: BorderRadius["2xl"],
-    padding: Spacing.xl,
+    paddingHorizontal: Spacing.xl, paddingVertical: Spacing.md,
     marginBottom: Spacing.lg,
   },
   balanceLabel: {
@@ -473,7 +473,7 @@ const styles = StyleSheet.create({
   },
   statCard: {
     flex: 1,
-    padding: Spacing.md,
+    paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm,
     borderRadius: BorderRadius.xl,
     alignItems: "center",
     ...Shadows.small,
@@ -507,7 +507,7 @@ const styles = StyleSheet.create({
   transactionCard: {
     flexDirection: "row",
     alignItems: "center",
-    padding: Spacing.md,
+    paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm,
     borderRadius: BorderRadius.xl,
     borderWidth: 1,
   },
@@ -605,7 +605,7 @@ const styles = StyleSheet.create({
   methodCard: {
     flexDirection: "row",
     alignItems: "center",
-    padding: Spacing.md,
+    paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm,
     borderRadius: BorderRadius.lg,
     borderWidth: 1.5,
   },

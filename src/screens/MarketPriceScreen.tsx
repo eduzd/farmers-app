@@ -317,7 +317,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.lg,
   },
   summaryCard: {
-    padding: Spacing.lg,
+    paddingHorizontal: Spacing.lg, paddingVertical: 10,
     borderRadius: BorderRadius["2xl"],
     marginBottom: Spacing.lg,
     ...Shadows.small,
@@ -393,7 +393,7 @@ const styles = StyleSheet.create({
   priceCard: {
     flexDirection: "row",
     alignItems: "center",
-    padding: Spacing.md,
+    paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm,
     borderRadius: BorderRadius.xl,
     borderWidth: 1,
     ...Shadows.small,
@@ -460,7 +460,7 @@ const styles = StyleSheet.create({
   infoCard: {
     flexDirection: "row",
     alignItems: "center",
-    padding: Spacing.md,
+    paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm,
     borderRadius: BorderRadius.lg,
     marginTop: Spacing.lg,
     gap: Spacing.sm,

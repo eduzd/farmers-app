@@ -53,8 +53,10 @@ const styles = StyleSheet.create({
     borderRadius: BorderRadius.lg,
     borderWidth: StyleSheet.hairlineWidth,
   },
+  // Compact cards: full side padding, shorter top and bottom.
   padded: {
-    padding: Spacing.lg,
+    paddingHorizontal: Spacing.lg,
+    paddingVertical: 10,
   },
   pressed: {
     opacity: 0.92,

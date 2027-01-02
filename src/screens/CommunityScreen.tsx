@@ -1078,9 +1078,9 @@ const styles = StyleSheet.create({
     borderTopWidth: StyleSheet.hairlineWidth,
   },
   featureCard: {
-    height: 156,
+    height: 132,
     borderRadius: BorderRadius.xl,
-    padding: Spacing.lg,
+    paddingHorizontal: Spacing.lg, paddingVertical: 12,
     overflow: "hidden",
   },
   featureDecor: {
@@ -1139,13 +1139,13 @@ const styles = StyleSheet.create({
   quickGrid: {
     flexDirection: "row",
     flexWrap: "wrap",
-    paddingVertical: Spacing.sm,
+    paddingVertical: Spacing.xs,
   },
   quickItem: {
     width: "25%",
     alignItems: "center",
-    paddingVertical: Spacing.md,
-    gap: Spacing.sm,
+    paddingVertical: Spacing.sm,
+    gap: 6,
   },
   quickIcon: {
     width: 48,
@@ -1176,7 +1176,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     paddingHorizontal: Spacing.lg,
-    paddingTop: Spacing.lg,
+    paddingTop: Spacing.md,
   },
   authorInfo: { flex: 1, flexDirection: "row", alignItems: "center", gap: Spacing.md },
   nameRow: { flexDirection: "row", alignItems: "center", gap: 6 },
@@ -1185,19 +1185,19 @@ const styles = StyleSheet.create({
   metaDot: { width: 3, height: 3, borderRadius: 2 },
   postContent: {
     paddingHorizontal: Spacing.lg,
-    marginTop: Spacing.md,
+    marginTop: Spacing.sm,
     fontSize: 15,
     lineHeight: 23,
   },
   postImage: {
-    marginTop: Spacing.md,
+    marginTop: Spacing.sm,
   },
   statsRow: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
     paddingHorizontal: Spacing.lg,
-    paddingTop: Spacing.md,
+    paddingTop: Spacing.sm,
   },
   statsLeft: { flexDirection: "row", alignItems: "center", gap: 6 },
   likeBubble: {
@@ -1209,7 +1209,7 @@ const styles = StyleSheet.create({
   },
   actionsRow: {
     flexDirection: "row",
-    marginTop: Spacing.md,
+    marginTop: Spacing.sm,
     borderTopWidth: StyleSheet.hairlineWidth,
     paddingHorizontal: Spacing.xs,
     paddingVertical: Spacing.xs,
@@ -1220,7 +1220,7 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
     gap: 6,
-    paddingVertical: Spacing.sm,
+    paddingVertical: 6,
     borderRadius: BorderRadius.sm,
   },
   actionLabel: { fontSize: 13, lineHeight: 18, fontFamily: FontFamily.semibold },

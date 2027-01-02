@@ -355,7 +355,7 @@ const styles = StyleSheet.create({
   },
   statusCard: {
     alignItems: "center",
-    padding: Spacing.xl,
+    paddingHorizontal: Spacing.xl, paddingVertical: Spacing.md,
     borderRadius: BorderRadius.xl,
     borderWidth: 1,
     marginBottom: Spacing.lg,
@@ -382,7 +382,7 @@ const styles = StyleSheet.create({
   infoCard: {
     borderRadius: BorderRadius.xl,
     borderWidth: 1,
-    padding: Spacing.lg,
+    paddingHorizontal: Spacing.lg, paddingVertical: 10,
     marginBottom: Spacing.lg,
   },
   cardHeader: {
@@ -421,7 +421,7 @@ const styles = StyleSheet.create({
   noteCard: {
     flexDirection: "row",
     alignItems: "flex-start",
-    padding: Spacing.md,
+    paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm,
     borderRadius: BorderRadius.lg,
     borderWidth: 1,
     gap: Spacing.sm,

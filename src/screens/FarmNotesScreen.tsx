@@ -389,8 +389,8 @@ const styles = StyleSheet.create({
   },
   noteCard: {
     width: CARD_WIDTH,
-    minHeight: 120,
-    padding: Spacing.md,
+    minHeight: 98,
+    paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm,
     borderRadius: BorderRadius.xl,
     ...Shadows.small,
   },

@@ -126,7 +126,7 @@ export default function FertilizerCalculatorScreen() {
     inputCard: {
       backgroundColor: theme.card,
       borderRadius: BorderRadius.xl,
-      padding: Spacing.lg,
+      paddingHorizontal: Spacing.lg, paddingVertical: 10,
     },
     inputRow: {
       flexDirection: 'row',
@@ -196,7 +196,7 @@ export default function FertilizerCalculatorScreen() {
     resultsCard: {
       backgroundColor: theme.card,
       borderRadius: BorderRadius.xl,
-      padding: Spacing.lg,
+      paddingHorizontal: Spacing.lg, paddingVertical: 10,
     },
     resultsTitle: {
       fontSize: Typography.sizes.md,
@@ -232,7 +232,7 @@ export default function FertilizerCalculatorScreen() {
     noteCard: {
       backgroundColor: theme.primary + '15',
       borderRadius: BorderRadius.lg,
-      padding: Spacing.md,
+      paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm,
       marginTop: Spacing.md,
       flexDirection: 'row',
       gap: Spacing.sm,

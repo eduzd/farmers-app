@@ -274,7 +274,7 @@ const styles = StyleSheet.create({
   quickServicesRow: { flexDirection: "row", gap: Spacing.sm },
   quickServiceCard: {
     flex: 1,
-    padding: Spacing.sm,
+    paddingHorizontal: Spacing.sm, paddingVertical: 6,
     borderRadius: BorderRadius.lg,
     borderWidth: 1,
     alignItems: "center",
@@ -364,7 +364,7 @@ const styles = StyleSheet.create({
     marginBottom: Spacing.md,
   },
   newPostText: { color: "#fff", fontSize: 15, fontWeight: "600" },
-  discussionCard: { borderRadius: BorderRadius.xl, borderWidth: 1, padding: Spacing.md, marginBottom: Spacing.md },
+  discussionCard: { borderRadius: BorderRadius.xl, borderWidth: 1, paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm, marginBottom: Spacing.md },
   discussionHeader: { flexDirection: "row", alignItems: "center", gap: Spacing.sm, marginBottom: Spacing.sm },
   authorAvatar: { width: 40, height: 40, borderRadius: 20, alignItems: "center", justifyContent: "center" },
   authorInitial: { color: "#fff", fontSize: 16, fontWeight: "600" },

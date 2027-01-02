@@ -214,7 +214,7 @@ const styles = StyleSheet.create({
   emergencyRow: { flexDirection: "row", gap: Spacing.sm, marginBottom: Spacing.lg },
   emergencyCard: {
     flex: 1,
-    padding: Spacing.md,
+    paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm,
     borderRadius: BorderRadius.lg,
     borderWidth: 1,
     alignItems: "center",

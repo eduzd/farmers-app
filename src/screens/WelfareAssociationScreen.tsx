@@ -762,7 +762,7 @@ const styles = StyleSheet.create({
     gap: Spacing.lg,
   },
   headerCard: {
-    padding: Spacing.xl,
+    paddingHorizontal: Spacing.xl, paddingVertical: Spacing.md,
     borderRadius: BorderRadius["2xl"],
     alignItems: "center",
     overflow: "hidden",
@@ -788,13 +788,13 @@ const styles = StyleSheet.create({
     fontFamily: "DMSans_400Regular",
   },
   infoCard: {
-    padding: Spacing.lg,
+    paddingHorizontal: Spacing.lg, paddingVertical: 10,
     borderRadius: BorderRadius.xl,
     borderWidth: 1,
     ...Shadows.small,
   },
   formCard: {
-    padding: Spacing.lg,
+    paddingHorizontal: Spacing.lg, paddingVertical: 10,
     borderRadius: BorderRadius.xl,
     borderWidth: 1,
     ...Shadows.small,
@@ -838,7 +838,7 @@ const styles = StyleSheet.create({
   },
   statsCard: {
     flexDirection: "row",
-    padding: Spacing.lg,
+    paddingHorizontal: Spacing.lg, paddingVertical: 10,
     borderRadius: BorderRadius.xl,
     borderWidth: 1,
     alignItems: "center",
@@ -862,7 +862,7 @@ const styles = StyleSheet.create({
     height: 40,
   },
   priceCard: {
-    padding: Spacing.lg,
+    paddingHorizontal: Spacing.lg, paddingVertical: 10,
     borderRadius: BorderRadius.xl,
     borderWidth: 1,
     alignItems: "center",
@@ -986,7 +986,7 @@ const styles = StyleSheet.create({
     fontFamily: "DMSans_600SemiBold",
   },
   feeCard: {
-    padding: Spacing.lg,
+    paddingHorizontal: Spacing.lg, paddingVertical: 10,
     borderRadius: BorderRadius.lg,
     alignItems: "center",
   },
@@ -1048,7 +1048,7 @@ const styles = StyleSheet.create({
     padding: Spacing.lg,
   },
   successCard: {
-    padding: Spacing.xl,
+    paddingHorizontal: Spacing.xl, paddingVertical: Spacing.md,
     borderRadius: BorderRadius["2xl"],
     borderWidth: 1,
     alignItems: "center",
@@ -1119,7 +1119,7 @@ const styles = StyleSheet.create({
   },
   membershipCard: {
     marginTop: Spacing.lg,
-    padding: Spacing.lg,
+    paddingHorizontal: Spacing.lg, paddingVertical: 10,
     borderRadius: BorderRadius.lg,
     alignItems: "center",
     width: "100%",

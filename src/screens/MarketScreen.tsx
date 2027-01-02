@@ -902,7 +902,7 @@ const styles = StyleSheet.create({
   },
   productImage: {
     width: "100%",
-    height: 130,
+    height: 112,
   },
   imageGradient: {
     position: "absolute",
@@ -940,8 +940,9 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   productInfo: {
-    padding: Spacing.md,
+    paddingHorizontal: Spacing.md,
     paddingTop: Spacing.sm,
+    paddingBottom: Spacing.sm,
   },
   productName: {
     fontSize: 14,
@@ -953,7 +954,7 @@ const styles = StyleSheet.create({
   priceRow: {
     flexDirection: "row",
     alignItems: "baseline",
-    marginBottom: Spacing.md,
+    marginBottom: Spacing.sm,
   },
   productPrice: {
     fontSize: 17,
@@ -1064,11 +1065,11 @@ const styles = StyleSheet.create({
   },
   shopCard: {
     width: 100,
-    padding: Spacing.md,
+    paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm,
     borderRadius: MayaRadius.xl,
     borderWidth: 1,
     alignItems: "center",
-    gap: Spacing.sm,
+    gap: 6,
   },
   shopAvatar: {
     width: 48,

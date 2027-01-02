@@ -200,7 +200,7 @@ const styles = StyleSheet.create({
   sectionTitle: { marginBottom: Spacing.md },
   newsCard: {
     flexDirection: "row",
-    padding: Spacing.md,
+    paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm,
     borderRadius: BorderRadius.xl,
     borderWidth: 1,
     marginBottom: Spacing.sm,

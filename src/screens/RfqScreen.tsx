@@ -433,7 +433,7 @@ const styles = StyleSheet.create({
   },
   rfqCard: {
     borderRadius: BorderRadius.md,
-    padding: Spacing.lg,
+    paddingHorizontal: Spacing.lg, paddingVertical: 10,
   },
   rfqHeader: {
     flexDirection: "row",

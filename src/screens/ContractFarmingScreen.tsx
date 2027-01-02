@@ -225,7 +225,7 @@ const styles = StyleSheet.create({
     gap: Spacing.xs,
   },
   actionText: { fontSize: 14, fontWeight: "600" },
-  availableCard: { borderRadius: BorderRadius.xl, borderWidth: 1, padding: Spacing.lg, marginBottom: Spacing.md },
+  availableCard: { borderRadius: BorderRadius.xl, borderWidth: 1, paddingHorizontal: Spacing.lg, paddingVertical: 10, marginBottom: Spacing.md },
   availableHeader: { flexDirection: "row", justifyContent: "space-between", alignItems: "flex-start" },
   priceBadge: { paddingHorizontal: Spacing.md, paddingVertical: Spacing.xs, borderRadius: BorderRadius.md },
   priceText: { fontSize: 14, fontWeight: "700" },

@@ -91,7 +91,7 @@ export function VoiceRoomConnectCard() {
 }
 
 const styles = StyleSheet.create({
-  card: { borderWidth: 1, borderRadius: BorderRadius.md, padding: Spacing.md, marginBottom: Spacing.md, gap: Spacing.md },
+  card: { borderWidth: 1, borderRadius: BorderRadius.md, paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm, marginBottom: Spacing.md, gap: Spacing.sm },
   row: { flexDirection: "row", alignItems: "center", gap: Spacing.md },
   icon: { width: 38, height: 38, borderRadius: 19, alignItems: "center", justifyContent: "center" },
   title: { fontSize: 15, fontWeight: "700" },

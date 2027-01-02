@@ -300,7 +300,7 @@ const styles = StyleSheet.create({
   listContent: { paddingHorizontal: Spacing.lg, paddingTop: Spacing.md },
   headerCard: {
     flexDirection: "row",
-    padding: Spacing.md,
+    paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm,
     borderRadius: BorderRadius.lg,
     gap: Spacing.md,
     marginBottom: Spacing.lg,
@@ -311,7 +311,7 @@ const styles = StyleSheet.create({
   schemeCard: {
     borderRadius: BorderRadius.lg,
     borderWidth: 1,
-    padding: Spacing.md,
+    paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm,
   },
   schemeHeader: {
     flexDirection: "row",

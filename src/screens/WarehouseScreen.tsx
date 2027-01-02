@@ -188,7 +188,7 @@ const styles = StyleSheet.create({
   filterText: { fontSize: 13, fontWeight: "500" },
   content: { padding: Spacing.lg, paddingTop: 0 },
   resultCount: { marginBottom: Spacing.md },
-  warehouseCard: { borderRadius: BorderRadius.xl, borderWidth: 1, padding: Spacing.lg, marginBottom: Spacing.md },
+  warehouseCard: { borderRadius: BorderRadius.xl, borderWidth: 1, paddingHorizontal: Spacing.lg, paddingVertical: 10, marginBottom: Spacing.md },
   cardHeader: { flexDirection: "row", alignItems: "center", gap: Spacing.md, marginBottom: Spacing.md },
   typeIcon: { width: 48, height: 48, borderRadius: 24, alignItems: "center", justifyContent: "center" },
   cardInfo: { flex: 1 },

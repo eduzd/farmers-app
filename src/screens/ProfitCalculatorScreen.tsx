@@ -120,8 +120,8 @@ export default function ProfitCalculatorScreen() {
     costCard: {
       backgroundColor: theme.card,
       borderRadius: BorderRadius.lg,
-      padding: Spacing.md,
-      gap: Spacing.sm,
+      paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm,
+      gap: 6,
     },
     costRow: {
       flexDirection: 'row',
@@ -148,8 +148,8 @@ export default function ProfitCalculatorScreen() {
     salesCard: {
       backgroundColor: theme.card,
       borderRadius: BorderRadius.lg,
-      padding: Spacing.lg,
-      gap: Spacing.md,
+      paddingHorizontal: Spacing.lg, paddingVertical: 10,
+      gap: Spacing.sm,
     },
     inputGroup: {
       gap: Spacing.xs,
@@ -194,8 +194,8 @@ export default function ProfitCalculatorScreen() {
     },
     resultsCard: {
       borderRadius: BorderRadius.xl,
-      padding: Spacing.lg,
-      gap: Spacing.md,
+      paddingHorizontal: Spacing.lg, paddingVertical: 10,
+      gap: Spacing.sm,
     },
     profitCard: {
       backgroundColor: '#00BB77',

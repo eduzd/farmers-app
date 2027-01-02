@@ -479,7 +479,7 @@ const styles = StyleSheet.create({
   },
   hourlyCard: {
     alignItems: 'center',
-    paddingVertical: Spacing.md,
+    paddingVertical: Spacing.sm,
     paddingHorizontal: Spacing.md,
     borderRadius: BorderRadius.lg,
     minWidth: 70,
@@ -540,7 +540,7 @@ const styles = StyleSheet.create({
   adviceCard: {
     flexDirection: 'row',
     alignItems: 'flex-start',
-    padding: Spacing.md,
+    paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm,
     borderRadius: BorderRadius.lg,
     marginBottom: Spacing.sm,
     gap: Spacing.md,

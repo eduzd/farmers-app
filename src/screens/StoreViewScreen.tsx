@@ -957,7 +957,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.lg,
   },
   aboutCard: {
-    padding: Spacing.lg,
+    paddingHorizontal: Spacing.lg, paddingVertical: 10,
     borderRadius: MayaRadius.xl,
     borderWidth: 1,
     marginBottom: Spacing.md,

@@ -520,7 +520,7 @@ const styles = StyleSheet.create({
   postCard: {
     marginHorizontal: Spacing.lg,
     borderRadius: BorderRadius["2xl"],
-    padding: Spacing.lg,
+    paddingHorizontal: Spacing.lg, paddingVertical: 10,
     borderWidth: 1,
     ...Shadows.medium,
   },

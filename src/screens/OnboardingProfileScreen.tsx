@@ -422,7 +422,7 @@ const styles = StyleSheet.create({
   },
   card: {
     borderRadius: BorderRadius.lg,
-    padding: Spacing["2xl"],
+    paddingHorizontal: Spacing["2xl"], paddingVertical: Spacing.lg,
   },
   avatarSection: {
     alignItems: "center",

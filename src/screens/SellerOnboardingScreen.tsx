@@ -478,11 +478,11 @@ const styles = StyleSheet.create({
   },
   categoryCard: {
     width: "47%",
-    padding: Spacing.lg,
+    paddingHorizontal: Spacing.lg, paddingVertical: 10,
     borderRadius: BorderRadius.xl,
     borderWidth: 1.5,
     alignItems: "center",
-    gap: Spacing.sm,
+    gap: 6,
     ...Shadows.small,
   },
   categoryLabel: {

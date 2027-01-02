@@ -133,7 +133,7 @@ const styles = StyleSheet.create({
     minWidth: "45%",
     borderRadius: MayaRadius.lg,
     borderWidth: 1,
-    padding: Spacing.md,
+    paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm,
     marginBottom: Spacing.sm,
   },
   userRow: {

@@ -136,7 +136,7 @@ export default function LandConverterScreen() {
     resultCard: {
       backgroundColor: theme.card,
       borderRadius: BorderRadius.lg,
-      padding: Spacing.md,
+      paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm,
       flexDirection: 'row',
       justifyContent: 'space-between',
       alignItems: 'center',
@@ -165,7 +165,7 @@ export default function LandConverterScreen() {
     infoCard: {
       backgroundColor: theme.card,
       borderRadius: BorderRadius.lg,
-      padding: Spacing.lg,
+      paddingHorizontal: Spacing.lg, paddingVertical: 10,
       marginTop: Spacing.lg,
     },
     infoTitle: {

@@ -308,7 +308,7 @@ const styles = StyleSheet.create({
   center: { flex: 1, alignItems: "center", justifyContent: "center" },
   topBar: { flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 12, paddingBottom: 10 },
   iconBtn: { width: 36, height: 36, alignItems: "center", justifyContent: "center" },
-  card: { borderRadius: 16, borderWidth: StyleSheet.hairlineWidth, padding: 14 },
+  card: { borderRadius: 16, borderWidth: StyleSheet.hairlineWidth, paddingHorizontal: 14, paddingVertical: 9 },
   row: { flexDirection: "row", alignItems: "center", gap: 12, marginBottom: 10 },
   rowIcon: { width: 38, height: 38, borderRadius: 19, alignItems: "center", justifyContent: "center" },
   guestNote: { flexDirection: "row", gap: 8, alignItems: "flex-start", borderRadius: 10, padding: 10, marginTop: 10 },

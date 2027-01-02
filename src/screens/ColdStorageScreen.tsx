@@ -146,11 +146,11 @@ export default function ColdStorageScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1 },
   listContent: { paddingHorizontal: Spacing.lg },
-  headerCard: { flexDirection: "row", padding: Spacing.md, borderRadius: BorderRadius.lg, gap: Spacing.md, marginBottom: Spacing.lg },
+  headerCard: { flexDirection: "row", paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm, borderRadius: BorderRadius.lg, gap: Spacing.md, marginBottom: Spacing.lg },
   headerContent: { flex: 1 },
   headerTitle: { fontSize: 16, fontWeight: "600", marginBottom: 2 },
   headerSubtitle: { fontSize: 13 },
-  storageCard: { borderRadius: BorderRadius.lg, borderWidth: 1, padding: Spacing.md },
+  storageCard: { borderRadius: BorderRadius.lg, borderWidth: 1, paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm },
   storageHeader: { flexDirection: "row", alignItems: "center", marginBottom: Spacing.sm },
   tempIcon: { width: 48, height: 48, borderRadius: 24, alignItems: "center", justifyContent: "center", marginRight: Spacing.md },
   storageInfo: { flex: 1 },

@@ -400,7 +400,7 @@ const styles = StyleSheet.create({
   postCard: {
     borderRadius: BorderRadius.xl,
     borderWidth: 1,
-    padding: Spacing.md,
+    paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm,
     marginBottom: Spacing.md,
     ...Shadows.small,
   },

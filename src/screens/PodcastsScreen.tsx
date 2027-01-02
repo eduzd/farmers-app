@@ -161,7 +161,7 @@ const styles = StyleSheet.create({
   listContent: { paddingHorizontal: Spacing.lg },
   headerCard: {
     flexDirection: "row",
-    padding: Spacing.md,
+    paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm,
     borderRadius: BorderRadius.lg,
     gap: Spacing.md,
     marginBottom: Spacing.lg,

@@ -389,7 +389,7 @@ const styles = StyleSheet.create({
   },
   heroCard: {
     borderRadius: BorderRadius.xl,
-    padding: Spacing.lg,
+    paddingHorizontal: Spacing.lg, paddingVertical: 10,
     marginBottom: Spacing.lg,
   },
   heroHeader: {
@@ -609,7 +609,7 @@ const styles = StyleSheet.create({
   },
   rewardsCard: {
     borderRadius: BorderRadius.lg,
-    padding: Spacing.lg,
+    paddingHorizontal: Spacing.lg, paddingVertical: 10,
     borderWidth: 1,
     marginBottom: Spacing.lg,
   },

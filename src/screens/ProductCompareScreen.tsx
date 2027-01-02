@@ -289,7 +289,7 @@ const styles = StyleSheet.create({
   },
   productCard: {
     width: 160,
-    padding: Spacing.md,
+    paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm,
     borderRadius: BorderRadius["2xl"],
     borderWidth: 1,
     ...Shadows.medium,
@@ -362,7 +362,7 @@ const styles = StyleSheet.create({
     borderStyle: "dashed",
     alignItems: "center",
     justifyContent: "center",
-    gap: Spacing.sm,
+    gap: 6,
   },
   addProductText: {
     fontSize: 13,

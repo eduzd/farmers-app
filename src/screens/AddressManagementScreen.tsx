@@ -493,7 +493,7 @@ const styles = StyleSheet.create({
     lineHeight: 22,
   },
   addressCard: {
-    padding: Spacing.lg,
+    paddingHorizontal: Spacing.lg, paddingVertical: 10,
     borderRadius: 16,
     borderWidth: 1.5,
     marginBottom: Spacing.md,

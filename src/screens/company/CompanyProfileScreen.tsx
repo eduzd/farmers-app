@@ -938,7 +938,7 @@ const styles = StyleSheet.create({
   statCard: {
     width: (SCREEN_WIDTH - Spacing.lg * 2 - Spacing.md) / 2 - Spacing.md / 2,
     alignItems: "center",
-    paddingVertical: Spacing.lg,
+    paddingVertical: 10,
     borderRadius: BorderRadius.xl,
     borderWidth: 1,
     ...Shadows.small,
@@ -1078,7 +1078,7 @@ const styles = StyleSheet.create({
     lineHeight: 20,
   },
   policyCard: {
-    padding: Spacing.lg,
+    paddingHorizontal: Spacing.lg, paddingVertical: 10,
     borderRadius: BorderRadius.xl,
     borderWidth: 1,
     marginBottom: Spacing.lg,

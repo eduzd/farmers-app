@@ -212,7 +212,7 @@ export default function FeedCalculatorScreen() {
     animalCard: {
       backgroundColor: theme.card,
       borderRadius: BorderRadius.lg,
-      padding: Spacing.md,
+      paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm,
       marginRight: Spacing.sm,
       alignItems: 'center',
       minWidth: 90,
@@ -247,8 +247,8 @@ export default function FeedCalculatorScreen() {
     inputCard: {
       backgroundColor: theme.card,
       borderRadius: BorderRadius.xl,
-      padding: Spacing.lg,
-      gap: Spacing.md,
+      paddingHorizontal: Spacing.lg, paddingVertical: 10,
+      gap: Spacing.sm,
     },
     inputRow: {
       flexDirection: 'row',
@@ -280,7 +280,7 @@ export default function FeedCalculatorScreen() {
     resultsCard: {
       backgroundColor: theme.primary,
       borderRadius: BorderRadius.xl,
-      padding: Spacing.lg,
+      paddingHorizontal: Spacing.lg, paddingVertical: 10,
     },
     resultsGrid: {
       flexDirection: 'row',
@@ -312,7 +312,7 @@ export default function FeedCalculatorScreen() {
     tipCard: {
       backgroundColor: 'rgba(255,255,255,0.15)',
       borderRadius: BorderRadius.lg,
-      padding: Spacing.md,
+      paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm,
       flexDirection: 'row',
       gap: Spacing.sm,
     },

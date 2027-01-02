@@ -200,7 +200,7 @@ const styles = StyleSheet.create({
   header: { paddingTop: Spacing.md, marginBottom: Spacing.md },
   title: { fontSize: 22, fontWeight: "700" },
   subtitle: { fontSize: 13, marginTop: 2 },
-  streakCard: { borderRadius: BorderRadius.xl, padding: Spacing.lg, marginBottom: Spacing.lg },
+  streakCard: { borderRadius: BorderRadius.xl, paddingHorizontal: Spacing.lg, paddingVertical: 10, marginBottom: Spacing.lg },
   streakInfo: { flexDirection: "row", justifyContent: "space-between", alignItems: "center", marginBottom: Spacing.lg },
   streakMain: { flexDirection: "row", alignItems: "center", gap: Spacing.md },
   streakValue: { color: "#fff", fontSize: 28, fontWeight: "700" },

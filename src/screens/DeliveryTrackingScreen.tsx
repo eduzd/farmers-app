@@ -293,7 +293,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.lg,
   },
   orderCard: {
-    padding: Spacing.lg,
+    paddingHorizontal: Spacing.lg, paddingVertical: 10,
     borderRadius: BorderRadius["2xl"],
     marginBottom: Spacing.md,
     ...Shadows.medium,
@@ -359,7 +359,7 @@ const styles = StyleSheet.create({
     fontSize: 12,
   },
   driverCard: {
-    padding: Spacing.lg,
+    paddingHorizontal: Spacing.lg, paddingVertical: 10,
     borderRadius: BorderRadius["2xl"],
     marginBottom: Spacing.md,
     ...Shadows.medium,
@@ -418,7 +418,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   timelineCard: {
-    padding: Spacing.lg,
+    paddingHorizontal: Spacing.lg, paddingVertical: 10,
     borderRadius: BorderRadius["2xl"],
     marginBottom: Spacing.md,
     ...Shadows.medium,
@@ -494,7 +494,7 @@ const styles = StyleSheet.create({
   helpCard: {
     flexDirection: "row",
     alignItems: "center",
-    padding: Spacing.lg,
+    paddingHorizontal: Spacing.lg, paddingVertical: 10,
     borderRadius: BorderRadius["2xl"],
     ...Shadows.small,
   },

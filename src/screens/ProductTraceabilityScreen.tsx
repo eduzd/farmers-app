@@ -542,7 +542,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     borderRadius: BorderRadius.xl,
-    padding: Spacing.lg,
+    paddingHorizontal: Spacing.lg, paddingVertical: 10,
     marginBottom: Spacing.lg,
   },
   headerIcon: {
@@ -569,7 +569,7 @@ const styles = StyleSheet.create({
   },
   searchCard: {
     borderRadius: BorderRadius.xl,
-    padding: Spacing.lg,
+    paddingHorizontal: Spacing.lg, paddingVertical: 10,
     marginBottom: Spacing.lg,
   },
   sectionTitle: {
@@ -631,13 +631,13 @@ const styles = StyleSheet.create({
   },
   productsCard: {
     borderRadius: BorderRadius.xl,
-    padding: Spacing.lg,
+    paddingHorizontal: Spacing.lg, paddingVertical: 10,
     marginBottom: Spacing.lg,
   },
   productCard: {
     flexDirection: "row",
     alignItems: "center",
-    padding: Spacing.md,
+    paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm,
     borderRadius: BorderRadius.lg,
     marginBottom: Spacing.sm,
   },
@@ -689,7 +689,7 @@ const styles = StyleSheet.create({
   },
   benefitsCard: {
     borderRadius: BorderRadius.xl,
-    padding: Spacing.lg,
+    paddingHorizontal: Spacing.lg, paddingVertical: 10,
   },
   benefitsList: {},
   benefitItem: {
@@ -742,7 +742,7 @@ const styles = StyleSheet.create({
     padding: Spacing.lg,
   },
   productDetailsCard: {
-    padding: Spacing.md,
+    paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm,
     borderRadius: BorderRadius.lg,
     marginBottom: Spacing.md,
   },
@@ -763,7 +763,7 @@ const styles = StyleSheet.create({
     fontWeight: "600",
   },
   farmerCard: {
-    padding: Spacing.md,
+    paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm,
     borderRadius: BorderRadius.lg,
     marginBottom: Spacing.md,
   },

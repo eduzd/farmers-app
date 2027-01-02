@@ -340,9 +340,9 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     gap: Spacing.md,
-    paddingVertical: 13,
+    paddingVertical: 9,
     paddingHorizontal: 16,
-    minHeight: 56,
+    minHeight: 50,
   },
   listIcon: {
     width: 40,

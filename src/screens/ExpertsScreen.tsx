@@ -330,7 +330,7 @@ const styles = StyleSheet.create({
   },
   expertCard: {
     borderRadius: BorderRadius.md,
-    padding: Spacing.lg,
+    paddingHorizontal: Spacing.lg, paddingVertical: 10,
   },
   expertHeader: {
     position: "relative",

@@ -412,7 +412,7 @@ export function Stat({ label, value, icon, color: raw, onPress, testID, hint }: 
         </View>
         {onPress ? <Feather name="arrow-up-right" size={15} color={theme.textTertiary} /> : null}
       </View>
-      <Text style={{ color: theme.text, fontSize: 22, fontWeight: "800", marginTop: 12, letterSpacing: -0.3 }} numberOfLines={1}>{value}</Text>
+      <Text style={{ color: theme.text, fontSize: 22, fontWeight: "800", marginTop: 8, letterSpacing: -0.3 }} numberOfLines={1}>{value}</Text>
       <Text style={{ color: theme.textSecondary, fontSize: 12.5, fontWeight: "600", marginTop: 2 }} numberOfLines={1}>{label}</Text>
       {hint ? <Text style={{ color, fontSize: 11.5, fontWeight: "700", marginTop: 4 }} numberOfLines={1}>{hint}</Text> : null}
     </Pressable>
@@ -581,7 +581,7 @@ export function confirmAsk(title: string, msg: string, ok: string, cancel: strin
 }
 
 export const st = StyleSheet.create({
-  card: { borderRadius: MayaRadius.lg, padding: 16, marginBottom: 12 },
+  card: { borderRadius: MayaRadius.lg, paddingHorizontal: 16, paddingVertical: 10, marginBottom: 12 },
   sectionRow: { flexDirection: "row", alignItems: "center", justifyContent: "space-between", marginTop: 14, marginBottom: 10, gap: 10 },
   section: { fontSize: 18, flex: 1 },
   pill: { flexDirection: "row", alignItems: "center", gap: 5, paddingHorizontal: 9, paddingVertical: 4, borderRadius: 999, alignSelf: "flex-start" },
@@ -593,11 +593,11 @@ export const st = StyleSheet.create({
   label: { fontSize: 13, fontWeight: "700", marginBottom: 7 },
   inputWrap: { flexDirection: "row", alignItems: "center", borderRadius: MayaRadius.md, borderWidth: 1, paddingHorizontal: 14 },
   input: { flex: 1, minHeight: 48, fontSize: 15, paddingVertical: 10 },
-  kv: { flexDirection: "row", alignItems: "center", gap: 10, paddingVertical: 12, borderBottomWidth: StyleSheet.hairlineWidth },
+  kv: { flexDirection: "row", alignItems: "center", gap: 10, paddingVertical: 9, borderBottomWidth: StyleSheet.hairlineWidth },
   error: { flexDirection: "row", alignItems: "center", gap: 10, borderWidth: 1, borderRadius: MayaRadius.md, padding: 12, marginBottom: 12 },
-  stat: { flexGrow: 1, flexBasis: 150, minWidth: 140, borderRadius: MayaRadius.lg, padding: 14 },
-  hero: { borderRadius: MayaRadius.xl, padding: 20, paddingLeft: 22, marginBottom: 16, overflow: "hidden" },
-  rowLine: { flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 13, borderBottomWidth: StyleSheet.hairlineWidth },
+  stat: { flexGrow: 1, flexBasis: 150, minWidth: 140, borderRadius: MayaRadius.lg, paddingHorizontal: 14, paddingVertical: 10 },
+  hero: { borderRadius: MayaRadius.xl, paddingHorizontal: 20, paddingVertical: 14, paddingLeft: 22, marginBottom: 16, overflow: "hidden" },
+  rowLine: { flexDirection: "row", alignItems: "center", gap: 12, paddingVertical: 10, borderBottomWidth: StyleSheet.hairlineWidth },
   rowIcon: { width: 36, height: 36, borderRadius: MayaRadius.sm + 2, alignItems: "center", justifyContent: "center" },
   radioOuter: { width: 20, height: 20, borderRadius: 10, borderWidth: 2, alignItems: "center", justifyContent: "center" },
   radioInner: { width: 10, height: 10, borderRadius: 5 },

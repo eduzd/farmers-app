@@ -481,7 +481,7 @@ const styles = StyleSheet.create({
   shopCard: {
     flexDirection: "row",
     alignItems: "center",
-    padding: Spacing.md,
+    paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm,
     borderRadius: MayaRadius.xl,
     borderWidth: 1,
     marginBottom: Spacing.md,

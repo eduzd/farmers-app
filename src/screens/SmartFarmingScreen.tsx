@@ -466,7 +466,7 @@ const styles = StyleSheet.create({
   },
   insightCard: {
     width: width * 0.7,
-    padding: Spacing.md,
+    paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm,
     borderRadius: BorderRadius.lg,
     marginRight: Spacing.sm,
   },
@@ -530,7 +530,7 @@ const styles = StyleSheet.create({
   },
   statCard: {
     width: (width - Spacing.md * 2 - Spacing.sm) / 2,
-    padding: Spacing.md,
+    paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm,
     borderRadius: BorderRadius.lg,
     alignItems: 'center',
   },

@@ -170,7 +170,7 @@ export default function CropCalendarScreen() {
       marginHorizontal: Spacing.lg,
       backgroundColor: theme.primary,
       borderRadius: BorderRadius.xl,
-      padding: Spacing.lg,
+      paddingHorizontal: Spacing.lg, paddingVertical: 10,
       marginBottom: Spacing.lg,
     },
     currentMonthLabel: {

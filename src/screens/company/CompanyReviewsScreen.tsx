@@ -393,7 +393,7 @@ const styles = StyleSheet.create({
   summaryCard: {
     borderRadius: BorderRadius.xl,
     borderWidth: 1,
-    padding: Spacing.lg,
+    paddingHorizontal: Spacing.lg, paddingVertical: 10,
     ...Shadows.small,
   },
   summaryTop: {
@@ -521,7 +521,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: Spacing.xl,
   },
   reviewCard: {
-    padding: Spacing.lg,
+    paddingHorizontal: Spacing.lg, paddingVertical: 10,
     borderRadius: BorderRadius.xl,
     borderWidth: 1,
     marginBottom: Spacing.md,

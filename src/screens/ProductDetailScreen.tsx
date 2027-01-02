@@ -1096,7 +1096,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    padding: Spacing.md,
+    paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm,
     borderRadius: 16,
     borderWidth: 1,
     marginBottom: Spacing.md,
@@ -1180,7 +1180,7 @@ const styles = StyleSheet.create({
     justifyContent: "center",
   },
   descriptionCard: {
-    padding: Spacing.lg,
+    paddingHorizontal: Spacing.lg, paddingVertical: 10,
     borderRadius: 16,
     borderWidth: 1,
     marginBottom: Spacing.md,
@@ -1205,7 +1205,7 @@ const styles = StyleSheet.create({
     marginTop: Spacing.sm,
   },
   specsCard: {
-    padding: Spacing.lg,
+    paddingHorizontal: Spacing.lg, paddingVertical: 10,
     borderRadius: 16,
     borderWidth: 1,
     marginBottom: Spacing.md,
@@ -1244,7 +1244,7 @@ const styles = StyleSheet.create({
   guaranteeCard: {
     flexDirection: "row",
     alignItems: "center",
-    padding: Spacing.lg,
+    paddingHorizontal: Spacing.lg, paddingVertical: 10,
     borderRadius: 16,
     borderWidth: 1,
     gap: Spacing.md,

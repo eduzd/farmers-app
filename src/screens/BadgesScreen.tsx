@@ -357,7 +357,7 @@ const styles = StyleSheet.create({
   },
   levelCard: {
     borderRadius: BorderRadius["2xl"],
-    padding: Spacing.xl,
+    paddingHorizontal: Spacing.xl, paddingVertical: Spacing.md,
     marginBottom: Spacing.lg,
   },
   levelHeader: {
@@ -425,7 +425,7 @@ const styles = StyleSheet.create({
   statCard: {
     flex: 1,
     alignItems: "center",
-    padding: Spacing.md,
+    paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm,
     borderRadius: BorderRadius.lg,
     ...Shadows.small,
   },
@@ -449,7 +449,7 @@ const styles = StyleSheet.create({
   badgeCard: {
     flexDirection: "row",
     alignItems: "center",
-    padding: Spacing.md,
+    paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm,
     borderRadius: BorderRadius.xl,
     borderWidth: 1,
     ...Shadows.small,

@@ -355,7 +355,7 @@ const styles = StyleSheet.create({
   statCard: {
     flex: 1,
     alignItems: "center",
-    paddingVertical: Spacing.md,
+    paddingVertical: Spacing.sm,
     borderRadius: BorderRadius.lg,
     gap: Spacing.xs,
   },
@@ -370,7 +370,7 @@ const styles = StyleSheet.create({
   itemCard: {
     borderRadius: BorderRadius.lg,
     borderWidth: 1,
-    padding: Spacing.md,
+    paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm,
   },
   itemHeader: {
     flexDirection: "row",

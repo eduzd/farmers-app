@@ -220,7 +220,7 @@ const styles = StyleSheet.create({
   },
   heroCard: {
     borderRadius: BorderRadius.xl,
-    padding: Spacing.xl,
+    paddingHorizontal: Spacing.xl, paddingVertical: Spacing.md,
     marginBottom: Spacing.lg,
   },
   heroContent: {
@@ -271,7 +271,7 @@ const styles = StyleSheet.create({
   },
   sectionCard: {
     borderRadius: BorderRadius.lg,
-    padding: Spacing.lg,
+    paddingHorizontal: Spacing.lg, paddingVertical: 10,
     borderWidth: 1,
     marginBottom: Spacing.lg,
   },
@@ -349,7 +349,7 @@ const styles = StyleSheet.create({
   tipsCard: {
     flexDirection: "row",
     borderRadius: BorderRadius.lg,
-    padding: Spacing.lg,
+    paddingHorizontal: Spacing.lg, paddingVertical: 10,
     borderWidth: 1,
     gap: Spacing.md,
   },

@@ -321,7 +321,7 @@ const styles = StyleSheet.create({
   loanTypes: { flexDirection: "row", flexWrap: "wrap", gap: Spacing.sm },
   loanTypeCard: {
     paddingHorizontal: Spacing.md,
-    paddingVertical: Spacing.sm,
+    paddingVertical: 6,
     borderRadius: BorderRadius.md,
     borderWidth: 1,
   },
@@ -350,7 +350,7 @@ const styles = StyleSheet.create({
   calculateButtonText: { color: "#fff", fontSize: 16, fontWeight: "600" },
   resultSection: { marginBottom: Spacing.xl },
   resultCards: { flexDirection: "row", gap: Spacing.sm, marginBottom: Spacing.md },
-  resultCard: { flex: 1, padding: Spacing.md, borderRadius: BorderRadius.lg, alignItems: "center" },
+  resultCard: { flex: 1, paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm, borderRadius: BorderRadius.lg, alignItems: "center" },
   resultLabel: { fontSize: 11, marginBottom: Spacing.xs },
   resultValue: { fontSize: 16, fontWeight: "700" },
   scheduleToggle: {
@@ -381,7 +381,7 @@ const styles = StyleSheet.create({
   infoSection: { marginTop: Spacing.md },
   infoCard: {
     flexDirection: "row",
-    padding: Spacing.md,
+    paddingHorizontal: Spacing.md, paddingVertical: Spacing.sm,
     borderRadius: BorderRadius.lg,
     borderWidth: 1,
     gap: Spacing.sm,

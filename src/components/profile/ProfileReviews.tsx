@@ -150,7 +150,7 @@ export function ProfileReviews({ state, data, bn, name, isMe, onRetry }: Props) 
 const styles = StyleSheet.create({
   center: { alignItems: "center", paddingVertical: Spacing["2xl"] },
   retry: { flexDirection: "row", alignItems: "center", gap: 6, padding: Spacing.sm },
-  card: { marginHorizontal: Spacing.lg, borderWidth: 1, borderRadius: 12, padding: Spacing.lg, marginBottom: Spacing.md },
+  card: { marginHorizontal: Spacing.lg, borderWidth: 1, borderRadius: 12, paddingHorizontal: Spacing.lg, paddingVertical: 10, marginBottom: Spacing.md },
   summary: { flexDirection: "row", alignItems: "center", gap: Spacing.lg },
   avgCol: { alignItems: "center", minWidth: 90 },
   avg: { fontSize: 32, lineHeight: 40, fontFamily: FontFamily.semibold },

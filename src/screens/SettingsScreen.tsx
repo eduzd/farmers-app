@@ -488,7 +488,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
-    paddingVertical: 13,
+    paddingVertical: 9,
     paddingHorizontal: 16,
   },
   // Sky & Ink icon badge: 40dp, 12dp corners, the accent at 13% behind the icon in full colour.

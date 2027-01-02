@@ -78,7 +78,7 @@ export function HomeTab({ supportUnread }: { supportUnread: number }) {
       <SectionTitle title={L("Quick actions", "দ্রুত কাজ")} />
       <View style={[st.grid, { marginBottom: 6 }]}>
         {shortcuts.map(([k, label, icon, raw, fn]) => { const color = tone(raw, isDark); return (
-          <Pressable key={k} testID={`shortcut-${k}`} onPress={fn} style={({ pressed }) => [{ flexBasis: "22%", minWidth: 132, flexGrow: 1, padding: 14, borderRadius: 12, backgroundColor: theme.card, opacity: pressed ? 0.82 : 1, gap: 10 }, shadow(isDark)]}>
+          <Pressable key={k} testID={`shortcut-${k}`} onPress={fn} style={({ pressed }) => [{ flexBasis: "22%", minWidth: 132, flexGrow: 1, paddingHorizontal: 14, paddingVertical: 10, borderRadius: 12, backgroundColor: theme.card, opacity: pressed ? 0.82 : 1, gap: 8 }, shadow(isDark)]}>
             <View style={{ width: 40, height: 40, borderRadius: 10, backgroundColor: color + "18", alignItems: "center", justifyContent: "center" }}>
               <AppIcon name={icon} size={19} color={color} />
             </View>
